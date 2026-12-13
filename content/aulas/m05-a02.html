@@ -1,0 +1,62 @@
+<h2 id="por-que">Por que fazer controle de qualidade</h2>
+<p>Dados de sequenciamento contêm erros e artefatos. Analisá-los sem verificação pode gerar falsas variantes, quantificações distorcidas ou conclusões erradas. O controle de qualidade (QC) é a primeira etapa de qualquer pipeline e deve ser repetido após cada transformação relevante.</p>
+<p>Principais problemas:</p>
+<ul>
+  <li><strong>Queda de qualidade</strong> ao longo da leitura (comum no final das leituras Illumina);</li>
+  <li><strong>Adaptadores remanescentes</strong>, quando o fragmento é menor que o comprimento da leitura;</li>
+  <li><strong>Duplicatas</strong> de PCR ou ópticas;</li>
+  <li><strong>Vieses de composição</strong> (conteúdo GC anômalo);</li>
+  <li><strong>Contaminação</strong> por outros organismos ou por outras amostras;</li>
+  <li><strong>Sequências super-representadas</strong> (ex.: dímeros de adaptador, rRNA em RNA-Seq).</li>
+</ul>
+
+<h2 id="fastqc">FastQC: os módulos do relatório</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Módulos do FastQC e o que observar</caption>
+  <thead><tr><th>Módulo</th><th>O que mostra</th><th>Sinal de alerta típico</th></tr></thead>
+  <tbody>
+    <tr><td>Per base sequence quality</td><td>Distribuição da qualidade por posição</td><td>Mediana caindo abaixo de Q20 nas últimas posições</td></tr>
+    <tr><td>Per sequence quality scores</td><td>Qualidade média por leitura</td><td>Subpopulação de leituras de baixa qualidade</td></tr>
+    <tr><td>Per base sequence content</td><td>Proporção de A, C, G, T por posição</td><td>Oscilações no início (comum em RNA-Seq por priming aleatório)</td></tr>
+    <tr><td>Per sequence GC content</td><td>Distribuição de GC por leitura</td><td>Picos adicionais (possível contaminação)</td></tr>
+    <tr><td>Sequence duplication levels</td><td>Nível de duplicação</td><td>Duplicação alta em DNA genômico</td></tr>
+    <tr><td>Overrepresented sequences</td><td>Sequências muito frequentes</td><td>Adaptadores, primers, rRNA</td></tr>
+    <tr><td>Adapter content</td><td>Presença acumulada de adaptadores</td><td>Curva subindo no final das leituras</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Os ícones de aprovação, alerta e falha do FastQC usam limites genéricos. A própria documentação alerta que alguns módulos “falham” normalmente em certos experimentos — interprete-os no contexto.</p>
+
+<h2 id="multiqc">MultiQC</h2>
+<p>Em projetos com dezenas de amostras, abrir relatórios individualmente é inviável. O <strong>MultiQC</strong> varre os diretórios de resultados e gera um relatório único, permitindo identificar amostras discrepantes (<em>outliers</em>) rapidamente.</p>
+
+<h2 id="trimming">Limpeza das leituras (trimming)</h2>
+<p>Ferramentas como <strong>Cutadapt</strong>, <strong>Trimmomatic</strong> e <strong>fastp</strong>:</p>
+<ul>
+  <li>removem sequências de adaptadores;</li>
+  <li>cortam bases de baixa qualidade nas extremidades (por exemplo, por janela deslizante);</li>
+  <li>descartam leituras que ficaram curtas demais;</li>
+  <li>mantêm a correspondência entre pares em dados paired-end.</li>
+</ul>
+<div class="callout">
+  <span class="callout-title">Equilíbrio</span>
+  <p>Cortes agressivos demais reduzem a quantidade de dados e podem introduzir vieses. Alguns alinhadores modernos lidam bem com bases de baixa qualidade nas pontas (<em>soft clipping</em>), e certas análises preferem corte mínimo. Ajuste os parâmetros ao experimento e documente-os.</p>
+</div>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Um fluxo mínimo de QC</span>
+<pre><code># 1. QC inicial
+fastqc amostra_R1.fastq.gz amostra_R2.fastq.gz -o qc_bruto/
+
+# 2. Remoção de adaptadores e bases ruins (paired-end)
+cutadapt -a AGATCGGAAGAGC -A AGATCGGAAGAGC -q 20 -m 30 \
+  -o limpo_R1.fastq.gz -p limpo_R2.fastq.gz \
+  amostra_R1.fastq.gz amostra_R2.fastq.gz
+
+# 3. QC após limpeza e relatório agregado
+fastqc limpo_R1.fastq.gz limpo_R2.fastq.gz -o qc_limpo/
+multiqc qc_bruto/ qc_limpo/ -o relatorio/</code></pre>
+  <p><code>AGATCGGAAGAGC</code> é o início da sequência de adaptador comum em bibliotecas Illumina TruSeq; confirme sempre o kit usado. Os parâmetros são ilustrativos.</p>
+</div>

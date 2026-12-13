@@ -1,0 +1,67 @@
+<h2 id="nucleotideos">Nucleotídeos: as unidades da informação</h2>
+<p>DNA (ácido desoxirribonucleico) e RNA (ácido ribonucleico) são polímeros formados por <strong>nucleotídeos</strong>. Cada nucleotídeo tem três partes:</p>
+<ul>
+  <li>um <strong>açúcar</strong> de cinco carbonos — desoxirribose no DNA, ribose no RNA;</li>
+  <li>um <strong>grupo fosfato</strong>, que liga um nucleotídeo ao seguinte;</li>
+  <li>uma <strong>base nitrogenada</strong>: adenina (A), guanina (G), citosina (C) e timina (T) no DNA; no RNA, a timina é substituída pela uracila (U).</li>
+</ul>
+<p>A e G são <em>purinas</em> (dois anéis); C, T e U são <em>pirimidinas</em> (um anel). Para a Bioinformática, o essencial é que uma sequência pode ser representada como uma cadeia de letras, por exemplo <span class="seq">ATGGCGTACGTT</span>.</p>
+
+<h2 id="dupla-helice">Dupla hélice, complementaridade e orientação</h2>
+<p>O DNA forma uma <strong>dupla hélice</strong> de duas fitas unidas por pontes de hidrogênio entre bases complementares: <strong>A pareia com T</strong> (duas pontes) e <strong>C pareia com G</strong> (três pontes). As fitas são <strong>antiparalelas</strong>: uma segue no sentido 5′→3′ e a outra no sentido 3′→5′.</p>
+<pre><code>5′-A T G C G T-3′
+   | | | | | |
+3′-T A C G C A-5′</code></pre>
+<p>Por convenção, sequências são sempre escritas de 5′ para 3′. Por isso, a sequência da fita oposta é o <strong>complemento reverso</strong>: complementa-se cada base e inverte-se a ordem. No exemplo, a fita de baixo, lida de 5′ para 3′, é <span class="seq">ACGCAT</span>.</p>
+<div class="callout">
+  <span class="callout-title">Por que isso importa na prática</span>
+  <p>Leituras de sequenciamento podem vir de qualquer uma das fitas. Alinhadores e ferramentas como o BLAST procuram correspondências nas duas orientações, calculando o complemento reverso automaticamente.</p>
+</div>
+
+<h2 id="rna">RNA: estrutura e tipos</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Diferenças entre DNA e RNA</caption>
+  <thead><tr><th>Característica</th><th>DNA</th><th>RNA</th></tr></thead>
+  <tbody>
+    <tr><td>Açúcar</td><td>Desoxirribose</td><td>Ribose</td></tr>
+    <tr><td>Bases</td><td>A, C, G, T</td><td>A, C, G, U</td></tr>
+    <tr><td>Estrutura típica</td><td>Fita dupla</td><td>Fita simples, que pode dobrar sobre si mesma</td></tr>
+    <tr><td>Função principal</td><td>Armazenar a informação genética</td><td>Transmitir, regular e executar funções da informação genética</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Principais tipos de RNA:</p>
+<ul>
+  <li><strong>mRNA</strong> (mensageiro): leva a informação de um gene até os ribossomos.</li>
+  <li><strong>tRNA</strong> (transportador): traz os aminoácidos e reconhece os códons por meio do anticódon.</li>
+  <li><strong>rRNA</strong> (ribossômico): componente estrutural e catalítico dos ribossomos.</li>
+  <li><strong>RNAs não codificantes regulatórios</strong>, como miRNA e siRNA (silenciamento gênico) e snRNA (participam do splicing).</li>
+</ul>
+
+<h2 id="genes-cromossomos">Genes, genomas e cromossomos</h2>
+<p>Um <strong>gene</strong> é uma região do DNA que contém a informação para produzir um produto funcional — uma proteína ou um RNA funcional — incluindo regiões regulatórias. Em eucariotos, genes que codificam proteínas costumam ter <strong>éxons</strong> (trechos mantidos no mRNA maduro) intercalados por <strong>íntrons</strong> (removidos no splicing).</p>
+<p>O <strong>genoma</strong> é o conjunto completo do material genético de um organismo. Em eucariotos, o DNA nuclear está organizado em <strong>cromossomos</strong>, enrolado em proteínas chamadas histonas (formando a cromatina). Mitocôndrias e cloroplastos têm genomas próprios, pequenos e geralmente circulares; bactérias costumam ter um cromossomo circular e, muitas vezes, plasmídeos.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Ordens de grandeza (valores aproximados de genomas de referência)</caption>
+  <thead><tr><th>Organismo</th><th>Tamanho do genoma</th></tr></thead>
+  <tbody>
+    <tr><td><em>Escherichia coli</em> K-12</td><td>≈ 4,6 milhões de pares de bases (Mb)</td></tr>
+    <tr><td><em>Saccharomyces cerevisiae</em> (levedura)</td><td>≈ 12 Mb</td></tr>
+    <tr><td><em>Homo sapiens</em> (genoma haploide)</td><td>≈ 3,1 bilhões de pares de bases (Gb)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>No genoma humano, as regiões que codificam proteínas representam uma fração pequena — da ordem de 1 a 2% —, e há aproximadamente 20 mil genes codificadores de proteínas, segundo as anotações de referência (Ensembl/GENCODE). O número exato varia conforme a versão da anotação.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Complemento reverso na mão e no computador</span>
+  <ol>
+    <li>Sequência: <span class="seq">5′-GATTACA-3′</span></li>
+    <li>Complemento base a base: <span class="seq">CTAATGT</span></li>
+    <li>Invertendo a ordem (5′→3′): <span class="seq">TGTAATC</span></li>
+  </ol>
+  <p>Confira o resultado com a ferramenta <a href="{{root}}laboratorio/index.html#complemento-reverso">Complemento reverso</a> do Laboratório.</p>
+</div>

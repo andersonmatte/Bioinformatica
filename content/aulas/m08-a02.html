@@ -1,0 +1,55 @@
+<h2 id="quantificacao">Quantificação da expressão</h2>
+<p>O objetivo é obter, para cada amostra, quantas leituras vieram de cada gene ou transcrito. Há duas estratégias principais:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Estratégia</th><th>Ferramentas</th><th>Como funciona</th></tr></thead>
+  <tbody>
+    <tr><td>Alinhamento + contagem</td><td>STAR ou HISAT2 + featureCounts ou HTSeq</td><td>Alinha ao genoma e conta leituras sobre os éxons de cada gene definidos no GTF</td></tr>
+    <tr><td>Pseudoalinhamento / mapeamento seletivo</td><td>Salmon, kallisto</td><td>Atribui leituras a transcritos compatíveis sem alinhamento base a base e estima abundâncias; rápido e com estimativas por transcrito</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O resultado é uma <strong>matriz de contagens</strong>: genes nas linhas, amostras nas colunas.</p>
+<pre><code>gene      ctrl_1  ctrl_2  ctrl_3  trat_1  trat_2  trat_3
+GENE_A       120     98     135     980    1105     870
+GENE_B      2300   2410    2150    2280    2390    2205
+GENE_C        15     22      18       2       4       1</code></pre>
+
+<h2 id="normalizacao">Normalização</h2>
+<p>Contagens brutas não são diretamente comparáveis: amostras têm profundidades diferentes, e genes mais longos geram mais leituras.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Medidas e normalizações comuns</caption>
+  <thead><tr><th>Medida</th><th>Corrige</th><th>Uso recomendado</th></tr></thead>
+  <tbody>
+    <tr><td>CPM</td><td>Profundidade</td><td>Filtragem e exploração</td></tr>
+    <tr><td>RPKM/FPKM</td><td>Profundidade e comprimento</td><td>Uso histórico; não recomendado para comparar amostras</td></tr>
+    <tr><td>TPM</td><td>Comprimento e depois profundidade (soma 10<sup>6</sup> por amostra)</td><td>Comparar genes dentro de uma amostra</td></tr>
+    <tr><td>Fatores de tamanho (DESeq2: mediana das razões) e TMM (edgeR)</td><td>Profundidade e composição do RNA</td><td>Análise de expressão diferencial entre amostras</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Ferramentas de expressão diferencial esperam <strong>contagens brutas</strong> (não TPM) e aplicam suas próprias normalizações internamente.</p>
+
+<h2 id="expressao-diferencial">Expressão diferencial</h2>
+<p>Para cada gene, o teste avalia se a diferença entre condições é maior do que a variação entre réplicas. <strong>DESeq2</strong> e <strong>edgeR</strong> modelam as contagens com a distribuição <strong>binomial negativa</strong>, que acomoda a sobredispersão (variância maior que a média). O <strong>limma-voom</strong> transforma as contagens e usa modelos lineares. Os modelos podem incluir covariáveis, como lote ou sexo.</p>
+<p>Duas grandezas resumem o resultado:</p>
+<ul>
+  <li><strong>log2 fold change (log2FC):</strong> tamanho do efeito. log2FC = 1 → o dobro; −1 → metade; 3 → 8 vezes.</li>
+  <li><strong>p-valor ajustado (FDR):</strong> testando milhares de genes, muitos p-valores pequenos surgem por acaso. O procedimento de <strong>Benjamini–Hochberg</strong> controla a proporção esperada de falsas descobertas entre os genes declarados significativos.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Fluxo mínimo em R com DESeq2 (ilustrativo)</span>
+<pre><code>library(DESeq2)
+# contagens: matriz de inteiros (genes x amostras); coldata: data.frame com 'condicao'
+dds &lt;- DESeqDataSetFromMatrix(countData = contagens,
+                              colData   = coldata,
+                              design    = ~ condicao)
+dds &lt;- dds[rowSums(counts(dds) &gt;= 10) &gt;= 3, ]   # filtro de genes pouco expressos
+dds &lt;- DESeq(dds)
+res &lt;- results(dds, contrast = c("condicao", "tratado", "controle"), alpha = 0.05)
+summary(res)</code></pre>
+  <p>Na matriz de exemplo, GENE_A aumenta cerca de 8 vezes no tratamento (log2FC ≈ 3), GENE_C diminui e GENE_B permanece estável. Interprete resultados semelhantes na <a href="{{root}}laboratorio/index.html#atividade-expressao">atividade de expressão gênica</a> do Laboratório.</p>
+</div>

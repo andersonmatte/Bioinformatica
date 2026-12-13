@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-2DnmW/0UiVbYeGoK75F4xvqraRNg9ip18gcGV5sqgXA=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fundamentos de machine learning — Módulo 12 · Portal Bioinformática</title>
+<meta name="description" content="Machine learning é o conjunto de métodos que aprendem padrões a partir de dados. No aprendizado supervisionado, o modelo aprende a prever rótulos conhecidos…">
+
+<link rel="canonical" href="https://webmatte.com.br/Bioinformatica/curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Portal Bioinformática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fundamentos de machine learning — Módulo 12">
+<meta property="og:description" content="Machine learning é o conjunto de métodos que aprendem padrões a partir de dados. No aprendizado supervisionado, o modelo aprende a prever rótulos conhecidos…">
+<meta property="og:url" content="https://webmatte.com.br/Bioinformatica/curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html">
+<meta property="og:image" content="https://webmatte.com.br/Bioinformatica/assets/images/og-portal-bioinformatica.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.2">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fundamentos de machine learning","description":"Machine learning é o conjunto de métodos que aprendem padrões a partir de dados. No aprendizado supervisionado, o modelo aprende a prever rótulos conhecidos (classificação ou regressão); no não supervisionado, encontra estrutura sem rótulos (agrupamento, redução de dimensionalidade). Dados biológicos costumam ter muito mais atributos que amostras, o que favorece o sobreajuste; por isso, separar treino, validação e teste é obrigatório.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Avançado","timeRequired":"PT15M","teaches":["Definir machine learning e seus componentes: dados, atributos, rótulos e modelo.","Diferenciar aprendizado supervisionado e não supervisionado.","Explicar sobreajuste e o papel da separação treino/validação/teste."],"keywords":"Machine learning, Atributo (feature), Rótulo, Supervisionado, Não supervisionado, Sobreajuste, Treino, validação e teste","url":"https://webmatte.com.br/Bioinformatica/curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Organization","name":"Webmatte Soluções Web"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Machine Learning e Inteligência Artificial","item":"https://webmatte.com.br/Bioinformatica/curso/machine-learning-e-inteligencia-artificial/"},{"@type":"ListItem","position":4,"name":"Fundamentos de machine learning","item":"https://webmatte.com.br/Bioinformatica/curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html"}]}</script>
+</head>
+<body data-page="lesson" data-root="../../">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span class="brand-text">Portal Bioinformática<small>Webmatte Soluções Web</small></span></a>
+    <nav class="nav" aria-label="Principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html" aria-current="page">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="header-actions">
+      <form class="header-search" role="search" action="../../busca/index.html" method="get">
+        <label class="visually-hidden" for="header-q">Buscar no portal</label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="header-q" name="q" type="search" placeholder="Buscar aulas, termos…" autocomplete="off" maxlength="80">
+      </form>
+      <a class="icon-btn search-link" href="../../busca/index.html" aria-label="Buscar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro" data-theme-toggle><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <form role="search" action="../../busca/index.html" method="get" class="search-box">
+      <label class="visually-hidden" for="mobile-q">Buscar no portal</label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="mobile-q" name="q" type="search" placeholder="Buscar aulas, termos, ferramentas…" maxlength="80">
+    </form>
+    <nav aria-label="Principal (móvel)"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html" aria-current="page">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="mobile-nav-extra"><a class="chip" href="../../laboratorio/index.html">Laboratório</a><a class="chip" href="../../glossario/index.html">Glossário</a><a class="chip" href="../../certificacao/index.html">Certificação</a><a class="chip" href="../../contato/index.html">Contato</a></div>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<div class="container lesson-layout">
+  <nav class="course-nav" aria-label="Módulos e aulas do curso">
+  <p class="course-nav-title">Conteúdo do curso</p>
+  <details><summary><span class="mod-num">01</span><span>Fundamentos da Bioinformática</span></summary>
+    <ul><li><a href="../../curso/fundamentos-da-bioinformatica/o-que-e-bioinformatica.html"><span class="status-dot" data-lesson-status="m01-a01" aria-hidden="true"></span><span>O que é Bioinformática</span></a></li><li><a href="../../curso/fundamentos-da-bioinformatica/historia-e-evolucao.html"><span class="status-dot" data-lesson-status="m01-a02" aria-hidden="true"></span><span>História e evolução da Bioinformática</span></a></li><li><a href="../../curso/fundamentos-da-bioinformatica/aplicacoes-e-saude.html"><span class="status-dot" data-lesson-status="m01-a03" aria-hidden="true"></span><span>Áreas de aplicação e Bioinformática na saúde</span></a></li>
+    <li><a href="../../curso/fundamentos-da-bioinformatica/avaliacao.html"><span class="status-dot" data-assessment-dot="m01" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">02</span><span>Biologia Molecular e Genética</span></summary>
+    <ul><li><a href="../../curso/biologia-molecular-e-genetica/dna-rna-genes-e-cromossomos.html"><span class="status-dot" data-lesson-status="m02-a01" aria-hidden="true"></span><span>DNA, RNA, genes e cromossomos</span></a></li><li><a href="../../curso/biologia-molecular-e-genetica/replicacao-transcricao-e-traducao.html"><span class="status-dot" data-lesson-status="m02-a02" aria-hidden="true"></span><span>Replicação, transcrição e tradução</span></a></li><li><a href="../../curso/biologia-molecular-e-genetica/mutacoes-e-variabilidade-genetica.html"><span class="status-dot" data-lesson-status="m02-a03" aria-hidden="true"></span><span>Mutações e variabilidade genética</span></a></li>
+    <li><a href="../../curso/biologia-molecular-e-genetica/avaliacao.html"><span class="status-dot" data-assessment-dot="m02" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">03</span><span>Bancos de Dados e Ferramentas</span></summary>
+    <ul><li><a href="../../curso/bancos-de-dados-e-ferramentas/ncbi-genbank-ensembl-uniprot.html"><span class="status-dot" data-lesson-status="m03-a01" aria-hidden="true"></span><span>Bancos biológicos: NCBI, GenBank, Ensembl e UniProt</span></a></li><li><a href="../../curso/bancos-de-dados-e-ferramentas/blast-busca-por-similaridade.html"><span class="status-dot" data-lesson-status="m03-a02" aria-hidden="true"></span><span>BLAST: busca por similaridade</span></a></li><li><a href="../../curso/bancos-de-dados-e-ferramentas/sift-e-polyphen.html"><span class="status-dot" data-lesson-status="m03-a03" aria-hidden="true"></span><span>Predição de impacto: SIFT e PolyPhen</span></a></li>
+    <li><a href="../../curso/bancos-de-dados-e-ferramentas/avaliacao.html"><span class="status-dot" data-assessment-dot="m03" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">04</span><span>Formatos de Arquivos Biológicos</span></summary>
+    <ul><li><a href="../../curso/formatos-de-arquivos-biologicos/fasta-e-fastq.html"><span class="status-dot" data-lesson-status="m04-a01" aria-hidden="true"></span><span>FASTA e FASTQ</span></a></li><li><a href="../../curso/formatos-de-arquivos-biologicos/sam-e-bam.html"><span class="status-dot" data-lesson-status="m04-a02" aria-hidden="true"></span><span>SAM e BAM</span></a></li><li><a href="../../curso/formatos-de-arquivos-biologicos/vcf-bed-gff-gtf.html"><span class="status-dot" data-lesson-status="m04-a03" aria-hidden="true"></span><span>VCF, BED, GFF e GTF</span></a></li>
+    <li><a href="../../curso/formatos-de-arquivos-biologicos/avaliacao.html"><span class="status-dot" data-assessment-dot="m04" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">05</span><span>Sequenciamento de Nova Geração (NGS)</span></summary>
+    <ul><li><a href="../../curso/sequenciamento-de-nova-geracao/fundamentos-e-tecnologias.html"><span class="status-dot" data-lesson-status="m05-a01" aria-hidden="true"></span><span>Fundamentos e tecnologias de sequenciamento</span></a></li><li><a href="../../curso/sequenciamento-de-nova-geracao/qualidade-e-controle-de-qualidade.html"><span class="status-dot" data-lesson-status="m05-a02" aria-hidden="true"></span><span>Qualidade das leituras e controle de qualidade</span></a></li><li><a href="../../curso/sequenciamento-de-nova-geracao/interpretacao-dos-resultados.html"><span class="status-dot" data-lesson-status="m05-a03" aria-hidden="true"></span><span>Interpretação dos resultados de sequenciamento</span></a></li>
+    <li><a href="../../curso/sequenciamento-de-nova-geracao/avaliacao.html"><span class="status-dot" data-assessment-dot="m05" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">06</span><span>Pipelines Bioinformáticos</span></summary>
+    <ul><li><a href="../../curso/pipelines-bioinformaticos/organizacao-e-pre-processamento.html"><span class="status-dot" data-lesson-status="m06-a01" aria-hidden="true"></span><span>Organização de pipelines e pré-processamento</span></a></li><li><a href="../../curso/pipelines-bioinformaticos/alinhamento-de-leituras.html"><span class="status-dot" data-lesson-status="m06-a02" aria-hidden="true"></span><span>Alinhamento de leituras</span></a></li><li><a href="../../curso/pipelines-bioinformaticos/automacao-e-reprodutibilidade.html"><span class="status-dot" data-lesson-status="m06-a03" aria-hidden="true"></span><span>Automação e reprodutibilidade</span></a></li>
+    <li><a href="../../curso/pipelines-bioinformaticos/avaliacao.html"><span class="status-dot" data-assessment-dot="m06" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">07</span><span>Variant Calling</span></summary>
+    <ul><li><a href="../../curso/variant-calling/variantes-geneticas-snps-e-indels.html"><span class="status-dot" data-lesson-status="m07-a01" aria-hidden="true"></span><span>Variantes genéticas: SNPs, indels e variantes estruturais</span></a></li><li><a href="../../curso/variant-calling/identificacao-de-variantes.html"><span class="status-dot" data-lesson-status="m07-a02" aria-hidden="true"></span><span>Identificação de variantes</span></a></li><li><a href="../../curso/variant-calling/anotacao-interpretacao-e-limitacoes.html"><span class="status-dot" data-lesson-status="m07-a03" aria-hidden="true"></span><span>Anotação, interpretação e limitações</span></a></li>
+    <li><a href="../../curso/variant-calling/avaliacao.html"><span class="status-dot" data-assessment-dot="m07" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">08</span><span>Transcriptômica e RNA-Seq</span></summary>
+    <ul><li><a href="../../curso/transcriptomica-e-rna-seq/fundamentos-de-transcriptomica.html"><span class="status-dot" data-lesson-status="m08-a01" aria-hidden="true"></span><span>Fundamentos de transcriptômica e RNA-Seq</span></a></li><li><a href="../../curso/transcriptomica-e-rna-seq/quantificacao-e-expressao-diferencial.html"><span class="status-dot" data-lesson-status="m08-a02" aria-hidden="true"></span><span>Quantificação e expressão diferencial</span></a></li><li><a href="../../curso/transcriptomica-e-rna-seq/rna-seq-avancado-e-visualizacao.html"><span class="status-dot" data-lesson-status="m08-a03" aria-hidden="true"></span><span>RNA-Seq avançado e visualização de resultados</span></a></li>
+    <li><a href="../../curso/transcriptomica-e-rna-seq/avaliacao.html"><span class="status-dot" data-assessment-dot="m08" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">09</span><span>Genômica Comparativa e Metagenômica</span></summary>
+    <ul><li><a href="../../curso/genomica-comparativa-e-metagenomica/comparacao-de-genomas-homologia-e-ortologia.html"><span class="status-dot" data-lesson-status="m09-a01" aria-hidden="true"></span><span>Comparação de genomas, homologia e ortologia</span></a></li><li><a href="../../curso/genomica-comparativa-e-metagenomica/filogenia-molecular.html"><span class="status-dot" data-lesson-status="m09-a02" aria-hidden="true"></span><span>Filogenia molecular</span></a></li><li><a href="../../curso/genomica-comparativa-e-metagenomica/microbioma-e-metagenomica.html"><span class="status-dot" data-lesson-status="m09-a03" aria-hidden="true"></span><span>Microbioma e análise metagenômica</span></a></li>
+    <li><a href="../../curso/genomica-comparativa-e-metagenomica/avaliacao.html"><span class="status-dot" data-assessment-dot="m09" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">10</span><span>Proteômica Estrutural e CRISPR</span></summary>
+    <ul><li><a href="../../curso/proteomica-estrutural-e-crispr/estrutura-de-proteinas-e-bancos-de-dados.html"><span class="status-dot" data-lesson-status="m10-a01" aria-hidden="true"></span><span>Estrutura de proteínas e bancos de dados proteicos</span></a></li><li><a href="../../curso/proteomica-estrutural-e-crispr/modelagem-estrutural-e-alphafold.html"><span class="status-dot" data-lesson-status="m10-a02" aria-hidden="true"></span><span>Modelagem estrutural e predição com IA</span></a></li><li><a href="../../curso/proteomica-estrutural-e-crispr/crispr-fundamentos-aplicacoes-e-etica.html"><span class="status-dot" data-lesson-status="m10-a03" aria-hidden="true"></span><span>CRISPR: fundamentos, aplicações e aspectos éticos</span></a></li>
+    <li><a href="../../curso/proteomica-estrutural-e-crispr/avaliacao.html"><span class="status-dot" data-assessment-dot="m10" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">11</span><span>Single Cell e Multi-Omics</span></summary>
+    <ul><li><a href="../../curso/single-cell-e-multi-omics/single-cell-rna-sequencing.html"><span class="status-dot" data-lesson-status="m11-a01" aria-hidden="true"></span><span>Single-cell RNA sequencing</span></a></li><li><a href="../../curso/single-cell-e-multi-omics/analise-de-populacoes-celulares.html"><span class="status-dot" data-lesson-status="m11-a02" aria-hidden="true"></span><span>Análise de populações celulares</span></a></li><li><a href="../../curso/single-cell-e-multi-omics/multi-omics-integracao.html"><span class="status-dot" data-lesson-status="m11-a03" aria-hidden="true"></span><span>Multi-ômica: genômica, transcriptômica, proteômica e integração</span></a></li>
+    <li><a href="../../curso/single-cell-e-multi-omics/avaliacao.html"><span class="status-dot" data-assessment-dot="m11" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details open><summary><span class="mod-num">12</span><span>Machine Learning e Inteligência Artificial</span></summary>
+    <ul><li><a href="../../curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html" aria-current="page"><span class="status-dot" data-lesson-status="m12-a01" aria-hidden="true"></span><span>Fundamentos de machine learning</span></a></li><li><a href="../../curso/machine-learning-e-inteligencia-artificial/classificacao-agrupamento-e-avaliacao.html"><span class="status-dot" data-lesson-status="m12-a02" aria-hidden="true"></span><span>Classificação, agrupamento e avaliação de modelos</span></a></li><li><a href="../../curso/machine-learning-e-inteligencia-artificial/ia-na-genomica-limitacoes-e-responsabilidade.html"><span class="status-dot" data-lesson-status="m12-a03" aria-hidden="true"></span><span>IA aplicada à genômica: limitações e responsabilidade científica</span></a></li>
+    <li><a href="../../curso/machine-learning-e-inteligencia-artificial/avaliacao.html"><span class="status-dot" data-assessment-dot="m12" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details>
+  <p class="mt-4"><a class="btn btn--sm" href="../../curso/avaliacao-final.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/></svg>Avaliação final</a></p>
+</nav>
+  <article class="lesson-main" aria-labelledby="lesson-title">
+    <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="../../index.html">Início</a></li><li><a href="../../curso/index.html">Curso</a></li><li><a href="../../curso/machine-learning-e-inteligencia-artificial/index.html">Módulo 12</a></li><li><span aria-current="page">Fundamentos de machine learning</span></li></ol></nav>
+    <div class="lesson-toolbar">
+      <button class="btn btn--sm open-course-nav" type="button" data-open-course-nav aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Aulas do curso</button>
+      <button class="btn btn--sm fav-btn" type="button" data-fav="m12-a01" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Favoritar</span></button>
+      <button class="btn btn--sm btn--ghost" type="button" data-share><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Compartilhar</button>
+    </div>
+    <header class="lesson-head">
+      <div class="lesson-meta"><span>Módulo 12 · Machine Learning e Inteligência Artificial</span><span class="badge badge--lvl-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Nível 3 · Avançado</span></div>
+      <h1 id="lesson-title">Fundamentos de machine learning</h1>
+      <div class="lesson-meta"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 15 min de leitura</span><span>·</span><span>Aula 1 de 3</span><span class="badge badge--success" data-lesson-done-badge hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Concluída</span></div>
+      <div class="lesson-progress"><div><div class="progress-label"><span>Progresso do módulo</span><span data-progress-text="m12">—</span></div><span class="progress" role="progressbar" aria-label="Progresso do módulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress="m12"><span class="progress-bar"></span></span></div><div><div class="progress-label"><span>Progresso geral</span><span data-progress-text="overall">—</span></div><span class="progress" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress="overall"><span class="progress-bar"></span></span></div></div>
+    </header>
+    <details class="toc-mobile"><summary>Nesta aula</summary><ol><li><a href="#objetivos">Objetivos</a></li><li><a href="#o-que-e">O que é machine learning</a></li><li><a href="#tipos">Tipos de aprendizado</a></li><li><a href="#sobreajuste">Sobreajuste e a maldição da dimensionalidade</a></li><li><a href="#divisao">Treino, validação e teste</a></li><li><a href="#exemplo">Exemplo prático</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#conceitos-chave">Conceitos-chave</a></li><li><a href="#exercicios">Exercícios</a></li><li><a href="#referencias">Referências</a></li></ol></details>
+    <section class="lesson-box objectives" id="objetivos" aria-labelledby="objetivos-t"><h2 id="objetivos-t">Objetivos de aprendizado</h2><ul class="check-list"><li>Definir machine learning e seus componentes: dados, atributos, rótulos e modelo.</li><li>Diferenciar aprendizado supervisionado e não supervisionado.</li><li>Explicar sobreajuste e o papel da separação treino/validação/teste.</li></ul></section>
+    <div class="prose"><h2 id="o-que-e">O que é machine learning</h2>
+<p><strong>Machine learning</strong> (aprendizado de máquina) é um ramo da inteligência artificial em que algoritmos aprendem padrões a partir de exemplos, em vez de seguir regras programadas explicitamente. Em biologia, isso é útil quando as relações entre dados e resultados são complexas demais para regras simples — por exemplo, prever o tipo de tumor a partir de milhares de genes.</p>
+<p>Vocabulário básico:</p>
+<dl>
+  <dt>Amostra (observação)</dt><dd>Uma unidade de análise: um paciente, uma célula, uma sequência.</dd>
+  <dt>Atributos (features)</dt><dd>Variáveis que descrevem a amostra: expressão de genes, presença de variantes, composição de k-mers.</dd>
+  <dt>Rótulo (target)</dt><dd>O que se quer prever: subtipo de tumor, resposta a tratamento, patogenicidade.</dd>
+  <dt>Modelo</dt><dd>Função aprendida que relaciona atributos ao rótulo.</dd>
+</dl>
+
+<h2 id="tipos">Tipos de aprendizado</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Tipo</th><th>Objetivo</th><th>Exemplos em biologia</th></tr></thead>
+  <tbody>
+    <tr><td>Supervisionado — classificação</td><td>Prever categorias a partir de exemplos rotulados</td><td>Subtipo de câncer; variante patogênica ou benigna</td></tr>
+    <tr><td>Supervisionado — regressão</td><td>Prever valores contínuos</td><td>Idade biológica a partir de metilação; nível de expressão</td></tr>
+    <tr><td>Não supervisionado — agrupamento</td><td>Encontrar grupos sem rótulos</td><td>Tipos celulares em scRNA-seq; subgrupos de pacientes</td></tr>
+    <tr><td>Não supervisionado — redução de dimensionalidade</td><td>Resumir muitas variáveis em poucas</td><td>PCA, UMAP</td></tr>
+    <tr><td>Autossupervisionado</td><td>Aprender representações a partir da própria estrutura dos dados</td><td>Modelos de linguagem de proteínas treinados para prever aminoácidos ocultos</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="sobreajuste">Sobreajuste e a maldição da dimensionalidade</h2>
+<p>Um modelo complexo pode “decorar” os dados de treino, incluindo ruído, e falhar em dados novos — é o <strong>sobreajuste</strong> (<em>overfitting</em>). Em genômica, o risco é alto porque é comum ter <strong>muito mais atributos do que amostras</strong> (20 mil genes e 100 pacientes): sempre haverá combinações de genes que separam perfeitamente as amostras por acaso.</p>
+<p>Estratégias de controle:</p>
+<ul>
+  <li><strong>Regularização</strong> (penalidades L1/Lasso e L2/Ridge), que limitam a complexidade;</li>
+  <li><strong>seleção de atributos</strong> feita corretamente (dentro da validação);</li>
+  <li><strong>mais dados</strong> e modelos mais simples quando possível.</li>
+</ul>
+
+<h2 id="divisao">Treino, validação e teste</h2>
+<ul class="flow" aria-label="Divisão dos dados"><li>Treino: ajustar o modelo</li><li>Validação: escolher hiperparâmetros</li><li>Teste: estimar desempenho final (uma vez)</li></ul>
+<p>Com poucos dados, usa-se <strong>validação cruzada</strong> (k-fold): os dados são divididos em k partes e o modelo é treinado k vezes, cada vez avaliado em uma parte diferente. O melhor teste de generalização, porém, é uma <strong>coorte externa independente</strong>, de outro centro ou população.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Formulando o problema</span>
+  <p><strong>Pergunta:</strong> é possível prever, a partir da expressão gênica do tumor no diagnóstico, quais pacientes responderão a uma terapia?</p>
+  <ul>
+    <li>Amostras: pacientes (não leituras ou células).</li>
+    <li>Atributos: expressão normalizada de genes.</li>
+    <li>Rótulo: respondeu / não respondeu, definido por critério clínico prévio.</li>
+    <li>Tipo: classificação supervisionada binária.</li>
+    <li>Riscos: poucas amostras, classes desbalanceadas, efeitos de lote entre hospitais.</li>
+  </ul>
+</div>
+</div>
+    <section class="lesson-box" id="resumo" aria-labelledby="resumo-t"><h2 id="resumo-t">Resumo</h2><p class="mb-0">Machine learning é o conjunto de métodos que aprendem padrões a partir de dados. No aprendizado supervisionado, o modelo aprende a prever rótulos conhecidos (classificação ou regressão); no não supervisionado, encontra estrutura sem rótulos (agrupamento, redução de dimensionalidade). Dados biológicos costumam ter muito mais atributos que amostras, o que favorece o sobreajuste; por isso, separar treino, validação e teste é obrigatório.</p></section>
+    <section class="lesson-box" id="conceitos-chave" aria-labelledby="cc-t"><h2 id="cc-t">Conceitos-chave</h2><div class="key-concepts"><span class="badge">Machine learning</span><span class="badge">Atributo (feature)</span><span class="badge">Rótulo</span><span class="badge">Supervisionado</span><span class="badge">Não supervisionado</span><span class="badge">Sobreajuste</span><span class="badge">Treino, validação e teste</span></div>
+      <p class="mt-4 mb-0 small">No glossário: <a href="../../glossario/index.html#machine-learning">Machine learning</a> · <a href="../../glossario/index.html#aprendizado-supervisionado">Aprendizado supervisionado</a> · <a href="../../glossario/index.html#aprendizado-nao-supervisionado">Aprendizado não supervisionado</a> · <a href="../../glossario/index.html#sobreajuste">Sobreajuste</a> · <a href="../../glossario/index.html#validacao-cruzada">Validação cruzada</a></p></section>
+    <section id="exercicios" aria-labelledby="ex-t" class="mt-6"><h2 id="ex-t">Exercícios de fixação</h2><p class="muted">Responda para receber a correção e a explicação. Os resultados ficam no seu histórico.</p><div data-quiz-root="exercise"><noscript><p class="alert alert--warning">Ative o JavaScript para responder aos exercícios.</p></noscript></div></section>
+    <section class="lesson-box refs" id="referencias" aria-labelledby="ref-t"><h2 id="ref-t">Referências</h2><ol><li>Libbrecht MW, Noble WS. Machine learning applications in genetics and genomics. Nature Reviews Genetics, 16(6): 321–332, 2015. <a class="ext-link" href="https://doi.org/10.1038/nrg3920" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li><li>Hastie T, Tibshirani R, Friedman J. The Elements of Statistical Learning. 2ª ed. Springer, 2009 (disponibilizado gratuitamente pelos autores). <a class="ext-link" href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li><li>Greener JG, Kandathil SM, Moffat L, Jones DT. A guide to machine learning for biologists. Nature Reviews Molecular Cell Biology, 23: 40–55, 2022. <a class="ext-link" href="https://doi.org/10.1038/s41580-021-00407-0" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li></ol></section>
+    <div class="complete-box" data-complete-box>
+      <div><strong data-complete-title>Terminou a leitura?</strong><p class="mb-0 small muted" data-complete-text>Marque a aula como concluída para registrar seu progresso.</p></div>
+      <button class="btn btn--primary" type="button" data-complete="m12-a01" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluída</span></button>
+    </div>
+    <nav class="pager" aria-label="Navegação entre aulas">
+      <a class="prev" href="../../curso/single-cell-e-multi-omics/multi-omics-integracao.html"><small>Aula anterior</small>Multi-ômica: genômica, transcriptômica, proteômica e integração</a>
+      <a class="next" href="../../curso/machine-learning-e-inteligencia-artificial/classificacao-agrupamento-e-avaliacao.html"><small>Próxima aula</small>Classificação, agrupamento e avaliação de modelos</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="Sumário da aula"><p class="course-nav-title">Nesta aula</p><ol><li><a href="#objetivos">Objetivos</a></li><li><a href="#o-que-e">O que é machine learning</a></li><li><a href="#tipos">Tipos de aprendizado</a></li><li><a href="#sobreajuste">Sobreajuste e a maldição da dimensionalidade</a></li><li><a href="#divisao">Treino, validação e teste</a></li><li><a href="#exemplo">Exemplo prático</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#conceitos-chave">Conceitos-chave</a></li><li><a href="#exercicios">Exercícios</a></li><li><a href="#referencias">Referências</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span>Portal Bioinformática</span></div>
+        <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
+        <p class="footer-note">Versão 2.0.2 · currículo 2026.2</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Aprender</h2>
+        <ul class="footer-list">
+          <li><a href="../../curso/index.html">Curso completo</a></li>
+          <li><a href="../../aprendizado/index.html">Meu aprendizado</a></li>
+          <li><a href="../../laboratorio/index.html">Laboratório</a></li>
+          <li><a href="../../ferramentas/index.html">Ferramentas científicas</a></li>
+          <li><a href="../../glossario/index.html">Glossário</a></li>
+          <li><a href="../../biblioteca/index.html">Biblioteca</a></li>
+          <li><a href="../../blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Portal</h2>
+        <ul class="footer-list">
+          <li><a href="../../sobre/index.html">Sobre e créditos</a></li>
+          <li><a href="../../contato/index.html">Contato</a></li>
+          <li><a href="../../certificacao/index.html">Certificação (futura)</a></li>
+          <li><a href="../../privacidade/index.html">Política de Privacidade</a></li>
+          <li><a href="../../termos/index.html">Termos de Uso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Webmatte Soluções Web</h2>
+        <address>
+          <ul class="footer-list">
+            <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
+            <li>CNPJ: 17.503.896/0001-24</li>
+            <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
+            <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
+            <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://webmatte.com.br/" rel="noopener" target="_blank" data-external>webmatte.com.br<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Webmatte Soluções Web. Curadoria educacional e responsabilidade editorial: Webmatte Soluções Web.</span>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="page-data">{"lessonId":"m12-a01","moduleId":"m12","exercises":[{"id":"m12-a01-e1","type":"mc","prompt":"Prever se um tumor é de subtipo A ou B a partir da expressão gênica, usando amostras já classificadas, é um problema de:","options":["Aprendizado não supervisionado (agrupamento)","Aprendizado supervisionado (classificação)","Aprendizado supervisionado (regressão)","Aprendizado por reforço"],"answer":1,"explanation":"Há rótulos conhecidos (subtipos) e o objetivo é prever uma categoria: classificação supervisionada."},{"id":"m12-a01-e2","type":"tf","prompt":"Um modelo com 100% de acurácia nos dados de treino e 55% em dados novos é um exemplo típico de subajuste (underfitting).","answer":false,"explanation":"Falso. Desempenho excelente no treino e fraco em dados novos indica sobreajuste (overfitting): o modelo 'decorou' os dados de treino, inclusive o ruído. No subajuste, o desempenho é ruim também no treino."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.2"></script>
+</body>
+</html>

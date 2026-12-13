@@ -1,0 +1,54 @@
+<h2 id="alinhamento">Alinhamento: global e local</h2>
+<p>Alinhar duas sequências significa dispô-las lado a lado, inserindo <em>gaps</em> quando necessário, para maximizar as correspondências. Há dois tipos principais:</p>
+<ul>
+  <li><strong>Global</strong> (Needleman–Wunsch): alinha as sequências inteiras; útil para sequências de tamanho e conteúdo semelhantes.</li>
+  <li><strong>Local</strong> (Smith–Waterman): encontra a região mais similar entre as sequências; útil para achar domínios ou genes em trechos maiores.</li>
+</ul>
+<p>Os alinhamentos são pontuados por um sistema de escores: recompensas para correspondências, penalidades para diferenças e para gaps. Em proteínas, usam-se <strong>matrizes de substituição</strong> como <strong>BLOSUM62</strong> (padrão do blastp), que atribuem escores maiores a trocas entre aminoácidos de propriedades semelhantes.</p>
+
+<h2 id="como-funciona">Como o BLAST funciona</h2>
+<p>Comparar uma sequência com milhões de outras por Smith–Waterman seria lento. O BLAST usa uma <strong>heurística</strong>: localiza pequenas “palavras” (k-mers) de alto escore compartilhadas entre consulta e banco e estende esses pontos de partida em alinhamentos locais. O resultado é muito mais rápido, ao custo de eventualmente perder alinhamentos fracos.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Programas do BLAST</caption>
+  <thead><tr><th>Programa</th><th>Consulta</th><th>Banco</th><th>Uso típico</th></tr></thead>
+  <tbody>
+    <tr><td>blastn</td><td>Nucleotídeos</td><td>Nucleotídeos</td><td>Identificar a origem de uma sequência de DNA; megablast para sequências muito similares</td></tr>
+    <tr><td>blastp</td><td>Proteína</td><td>Proteínas</td><td>Encontrar proteínas homólogas</td></tr>
+    <tr><td>blastx</td><td>Nucleotídeos (traduzidos)</td><td>Proteínas</td><td>Descobrir que proteína um trecho de DNA pode codificar</td></tr>
+    <tr><td>tblastn</td><td>Proteína</td><td>Nucleotídeos (traduzidos)</td><td>Procurar genes não anotados em genomas</td></tr>
+    <tr><td>tblastx</td><td>Nucleotídeos (traduzidos)</td><td>Nucleotídeos (traduzidos)</td><td>Comparações distantes entre DNAs (custoso)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="metricas">Como ler o resultado</h2>
+<dl>
+  <dt>Score e bit score</dt>
+  <dd>Soma dos escores do alinhamento. O <em>bit score</em> é normalizado e permite comparar buscas feitas com parâmetros diferentes.</dd>
+  <dt>E-value (valor esperado)</dt>
+  <dd>Número de alinhamentos com escore igual ou maior esperados <strong>por acaso</strong> em um banco daquele tamanho. Valores próximos de zero (ex.: <code>1e-30</code>) indicam alta significância; valores próximos de 1 ou maiores indicam que o alinhamento pode ser casual. Muitos usuários adotam limiares como 1e-5, mas o valor depende do objetivo.</dd>
+  <dt>Identidade (%)</dt>
+  <dd>Proporção de posições idênticas no trecho alinhado.</dd>
+  <dt>Cobertura da consulta (query cover)</dt>
+  <dd>Fração da sequência de consulta incluída no alinhamento. Alta identidade com baixa cobertura indica similaridade apenas parcial.</dd>
+</dl>
+
+<h2 id="armadilhas">Armadilhas comuns</h2>
+<ul>
+  <li><strong>Similaridade não é homologia garantida:</strong> homologia significa ancestralidade comum; a similaridade significativa é evidência para inferi-la.</li>
+  <li><strong>Regiões de baixa complexidade</strong> (ex.: repetições <span class="seq">ATATATAT</span>) geram alinhamentos falsos; por isso o BLAST aplica filtros por padrão.</li>
+  <li><strong>Anotações herdadas:</strong> um resultado do banco pode ter função atribuída por similaridade, sem validação experimental. Prefira bancos curados para inferir função.</li>
+  <li><strong>Contaminação:</strong> sequências depositadas podem conter vetores ou DNA de outros organismos.</li>
+  <li>Sempre registre o programa, o banco (e sua data), e os parâmetros da busca.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Lendo uma linha de resultado (dados sintéticos)</span>
+  <pre><code>Descrição                    Score  Query cover  E-value  Identidade
+Gene X [Espécie A]           1053   100%         0.0      99.2%
+Gene X [Espécie B]            856    98%         0.0      93.7%
+Proteína hipotética [Esp. C]   48    12%         2.1      88.0%</code></pre>
+  <p>Os dois primeiros alinhamentos cobrem quase toda a consulta e têm E-value 0,0 (abaixo da precisão exibida): são fortes candidatos a homólogos. O terceiro tem alta identidade, mas cobre só 12% da consulta e tem E-value 2,1 — o esperado seriam cerca de 2 alinhamentos assim por acaso. Pratique na <a href="{{root}}laboratorio/index.html#atividade-blast">atividade de BLAST</a> do Laboratório.</p>
+</div>

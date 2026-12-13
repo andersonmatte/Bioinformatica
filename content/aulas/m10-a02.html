@@ -1,0 +1,54 @@
+<h2 id="por-que-modelar">Por que modelar</h2>
+<p>O número de sequências proteicas conhecidas é muitas ordens de grandeza maior que o número de estruturas determinadas experimentalmente. A modelagem computacional preenche essa lacuna, gerando hipóteses estruturais para estudar função, variantes e interações.</p>
+
+<h2 id="abordagens">Abordagens clássicas</h2>
+<ul>
+  <li><strong>Modelagem por homologia (comparativa):</strong> se a proteína-alvo tem similaridade suficiente com uma proteína de estrutura conhecida (o molde), constrói-se um modelo a partir do alinhamento. A qualidade cai com a redução da identidade entre alvo e molde. Exemplo: SWISS-MODEL, MODELLER.</li>
+  <li><strong>Threading (reconhecimento de enovelamento):</strong> procura enovelamentos compatíveis mesmo quando a similaridade de sequência é baixa.</li>
+  <li><strong>Predição <em>de novo</em> / <em>ab initio</em>:</strong> prevê a estrutura sem molde, a partir de princípios físicos ou estatísticos.</li>
+</ul>
+<p>A competição bienal <strong>CASP</strong> avalia, às cegas, a acurácia desses métodos em estruturas ainda não publicadas.</p>
+
+<h2 id="alphafold">A revolução do aprendizado profundo</h2>
+<p>No CASP14 (2020), o <strong>AlphaFold</strong> (DeepMind) atingiu acurácia comparável à experimental para grande parte dos alvos. O método combina informações de alinhamentos múltiplos de sequências homólogas (coevolução) com uma arquitetura de rede neural que raciocina sobre a geometria da proteína. O <strong>RoseTTAFold</strong> (Baker lab) seguiu princípios semelhantes. Em 2024, o Prêmio Nobel de Química reconheceu Demis Hassabis e John Jumper pela predição de estruturas e David Baker pelo desenho computacional de proteínas.</p>
+<p>O <strong>AlphaFold Protein Structure Database</strong>, mantido pelo EMBL-EBI em parceria com a DeepMind, disponibiliza centenas de milhões de modelos, cobrindo grande parte das sequências do UniProt.</p>
+
+<h2 id="confianca">Interpretando a confiança</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Faixas de pLDDT usadas pelo AlphaFold DB</caption>
+  <thead><tr><th>pLDDT</th><th>Interpretação</th></tr></thead>
+  <tbody>
+    <tr><td>&gt; 90</td><td>Confiança muito alta; esqueleto e muitas cadeias laterais confiáveis</td></tr>
+    <tr><td>70–90</td><td>Confiança: esqueleto geralmente bem modelado</td></tr>
+    <tr><td>50–70</td><td>Baixa confiança</td></tr>
+    <tr><td>&lt; 50</td><td>Muito baixa; frequentemente regiões desordenadas</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O <strong>PAE</strong> (<em>predicted aligned error</em>) indica a confiança na posição relativa entre partes da proteína: um modelo pode ter domínios individualmente confiáveis, mas orientação incerta entre eles.</p>
+<div class="callout callout--warning">
+  <span class="callout-title">Limites de modelos preditos</span>
+  <ul>
+    <li>Normalmente não incluem ligantes, íons, cofatores e modificações.</li>
+    <li>Representam uma conformação; proteínas se movimentam.</li>
+    <li>O efeito de uma única mutação pontual na estrutura geralmente não é previsto de forma confiável apenas comparando modelos.</li>
+  </ul>
+</div>
+
+<h2 id="docking">Docking e dinâmica molecular</h2>
+<ul>
+  <li><strong>Docking molecular</strong> prevê como um ligante (por exemplo, candidato a fármaco) se encaixa em um sítio da proteína e estima a afinidade (AutoDock Vina, entre outros). É útil para triagem virtual, mas as pontuações são aproximações e exigem validação experimental.</li>
+  <li><strong>Dinâmica molecular</strong> simula o movimento dos átomos ao longo do tempo com campos de força físicos (GROMACS, AMBER, NAMD), explorando flexibilidade e estabilidade.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Avaliando um modelo do AlphaFold DB</span>
+  <ol>
+    <li>No <a href="https://alphafold.ebi.ac.uk/" rel="noopener">AlphaFold DB</a>, busque uma proteína pelo acesso do UniProt.</li>
+    <li>Observe a coloração por pLDDT: azul-escuro (alta confiança) a laranja (muito baixa).</li>
+    <li>Abra o gráfico de PAE: blocos escuros na diagonal indicam domínios bem definidos; regiões claras fora da diagonal indicam orientação incerta entre domínios.</li>
+    <li>Verifique se há estrutura experimental no PDB para comparar.</li>
+  </ol>
+</div>

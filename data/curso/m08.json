@@ -1,0 +1,98 @@
+{
+  "id": "m08",
+  "number": 8,
+  "slug": "transcriptomica-e-rna-seq",
+  "title": "Transcriptômica e RNA-Seq",
+  "level": 2,
+  "icon": "chart",
+  "summary": "Fundamentos de transcriptômica, RNA-Seq, quantificação da expressão gênica, expressão diferencial, análises avançadas e visualização de resultados.",
+  "objectives": [
+    "Planejar um experimento de RNA-Seq com réplicas adequadas.",
+    "Quantificar expressão e escolher a normalização apropriada.",
+    "Interpretar resultados de expressão diferencial (log2FC e FDR).",
+    "Usar visualizações como PCA, volcano plot e heatmap e realizar análise funcional."
+  ],
+  "lessons": [
+    {
+      "id": "m08-a01",
+      "slug": "fundamentos-de-transcriptomica",
+      "title": "Fundamentos de transcriptômica e RNA-Seq",
+      "minutes": 14,
+      "objectives": [
+        "Definir transcriptoma e explicar por que ele varia.",
+        "Descrever as etapas de laboratório e computacionais do RNA-Seq.",
+        "Reconhecer decisões de desenho experimental: réplicas, profundidade, seleção de RNA."
+      ],
+      "keyConcepts": ["Transcriptoma", "RNA-Seq", "cDNA", "Seleção poli-A", "Depleção de rRNA", "Biblioteca fita-específica", "Réplica biológica"],
+      "summary": "O transcriptoma é o conjunto de RNAs de uma célula ou tecido em determinado momento e condição. No RNA-Seq, o RNA é convertido em cDNA e sequenciado; as leituras são alinhadas ou atribuídas a transcritos e contadas. O desenho experimental — especialmente réplicas biológicas e controle de efeitos de lote — determina o que pode ser concluído.",
+      "glossary": ["transcriptoma", "rna-seq", "cdna", "replica-biologica", "efeito-de-lote"],
+      "references": [
+        { "text": "Wang Z, Gerstein M, Snyder M. RNA-Seq: a revolutionary tool for transcriptomics. Nature Reviews Genetics, 10(1): 57–63, 2009.", "url": "https://doi.org/10.1038/nrg2484" },
+        { "text": "Conesa A et al. A survey of best practices for RNA-seq data analysis. Genome Biology, 17: 13, 2016.", "url": "https://doi.org/10.1186/s13059-016-0881-8" },
+        { "text": "Schurch NJ et al. How many biological replicates are needed in an RNA-seq experiment and which differential expression tool should you use? RNA, 22(6): 839–851, 2016.", "url": "https://doi.org/10.1261/rna.053959.115" }
+      ],
+      "exercises": [
+        { "id": "m08-a01-e1", "type": "mc", "prompt": "Qual é a principal finalidade das réplicas biológicas em RNA-Seq?", "options": ["Aumentar a profundidade de sequenciamento de cada amostra individual", "Estimar a variabilidade natural entre amostras para testes estatísticos", "Corrigir automaticamente efeitos de lote entre diferentes corridas de sequenciamento", "Dispensar a etapa de normalização das contagens"], "answer": 1, "explanation": "Sem réplicas biológicas não é possível separar a diferença entre condições da variação natural entre indivíduos ou culturas." },
+        { "id": "m08-a01-e2", "type": "tf", "prompt": "A seleção por cauda poli-A enriquece principalmente RNAs mensageiros maduros.", "answer": true, "explanation": "Verdadeiro. Ela captura RNAs poliadenilados (a maioria dos mRNAs), excluindo grande parte do rRNA; a depleção de rRNA é alternativa para incluir RNAs não poliadenilados." }
+      ]
+    },
+    {
+      "id": "m08-a02",
+      "slug": "quantificacao-e-expressao-diferencial",
+      "title": "Quantificação e expressão diferencial",
+      "minutes": 18,
+      "objectives": [
+        "Gerar uma matriz de contagens por alinhamento ou pseudoalinhamento.",
+        "Comparar CPM, TPM e normalizações para análise diferencial.",
+        "Interpretar log2 fold change e p-valor ajustado (FDR)."
+      ],
+      "keyConcepts": ["Matriz de contagens", "featureCounts", "Salmon", "TPM", "Normalização", "DESeq2", "edgeR", "log2 fold change", "FDR"],
+      "summary": "A expressão é quantificada contando leituras por gene (featureCounts, HTSeq) ou estimando abundâncias de transcritos (Salmon, kallisto). Medidas como TPM servem para comparar dentro da amostra, enquanto a análise diferencial usa contagens brutas com normalizações próprias em ferramentas como DESeq2 e edgeR, baseadas na distribuição binomial negativa. Resultados combinam tamanho de efeito (log2FC) e significância corrigida para múltiplos testes (FDR).",
+      "glossary": ["expressao-diferencial", "fold-change", "fdr", "tpm", "normalizacao", "p-valor"],
+      "references": [
+        { "text": "Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biology, 15: 550, 2014.", "url": "https://doi.org/10.1186/s13059-014-0550-8" },
+        { "text": "Robinson MD, McCarthy DJ, Smyth GK. edgeR: a Bioconductor package for differential expression analysis of digital gene expression data. Bioinformatics, 26(1): 139–140, 2010.", "url": "https://doi.org/10.1093/bioinformatics/btp616" },
+        { "text": "Patro R et al. Salmon provides fast and bias-aware quantification of transcript expression. Nature Methods, 14(4): 417–419, 2017.", "url": "https://doi.org/10.1038/nmeth.4197" },
+        { "text": "Liao Y, Smyth GK, Shi W. featureCounts: an efficient general purpose program for assigning sequence reads to genomic features. Bioinformatics, 30(7): 923–930, 2014.", "url": "https://doi.org/10.1093/bioinformatics/btt656" },
+        { "text": "Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society B, 57(1): 289–300, 1995.", "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" }
+      ],
+      "exercises": [
+        { "id": "m08-a02-e1", "type": "mc", "prompt": "Um gene tem log2 fold change = −2 entre tratado e controle. O que isso significa?", "options": ["Expressão 2 vezes maior no tratado", "Expressão 4 vezes menor no tratado", "Expressão 2 vezes menor no tratado", "Expressão inalterada"], "answer": 1, "explanation": "log2FC = −2 corresponde a uma razão de 2^(−2) = 1/4: a expressão no tratado é um quarto da expressão no controle." },
+        { "id": "m08-a02-e2", "type": "tf", "prompt": "Ao testar 20.000 genes com p < 0,05 sem correção, espera-se cerca de 1.000 falsos positivos mesmo sem nenhuma diferença real.", "answer": true, "explanation": "Verdadeiro. 5% de 20.000 = 1.000. Por isso se usa correção para múltiplos testes, como o controle do FDR de Benjamini–Hochberg." }
+      ]
+    },
+    {
+      "id": "m08-a03",
+      "slug": "rna-seq-avancado-e-visualizacao",
+      "title": "RNA-Seq avançado e visualização de resultados",
+      "minutes": 16,
+      "objectives": [
+        "Interpretar PCA, MA plot, volcano plot e heatmap.",
+        "Realizar e interpretar análises de enriquecimento funcional.",
+        "Reconhecer análises avançadas: isoformas, splicing alternativo e efeitos de lote."
+      ],
+      "keyConcepts": ["PCA", "Volcano plot", "MA plot", "Heatmap", "Gene Ontology", "GSEA", "Splicing alternativo", "Isoformas"],
+      "summary": "Visualizações ajudam a avaliar a qualidade e comunicar resultados: PCA mostra agrupamentos e possíveis efeitos de lote; volcano e MA plots resumem efeito e significância; heatmaps mostram padrões em grupos de genes. Análises de enriquecimento (GO, KEGG, Reactome, GSEA) traduzem listas de genes em processos biológicos. Análises avançadas investigam isoformas e splicing alternativo.",
+      "glossary": ["pca", "gene-ontology", "gsea", "splicing", "isoforma"],
+      "references": [
+        { "text": "Ashburner M et al. Gene Ontology: tool for the unification of biology. Nature Genetics, 25(1): 25–29, 2000.", "url": "https://doi.org/10.1038/75556" },
+        { "text": "Subramanian A et al. Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. PNAS, 102(43): 15545–15550, 2005.", "url": "https://doi.org/10.1073/pnas.0506580102" },
+        { "text": "Shen S et al. rMATS: robust and flexible detection of differential alternative splicing from replicate RNA-Seq data. PNAS, 111(51): E5593–E5601, 2014.", "url": "https://doi.org/10.1073/pnas.1419161111" },
+        { "text": "Bioconductor — software aberto para análise de dados genômicos.", "url": "https://bioconductor.org/" },
+        { "text": "Kanehisa M, Goto S. KEGG: Kyoto Encyclopedia of Genes and Genomes. Nucleic Acids Research, 28(1): 27–30, 2000.", "url": "https://doi.org/10.1093/nar/28.1.27" }
+      ],
+      "exercises": [
+        { "id": "m08-a03-e1", "type": "mc", "prompt": "Em uma PCA, as amostras se agrupam pela data de processamento, e não pela condição experimental. O que isso sugere?", "options": ["Um forte efeito de lote", "Que não há genes expressos", "Que a normalização é desnecessária", "Que o experimento confirmou a hipótese"], "answer": 0, "explanation": "Agrupamento por data de processamento indica variação técnica (efeito de lote), que deve ser considerada no modelo estatístico ou evitada no desenho." },
+        { "id": "m08-a03-e2", "type": "tf", "prompt": "Em um volcano plot, o eixo x mostra o −log10 do p-valor e o eixo y mostra o log2 fold change.", "answer": false, "explanation": "Falso. É o contrário: o eixo x mostra o log2 fold change (magnitude e direção do efeito) e o eixo y mostra o −log10 do p-valor (significância). Os genes mais interessantes ficam nas regiões superiores esquerda e direita." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m08-q1", "type": "mc", "prompt": "Por que alinhadores como STAR e HISAT2 são usados em RNA-Seq em vez de alinhadores de DNA comuns?", "options": ["Porque leituras de RNA-Seq podem atravessar junções entre éxons", "Porque o RNA contém uracila, que os alinhadores de DNA não conseguem reconhecer", "Porque são os únicos alinhadores capazes de ler arquivos FASTQ", "Porque dispensam o uso de um genoma de referência"], "answer": 0, "explanation": "Leituras derivadas de mRNA maduro podem conter partes de dois éxons separados por um íntron no genoma." },
+    { "id": "m08-q2", "type": "mc", "prompt": "Qual medida é apropriada para comparar a abundância relativa de genes dentro de uma mesma amostra, considerando o comprimento dos transcritos?", "options": ["Contagem bruta", "TPM", "p-valor", "MAPQ"], "answer": 1, "explanation": "O TPM normaliza pelo comprimento e pela profundidade, somando 1 milhão por amostra; para análise diferencial, usam-se contagens com métodos próprios." },
+    { "id": "m08-q3", "type": "tf", "prompt": "DESeq2 e edgeR modelam contagens de RNA-Seq usando a distribuição binomial negativa.", "answer": true, "explanation": "Verdadeiro. Essa distribuição acomoda a sobredispersão (variância maior que a média) observada em contagens entre réplicas." },
+    { "id": "m08-q4", "type": "mc", "prompt": "O que o FDR (taxa de falsas descobertas) controla?", "options": ["A proporção esperada de falsos positivos entre os resultados declarados significativos", "A probabilidade de ocorrer pelo menos um falso positivo entre todos os testes realizados", "A proporção de genes realmente diferenciais que deixam de ser detectados", "A qualidade média das bases sequenciadas"], "answer": 0, "explanation": "Um FDR de 5% significa que se espera que cerca de 5% dos genes declarados significativos sejam falsos positivos." },
+    { "id": "m08-q5", "type": "mc", "prompt": "Qual análise testa se um conjunto predefinido de genes tende a estar no topo ou na base de uma lista ordenada de genes?", "options": ["GSEA", "BLAST", "Variant calling", "Montagem de novo"], "answer": 0, "explanation": "A Gene Set Enrichment Analysis avalia conjuntos de genes ao longo de uma lista ordenada, sem exigir um corte de significância." },
+    { "id": "m08-q6", "type": "tf", "prompt": "Uma diferença de expressão estatisticamente significativa sempre implica relevância biológica.", "answer": false, "explanation": "Falso. Com muitas réplicas, mudanças mínimas podem ser significativas; avalie também o tamanho do efeito e o contexto biológico." }
+  ]
+}

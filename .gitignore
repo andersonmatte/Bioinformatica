@@ -1,0 +1,5 @@
+# Dependências e artefatos locais de teste
+node_modules/
+test-results/
+tests/output/
+*.log

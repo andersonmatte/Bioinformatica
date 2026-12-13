@@ -1,0 +1,49 @@
+<h2 id="o-que-e">O que é machine learning</h2>
+<p><strong>Machine learning</strong> (aprendizado de máquina) é um ramo da inteligência artificial em que algoritmos aprendem padrões a partir de exemplos, em vez de seguir regras programadas explicitamente. Em biologia, isso é útil quando as relações entre dados e resultados são complexas demais para regras simples — por exemplo, prever o tipo de tumor a partir de milhares de genes.</p>
+<p>Vocabulário básico:</p>
+<dl>
+  <dt>Amostra (observação)</dt><dd>Uma unidade de análise: um paciente, uma célula, uma sequência.</dd>
+  <dt>Atributos (features)</dt><dd>Variáveis que descrevem a amostra: expressão de genes, presença de variantes, composição de k-mers.</dd>
+  <dt>Rótulo (target)</dt><dd>O que se quer prever: subtipo de tumor, resposta a tratamento, patogenicidade.</dd>
+  <dt>Modelo</dt><dd>Função aprendida que relaciona atributos ao rótulo.</dd>
+</dl>
+
+<h2 id="tipos">Tipos de aprendizado</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Tipo</th><th>Objetivo</th><th>Exemplos em biologia</th></tr></thead>
+  <tbody>
+    <tr><td>Supervisionado — classificação</td><td>Prever categorias a partir de exemplos rotulados</td><td>Subtipo de câncer; variante patogênica ou benigna</td></tr>
+    <tr><td>Supervisionado — regressão</td><td>Prever valores contínuos</td><td>Idade biológica a partir de metilação; nível de expressão</td></tr>
+    <tr><td>Não supervisionado — agrupamento</td><td>Encontrar grupos sem rótulos</td><td>Tipos celulares em scRNA-seq; subgrupos de pacientes</td></tr>
+    <tr><td>Não supervisionado — redução de dimensionalidade</td><td>Resumir muitas variáveis em poucas</td><td>PCA, UMAP</td></tr>
+    <tr><td>Autossupervisionado</td><td>Aprender representações a partir da própria estrutura dos dados</td><td>Modelos de linguagem de proteínas treinados para prever aminoácidos ocultos</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="sobreajuste">Sobreajuste e a maldição da dimensionalidade</h2>
+<p>Um modelo complexo pode “decorar” os dados de treino, incluindo ruído, e falhar em dados novos — é o <strong>sobreajuste</strong> (<em>overfitting</em>). Em genômica, o risco é alto porque é comum ter <strong>muito mais atributos do que amostras</strong> (20 mil genes e 100 pacientes): sempre haverá combinações de genes que separam perfeitamente as amostras por acaso.</p>
+<p>Estratégias de controle:</p>
+<ul>
+  <li><strong>Regularização</strong> (penalidades L1/Lasso e L2/Ridge), que limitam a complexidade;</li>
+  <li><strong>seleção de atributos</strong> feita corretamente (dentro da validação);</li>
+  <li><strong>mais dados</strong> e modelos mais simples quando possível.</li>
+</ul>
+
+<h2 id="divisao">Treino, validação e teste</h2>
+<ul class="flow" aria-label="Divisão dos dados"><li>Treino: ajustar o modelo</li><li>Validação: escolher hiperparâmetros</li><li>Teste: estimar desempenho final (uma vez)</li></ul>
+<p>Com poucos dados, usa-se <strong>validação cruzada</strong> (k-fold): os dados são divididos em k partes e o modelo é treinado k vezes, cada vez avaliado em uma parte diferente. O melhor teste de generalização, porém, é uma <strong>coorte externa independente</strong>, de outro centro ou população.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Formulando o problema</span>
+  <p><strong>Pergunta:</strong> é possível prever, a partir da expressão gênica do tumor no diagnóstico, quais pacientes responderão a uma terapia?</p>
+  <ul>
+    <li>Amostras: pacientes (não leituras ou células).</li>
+    <li>Atributos: expressão normalizada de genes.</li>
+    <li>Rótulo: respondeu / não respondeu, definido por critério clínico prévio.</li>
+    <li>Tipo: classificação supervisionada binária.</li>
+    <li>Riscos: poucas amostras, classes desbalanceadas, efeitos de lote entre hospitais.</li>
+  </ul>
+</div>

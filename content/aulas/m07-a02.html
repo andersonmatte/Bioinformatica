@@ -1,0 +1,56 @@
+<h2 id="desafio">O desafio: variante real ou erro?</h2>
+<p>Em cada posição, o alinhamento mostra uma pilha de leituras (<em>pileup</em>). Uma base diferente da referência pode ser uma variante verdadeira, um erro de sequenciamento, um erro de PCR ou um alinhamento incorreto. Chamadores de variantes combinam as evidências de forma <strong>probabilística</strong>.</p>
+<pre><code>Referência:  ...ACGTGACCTTAG...
+Leitura 1:   ...ACGTGACCTTAG...
+Leitura 2:   ...ACGTAACCTTAG...
+Leitura 3:   ...ACGTAACCTTAG...
+Leitura 4:   ...ACGTGACCTTAG...
+                    ^ posição candidata (G&gt;A em 2 de 4 leituras)</code></pre>
+
+<h2 id="modelo">O raciocínio probabilístico</h2>
+<p>Para cada genótipo possível (ex.: GG, GA, AA), o chamador calcula a <strong>verossimilhança</strong>: a probabilidade de observar as leituras dado aquele genótipo, levando em conta a qualidade de cada base e de cada mapeamento. Combinando com uma probabilidade a priori (bayesiana), escolhe o genótipo mais provável e expressa a confiança:</p>
+<ul>
+  <li><strong>QUAL</strong>: confiança de que existe variação na posição (escala Phred);</li>
+  <li><strong>GQ</strong>: confiança no genótipo atribuído à amostra;</li>
+  <li><strong>PL</strong>: verossimilhanças normalizadas de cada genótipo.</li>
+</ul>
+
+<h2 id="ferramentas">Principais ferramentas</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Ferramenta</th><th>Abordagem</th></tr></thead>
+  <tbody>
+    <tr><td>GATK HaplotypeCaller</td><td>Remonta haplótipos locais em regiões ativas e calcula verossimilhanças; integra as <em>Best Practices</em> do Broad Institute</td></tr>
+    <tr><td>bcftools mpileup/call</td><td>Modelo estatístico sobre o pileup; leve e rápido</td></tr>
+    <tr><td>FreeBayes</td><td>Detecção bayesiana baseada em haplótipos</td></tr>
+    <tr><td>DeepVariant</td><td>Rede neural convolucional sobre representações das leituras</td></tr>
+    <tr><td>GATK Mutect2</td><td>Variantes somáticas (tumor vs. normal)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Em estudos com muitas amostras, o GATK recomenda o modo <strong>gVCF</strong>: cada amostra gera um VCF que também descreve as regiões sem variação, e depois é feita a genotipagem conjunta.</p>
+
+<h2 id="pipeline">Fluxo de referência (germinativo, leituras curtas)</h2>
+<ul class="flow"><li>FASTQ</li><li>Alinhamento (BWA-MEM)</li><li>Marcação de duplicatas</li><li>Recalibração de qualidade de bases</li><li>HaplotypeCaller (gVCF)</li><li>Genotipagem conjunta</li><li>Filtragem</li><li>VCF final</li></ul>
+
+<h2 id="filtragem">Filtragem</h2>
+<p>As chamadas brutas incluem falsos positivos. Estratégias de filtragem:</p>
+<ul>
+  <li><strong>Filtros rígidos</strong> (<em>hard filters</em>) em métricas como QUAL, profundidade (DP), qualidade de mapeamento (MQ), viés de fita (FS, SOR) e qualidade normalizada pela profundidade (QD);</li>
+  <li><strong>Recalibração por aprendizado de máquina</strong> (como o VQSR do GATK), que usa conjuntos de variantes conhecidas para treinar um modelo — adequada para grandes conjuntos de dados;</li>
+  <li>exclusão de regiões problemáticas conhecidas (baixa complexidade, duplicações segmentares).</li>
+</ul>
+<p>Os limiares recomendados variam por ferramenta e versão; consulte a documentação oficial em vez de copiar valores de outros projetos.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Chamando variantes com bcftools (ilustrativo)</span>
+<pre><code>bcftools mpileup -f GRCh38.fa -Ou S01.dedup.bam \
+  | bcftools call -mv -Oz -o S01.calls.vcf.gz
+bcftools index S01.calls.vcf.gz
+
+# filtro simples: qualidade &lt; 30 ou profundidade &lt; 10 recebem o rótulo LowQual
+bcftools filter -s LowQual -e 'QUAL&lt;30 || INFO/DP&lt;10' \
+  -Oz -o S01.filtrado.vcf.gz S01.calls.vcf.gz</code></pre>
+  <p>Variantes marcadas não são apagadas: recebem o rótulo na coluna FILTER, preservando a informação para revisão.</p>
+</div>

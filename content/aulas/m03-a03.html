@@ -1,0 +1,59 @@
+<h2 id="problema">O problema: milhares de variantes, poucas relevantes</h2>
+<p>O exoma de uma pessoa contém milhares de variantes em relação ao genoma de referência, das quais algumas centenas alteram aminoácidos (<strong>missense</strong>). Testar experimentalmente cada uma é inviável. Ferramentas de predição <em>in silico</em> estimam quais substituições têm maior probabilidade de afetar a proteína, ajudando a priorizar candidatos.</p>
+
+<h2 id="sift">SIFT — Sorting Intolerant From Tolerant</h2>
+<p>O SIFT parte de um princípio evolutivo: posições importantes para a função tendem a ser <strong>conservadas</strong> ao longo da evolução. O método:</p>
+<ol>
+  <li>busca sequências homólogas à proteína de interesse;</li>
+  <li>constrói um alinhamento múltiplo;</li>
+  <li>calcula, para cada posição, as probabilidades de cada aminoácido ser tolerado;</li>
+  <li>atribui à substituição um escore de 0 a 1.</li>
+</ol>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Interpretação do escore SIFT</caption>
+  <thead><tr><th>Escore</th><th>Classificação</th></tr></thead>
+  <tbody>
+    <tr><td>≤ 0,05</td><td>Provavelmente deletéria (<em>deleterious</em> / não tolerada)</td></tr>
+    <tr><td>&gt; 0,05</td><td>Tolerada (<em>tolerated</em>)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O SIFT também informa a qualidade do alinhamento usado: poucos homólogos ou homólogos muito parecidos reduzem a confiabilidade da predição.</p>
+
+<h2 id="polyphen">PolyPhen-2</h2>
+<p>O PolyPhen-2 (<em>Polymorphism Phenotyping v2</em>) combina conservação evolutiva com atributos de sequência e de estrutura (por exemplo, se a posição está em um sítio ativo ou no interior da proteína) em um classificador probabilístico. O escore vai de 0 a 1:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Categorias do PolyPhen-2 (modelo HumDiv)</caption>
+  <thead><tr><th>Categoria</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><em>Benign</em></td><td>Provavelmente sem impacto funcional</td></tr>
+    <tr><td><em>Possibly damaging</em></td><td>Possível impacto</td></tr>
+    <tr><td><em>Probably damaging</em></td><td>Alta probabilidade de impacto</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Os limites entre as categorias dependem do modelo usado (HumDiv ou HumVar) e da taxa de falsos positivos escolhida; por isso, recomenda-se consultar a documentação oficial em vez de memorizar valores de corte.</p>
+
+<h2 id="uso">Como acessar na prática</h2>
+<p>Além dos servidores próprios, SIFT e PolyPhen-2 aparecem integrados a anotadores de variantes, como o <strong>Ensembl VEP</strong>, que relata ambos os escores para cada variante missense em um arquivo VCF. Existem também métodos mais recentes que combinam vários preditores ou usam aprendizado de máquina, como CADD, REVEL e AlphaMissense.</p>
+
+<h2 id="limites">Limitações e uso responsável</h2>
+<ul>
+  <li>Os preditores <strong>discordam entre si</strong> com frequência e têm taxas de erro relevantes.</li>
+  <li>Analisam principalmente variantes <strong>missense</strong>; não avaliam bem efeitos em splicing, regulação ou indels.</li>
+  <li>Proteínas com poucos homólogos conhecidos geram predições menos confiáveis.</li>
+  <li>Nas diretrizes ACMG/AMP, evidências computacionais concordantes contam apenas como evidência de <strong>suporte</strong> (critérios PP3/BP4) e nunca determinam, sozinhas, a classificação.</li>
+</ul>
+<div class="callout callout--warning">
+  <span class="callout-title">Atenção</span>
+  <p>Predições in silico não são diagnóstico. A interpretação clínica de variantes é feita por laboratórios habilitados e profissionais qualificados, considerando histórico, segregação familiar, frequência populacional, dados funcionais e literatura.</p>
+</div>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Fluxo didático de priorização (dados hipotéticos)</span>
+  <ul class="flow"><li>NCBI: obter a sequência</li><li>BLAST: encontrar homólogos</li><li>SIFT: conservação</li><li>PolyPhen-2: impacto estrutural</li><li>Bancos clínicos e literatura</li></ul>
+  <p>Variante hipotética <code>p.Arg175His</code>: SIFT = 0,00 (deletéria); PolyPhen-2 = 0,998 (<em>probably damaging</em>). As duas ferramentas concordam, o que reforça a priorização da variante para investigação — mas a conclusão sobre patogenicidade depende de outras evidências, como registros no ClinVar e estudos funcionais.</p>
+</div>

@@ -1,33 +1,13 @@
 # BIOINFORMÁTICA
 
-## Resumo Bioinformática
+Este arquivo foi mantido por compatibilidade. A documentação do projeto está em [README.md](./README.md).
 
-* [Resumo](./Estudos/ResumoBioinformatica.md)
+## Anotações de estudo (legado)
 
----
+As anotações pessoais da versão 1 foram movidas para `docs/legado/`:
 
-## Mapa Mental Bioinformática
+* [Resumo de Bioinformática](./docs/legado/ResumoBioinformatica.md)
+* [Mapa mental (texto)](./docs/legado/MapaMentalBioinformatica.md) — imagem em [assets/images/mapa-mental-bioinformatica.png](./assets/images/mapa-mental-bioinformatica.png)
+* [Guia prático das ferramentas (NCBI, BLAST, SIFT, PolyPhen)](./docs/legado/GuiaFerramentas.md)
 
-* [Resumo Mapa Mental](./Estudos/MapaMentalBioinformatica.md)
-
-![Mapa Mental](./Estudos/MapaMentalBioinformatica.png)
-
----
-
-## Guia prático das ferramentas (NCBI, BLAST, SIFT, PolyPhen)
-
-* [Guia Ferramentas](./Estudos/Guia_%20ferramentas(NCBI,%20BLAST,%20SIFT,%20PolyPhen).md)
-
----
-
-## Curso de Bioinformática da FAMART
-
-<object data="./Estudos/Bioinformatica.pdf"
-type="application/pdf"
-width="100%"
-height="800px">
-<p>Seu navegador não suporta PDF. 
-<a href="./Estudos/Bioinformatica.pdf">Baixar PDF</a>.</p>
-</object>
-
----
+O conteúdo publicado no portal (curso, glossário, biblioteca e laboratório) está em `data/` e `content/` e é gerado por `tools/build.mjs`.

@@ -1,0 +1,24 @@
+{
+  "name": "portal-bioinformatica",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portal Bioinformática V2 — site estático educacional (GitHub Pages).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "e2e": "node tests/e2e/run.mjs",
+    "security": "node tests/e2e/security.mjs",
+    "links": "node tests/e2e/links.mjs",
+    "refs": "node tests/e2e/references.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

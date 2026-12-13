@@ -1,0 +1,96 @@
+{
+  "id": "m04",
+  "number": 4,
+  "slug": "formatos-de-arquivos-biologicos",
+  "title": "Formatos de Arquivos Biológicos",
+  "level": 1,
+  "icon": "file",
+  "summary": "FASTA, FASTQ, SAM, BAM, VCF, BED, GFF e GTF: estrutura, sistemas de coordenadas e exemplos de leitura e interpretação.",
+  "objectives": [
+    "Reconhecer a estrutura de cada formato e em que etapa de análise ele aparece.",
+    "Converter caracteres de qualidade FASTQ em escores Phred.",
+    "Interpretar campos de um registro SAM e de uma linha VCF.",
+    "Evitar erros de coordenadas entre formatos 0-based e 1-based."
+  ],
+  "lessons": [
+    {
+      "id": "m04-a01",
+      "slug": "fasta-e-fastq",
+      "title": "FASTA e FASTQ",
+      "minutes": 14,
+      "objectives": [
+        "Ler e validar um arquivo FASTA.",
+        "Identificar as quatro linhas de um registro FASTQ.",
+        "Calcular a probabilidade de erro a partir do escore Phred."
+      ],
+      "keyConcepts": ["FASTA", "Cabeçalho", "FASTQ", "Escore Phred", "Phred+33", "Leitura (read)", "Paired-end"],
+      "summary": "FASTA representa sequências com um cabeçalho iniciado por “>” seguido das linhas de sequência. FASTQ representa leituras de sequenciamento em quatro linhas: identificador (@), sequência, separador (+) e qualidade. Cada caractere de qualidade codifica um escore Phred Q = −10·log10(P); na codificação Phred+33, Q é o código ASCII menos 33.",
+      "glossary": ["fasta", "fastq", "phred", "read", "paired-end"],
+      "references": [
+        { "text": "Cock PJA, Fields CJ, Goto N, Heuer ML, Rice PM. The Sanger FASTQ file format for sequences with quality scores, and the Solexa/Illumina FASTQ variants. Nucleic Acids Research, 38(6): 1767–1771, 2010.", "url": "https://doi.org/10.1093/nar/gkp1137" },
+        { "text": "Ewing B, Green P. Base-calling of automated sequencer traces using phred. II. Error probabilities. Genome Research, 8(3): 186–194, 1998.", "url": "https://doi.org/10.1101/gr.8.3.186" },
+        { "text": "NCBI. BLAST Help — Query input and database selection (formato FASTA).", "url": "https://blast.ncbi.nlm.nih.gov/doc/blast-topics/" }
+      ],
+      "exercises": [
+        { "id": "m04-a01-e1", "type": "mc", "prompt": "Na codificação Phred+33, qual escore corresponde ao caractere 'I' (código ASCII 73)?", "options": ["Q33", "Q40", "Q73", "Q20"], "answer": 1, "explanation": "Q = 73 − 33 = 40, o que corresponde a uma probabilidade de erro de 1 em 10.000." },
+        { "id": "m04-a01-e2", "type": "tf", "prompt": "Na codificação Phred+33, o caractere 'I' (código ASCII 73) corresponde à qualidade Q30.", "answer": false, "explanation": "Falso. 73 − 33 = 40: o caractere 'I' corresponde a Q40. Q30 corresponde ao caractere '?' (código ASCII 63)." }
+      ]
+    },
+    {
+      "id": "m04-a02",
+      "slug": "sam-e-bam",
+      "title": "SAM e BAM",
+      "minutes": 16,
+      "objectives": [
+        "Descrever o cabeçalho e as 11 colunas obrigatórias do formato SAM.",
+        "Interpretar FLAG, posição, MAPQ e CIGAR.",
+        "Explicar a relação entre SAM, BAM, CRAM e indexação."
+      ],
+      "keyConcepts": ["SAM", "BAM", "CRAM", "FLAG", "MAPQ", "CIGAR", "Índice (.bai)", "samtools"],
+      "summary": "SAM é um formato de texto para leituras alinhadas: cabeçalho (@HD, @SQ, @RG, @PG) e 11 colunas obrigatórias, como FLAG, posição 1-based, MAPQ e CIGAR. BAM é sua versão binária comprimida e, quando ordenada e indexada, permite acesso rápido a regiões do genoma. O samtools é a ferramenta de referência para manipular esses arquivos.",
+      "glossary": ["sam-bam", "cigar", "mapq", "alinhamento"],
+      "references": [
+        { "text": "Li H et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics, 25(16): 2078–2079, 2009.", "url": "https://doi.org/10.1093/bioinformatics/btp352" },
+        { "text": "SAM/BAM Format Specification (SAMv1) — hts-specs.", "url": "https://samtools.github.io/hts-specs/SAMv1.pdf" },
+        { "text": "Danecek P et al. Twelve years of SAMtools and BCFtools. GigaScience, 10(2): giab008, 2021.", "url": "https://doi.org/10.1093/gigascience/giab008" }
+      ],
+      "exercises": [
+        { "id": "m04-a02-e1", "type": "mc", "prompt": "O que significa a string CIGAR 50M2I48M?", "options": ["50 bases alinhadas, deleção de 2 bases da leitura em relação à referência, 48 alinhadas", "50 bases alinhadas, inserção de 2 bases na leitura em relação à referência, 48 alinhadas", "50 mismatches, 2 bases intrônicas puladas na referência e 48 matches", "Leitura de 100 bases com 2 bases cortadas por soft clipping"], "answer": 1, "explanation": "M indica bases alinhadas (match ou mismatch), I indica inserção na leitura em relação à referência." },
+        { "id": "m04-a02-e2", "type": "tf", "prompt": "Para consultar rapidamente uma região de um BAM, o arquivo deve estar ordenado por coordenada e indexado.", "answer": true, "explanation": "Verdadeiro. O índice (.bai ou .csi) permite saltar diretamente para a região sem ler o arquivo inteiro." }
+      ]
+    },
+    {
+      "id": "m04-a03",
+      "slug": "vcf-bed-gff-gtf",
+      "title": "VCF, BED, GFF e GTF",
+      "minutes": 16,
+      "objectives": [
+        "Interpretar as colunas e o genótipo de uma linha VCF.",
+        "Converter coordenadas BED (0-based) em 1-based.",
+        "Diferenciar GFF3 e GTF e reconhecer seus atributos."
+      ],
+      "keyConcepts": ["VCF", "Genótipo (GT)", "BED", "Coordenadas 0-based", "GFF3", "GTF", "Anotação"],
+      "summary": "VCF descreve variantes (cromossomo, posição 1-based, alelos REF/ALT, qualidade, filtro, informações e genótipos por amostra). BED descreve intervalos com coordenadas 0-based e fim exclusivo. GFF3 e GTF descrevem anotações de genes, transcritos e éxons, com coordenadas 1-based e atributos em formatos ligeiramente diferentes.",
+      "glossary": ["vcf", "bed", "gff-gtf", "genotipo", "variante"],
+      "references": [
+        { "text": "Danecek P et al. The variant call format and VCFtools. Bioinformatics, 27(15): 2156–2158, 2011.", "url": "https://doi.org/10.1093/bioinformatics/btr330" },
+        { "text": "The Variant Call Format Specification (VCFv4.3) — hts-specs.", "url": "https://samtools.github.io/hts-specs/VCFv4.3.pdf" },
+        { "text": "BED format specification (BEDv1) — hts-specs.", "url": "https://samtools.github.io/hts-specs/BEDv1.pdf" },
+        { "text": "The Sequence Ontology. Generic Feature Format Version 3 (GFF3) specification.", "url": "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md" },
+        { "text": "Quinlan AR, Hall IM. BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6): 841–842, 2010.", "url": "https://doi.org/10.1093/bioinformatics/btq033" }
+      ],
+      "exercises": [
+        { "id": "m04-a03-e1", "type": "mc", "prompt": "Uma linha BED tem início 99 e fim 200. Em coordenadas 1-based inclusivas, qual é o intervalo?", "options": ["99–200", "100–200", "100–201", "99–199"], "answer": 1, "explanation": "BED é 0-based com fim exclusivo: soma-se 1 ao início e mantém-se o fim. O intervalo é 100–200 (101 bases)." },
+        { "id": "m04-a03-e2", "type": "mc", "prompt": "Em um VCF de organismo diploide, o genótipo 0/1 indica:", "options": ["Homozigoto para o alelo de referência nos dois cromossomos", "Heterozigoto: um alelo de referência e um alternativo", "Homozigoto para o alelo alternativo", "Genótipo não determinado por falta de cobertura"], "answer": 1, "explanation": "0 representa o alelo REF e 1 o primeiro alelo ALT; 0/1 é heterozigoto, 1/1 homozigoto alternativo e ./. ausente." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m04-q1", "type": "mc", "prompt": "Qual formato contém leituras brutas de sequenciamento com qualidade por base?", "options": ["FASTA", "FASTQ", "VCF", "BED"], "answer": 1, "explanation": "O FASTQ armazena a sequência de cada leitura e a qualidade de cada base." },
+    { "id": "m04-q2", "type": "mc", "prompt": "Qual a probabilidade de erro de uma base com escore Phred Q30?", "options": ["1 em 30", "1 em 100", "1 em 1.000", "1 em 10.000"], "answer": 2, "explanation": "P = 10^(−Q/10) = 10^(−3) = 0,001, ou seja, 1 erro em 1.000 bases (acurácia de 99,9%)." },
+    { "id": "m04-q3", "type": "tf", "prompt": "Coordenadas em arquivos BED são 0-based, enquanto VCF e GFF usam coordenadas 1-based.", "answer": true, "explanation": "Verdadeiro. Essa diferença é uma fonte frequente de erros de uma posição (off-by-one)." },
+    { "id": "m04-q4", "type": "mc", "prompt": "Qual campo do SAM estima a confiança de que a leitura foi mapeada na posição correta?", "options": ["FLAG", "CIGAR", "MAPQ", "TLEN"], "answer": 2, "explanation": "MAPQ = −10·log10(probabilidade de mapeamento incorreto). Valores baixos indicam leituras ambíguas, como em regiões repetitivas." },
+    { "id": "m04-q5", "type": "mc", "prompt": "Qual formato é mais usado para descrever a estrutura de genes (genes, transcritos, éxons, CDS)?", "options": ["GFF3/GTF", "FASTQ", "SAM/BAM/CRAM", "VCF"], "answer": 0, "explanation": "GFF3 e GTF são formatos de anotação que descrevem elementos genômicos e suas relações." },
+    { "id": "m04-q6", "type": "tf", "prompt": "Um arquivo BAM pode ser lido diretamente em um editor de texto, como o SAM.", "answer": false, "explanation": "Falso. O BAM é binário e comprimido (BGZF); usa-se o samtools view para visualizá-lo como texto." }
+  ]
+}

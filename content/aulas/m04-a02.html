@@ -1,0 +1,75 @@
+<h2 id="o-que-e">O que é o formato SAM</h2>
+<p>O <strong>SAM</strong> (<em>Sequence Alignment/Map</em>) registra como cada leitura foi alinhada a um genoma de referência. É um arquivo de texto delimitado por tabulações, com duas partes: um <strong>cabeçalho</strong> opcional (linhas iniciadas por <code>@</code>) e as <strong>linhas de alinhamento</strong>.</p>
+<pre><code>@HD	VN:1.6	SO:coordinate
+@SQ	SN:chr1	LN:248956422
+@RG	ID:amostra1	SM:amostra1	PL:ILLUMINA
+@PG	ID:bwa	PN:bwa	VN:0.7.17
+read_001	99	chr1	10468	60	50M	=	10650	232	ACGT…	FFFF…	NM:i:1</code></pre>
+<p><code>@HD</code> descreve versão e ordenação; <code>@SQ</code> lista as sequências de referência e seus tamanhos; <code>@RG</code> identifica grupos de leitura (amostra, plataforma); <code>@PG</code> registra os programas usados — uma forma de proveniência.</p>
+
+<h2 id="colunas">As 11 colunas obrigatórias</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Campos de uma linha de alinhamento</caption>
+  <thead><tr><th>#</th><th>Campo</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>QNAME</td><td>Nome da leitura</td></tr>
+    <tr><td>2</td><td>FLAG</td><td>Soma de bits com propriedades do alinhamento</td></tr>
+    <tr><td>3</td><td>RNAME</td><td>Sequência de referência (ex.: chr1)</td></tr>
+    <tr><td>4</td><td>POS</td><td>Posição mais à esquerda do alinhamento (1-based)</td></tr>
+    <tr><td>5</td><td>MAPQ</td><td>Qualidade do mapeamento (escala Phred)</td></tr>
+    <tr><td>6</td><td>CIGAR</td><td>Descrição compacta do alinhamento</td></tr>
+    <tr><td>7</td><td>RNEXT</td><td>Referência do par (<code>=</code> se igual)</td></tr>
+    <tr><td>8</td><td>PNEXT</td><td>Posição do par</td></tr>
+    <tr><td>9</td><td>TLEN</td><td>Tamanho observado do fragmento</td></tr>
+    <tr><td>10</td><td>SEQ</td><td>Sequência da leitura</td></tr>
+    <tr><td>11</td><td>QUAL</td><td>Qualidade (Phred+33)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Depois das 11 colunas podem vir <strong>tags opcionais</strong> no formato <code>TAG:TIPO:VALOR</code>, como <code>NM:i:1</code> (distância de edição até a referência).</p>
+
+<h2 id="flag">FLAG</h2>
+<p>O FLAG é a soma de bits. Alguns valores frequentes:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Bit</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Leitura pareada</td></tr>
+    <tr><td>2</td><td>Par alinhado adequadamente (<em>proper pair</em>)</td></tr>
+    <tr><td>4</td><td>Leitura não mapeada</td></tr>
+    <tr><td>16</td><td>Leitura alinhada na fita reversa</td></tr>
+    <tr><td>64 / 128</td><td>Primeira / segunda leitura do par</td></tr>
+    <tr><td>256</td><td>Alinhamento secundário</td></tr>
+    <tr><td>1024</td><td>Duplicata de PCR ou óptica</td></tr>
+    <tr><td>2048</td><td>Alinhamento suplementar (quimérico)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Exemplo: FLAG <strong>99</strong> = 64 + 32 + 2 + 1 → primeira do par, par na fita reversa (32), par adequado e leitura pareada. O Broad Institute mantém uma calculadora on-line para decodificar FLAGs (“Explain SAM flags”).</p>
+
+<h2 id="cigar">CIGAR e MAPQ</h2>
+<p>O <strong>CIGAR</strong> combina números e operações: <code>M</code> alinhado (match ou mismatch), <code>I</code> inserção na leitura, <code>D</code> deleção na leitura, <code>N</code> região pulada (íntron, em RNA-Seq), <code>S</code> <em>soft clipping</em> (bases presentes em SEQ mas não alinhadas), <code>H</code> <em>hard clipping</em>, além de <code>=</code> e <code>X</code> (match e mismatch explícitos). Exemplo: <code>5S45M</code> = 5 bases recortadas e 45 alinhadas.</p>
+<p>O <strong>MAPQ</strong> é −10·log<sub>10</sub>(probabilidade de a posição estar errada). Leituras em regiões repetitivas, que poderiam vir de vários locais, recebem MAPQ baixo (frequentemente 0).</p>
+
+<h2 id="bam-cram">BAM, CRAM e índices</h2>
+<ul>
+  <li><strong>BAM</strong>: versão binária e comprimida do SAM (compressão BGZF). Ocupa muito menos espaço.</li>
+  <li><strong>CRAM</strong>: compressão ainda maior baseada na referência; exige o mesmo arquivo FASTA de referência para leitura.</li>
+  <li><strong>Índice</strong> (<code>.bai</code>/<code>.csi</code>/<code>.crai</code>): requer o arquivo ordenado por coordenada e permite consultar regiões rapidamente (ex.: em visualizadores como o IGV).</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Comandos essenciais do samtools</span>
+<pre><code># ordenar por coordenada e indexar
+samtools sort -o amostra.sorted.bam amostra.bam
+samtools index amostra.sorted.bam
+
+# estatísticas de mapeamento
+samtools flagstat amostra.sorted.bam
+
+# ver leituras de uma região
+samtools view amostra.sorted.bam chr1:10000-11000 | head</code></pre>
+  <p>Exemplos ilustrativos; consulte a documentação oficial do samtools para as opções da sua versão.</p>
+</div>

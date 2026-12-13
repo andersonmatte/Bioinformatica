@@ -1,0 +1,98 @@
+<nav class="toc-inline" aria-label="Seções do resumo">
+<ol>
+  <li><a href="#fundamentos">Fundamentos</a></li>
+  <li><a href="#dna">DNA</a></li>
+  <li><a href="#rna">RNA</a></li>
+  <li><a href="#replicacao">Replicação</a></li>
+  <li><a href="#transcricao">Transcrição e processamento</a></li>
+  <li><a href="#traducao">Tradução</a></li>
+  <li><a href="#tecnicas">Técnicas moleculares</a></li>
+  <li><a href="#bancos">Bancos de dados</a></li>
+  <li><a href="#analise">Análise de sequências</a></li>
+  <li><a href="#predicao">Predição de impacto</a></li>
+</ol>
+</nav>
+
+<h2 id="fundamentos">1. Fundamentos</h2>
+<ul>
+  <li><strong>Bioinformática</strong> combina Biologia, Computação e Estatística para organizar e interpretar dados biológicos.</li>
+  <li>Os dados mais comuns são sequências (DNA, RNA, proteínas), estruturas, expressão gênica e variantes.</li>
+  <li>Princípios de trabalho: usar fontes confiáveis, registrar versões e parâmetros (reprodutibilidade) e proteger dados pessoais.</li>
+</ul>
+<p>Aprofunde em: <a href="{{root}}curso/fundamentos-da-bioinformatica/index.html">Módulo 01</a>.</p>
+
+<h2 id="dna">2. DNA</h2>
+<ul>
+  <li>Polímero de nucleotídeos (desoxirribose + fosfato + base: A, C, G, T).</li>
+  <li>Dupla hélice antiparalela: as fitas correm em sentidos opostos (5′→3′ e 3′→5′).</li>
+  <li>Pareamento complementar: A com T (2 pontes de hidrogênio) e C com G (3 pontes).</li>
+  <li>Organização: DNA + proteínas (histonas) formam a cromatina, compactada em cromossomos.</li>
+</ul>
+
+<h2 id="rna">3. RNA</h2>
+<ul>
+  <li>Em geral fita simples; açúcar ribose; uracila (U) no lugar da timina.</li>
+  <li>Tipos principais: mRNA (mensageiro), tRNA (transportador), rRNA (ribossômico) e diversos RNAs não codificantes regulatórios, como microRNAs.</li>
+</ul>
+
+<h2 id="replicacao">4. Replicação</h2>
+<ul>
+  <li>Semiconservativa: cada nova molécula mantém uma fita original.</li>
+  <li>A DNA polimerase sintetiza no sentido 5′→3′; uma fita é contínua (líder) e a outra é feita em fragmentos de Okazaki (tardia).</li>
+  <li>Mecanismos de revisão e reparo mantêm baixa a taxa de erros; erros não corrigidos podem originar mutações.</li>
+</ul>
+
+<h2 id="transcricao">5. Transcrição e processamento do RNA</h2>
+<ul>
+  <li>A RNA polimerase usa a fita molde de DNA para produzir RNA complementar.</li>
+  <li>Em eucariotos, o pré-mRNA recebe o quepe 5′, a cauda poli-A e passa por <strong>splicing</strong> (remoção dos íntrons e união dos éxons).</li>
+  <li>O splicing alternativo permite que um gene gere várias isoformas.</li>
+</ul>
+
+<h2 id="traducao">6. Tradução</h2>
+<ul>
+  <li>O ribossomo lê o mRNA em códons (trincas). AUG é o códon de início mais comum; UAA, UAG e UGA são códons de parada.</li>
+  <li>O código genético é degenerado: vários códons codificam o mesmo aminoácido.</li>
+  <li>Mutações podem ser sinônimas, missense, nonsense ou causar frameshift.</li>
+</ul>
+<p>Aprofunde em: <a href="{{root}}curso/biologia-molecular-e-genetica/index.html">Módulo 02</a>.</p>
+
+<h2 id="tecnicas">7. Técnicas moleculares</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Técnica</th><th>Para que serve</th></tr></thead>
+  <tbody>
+    <tr><td>Extração de DNA/RNA</td><td>Isolar ácidos nucleicos com pureza e integridade suficientes</td></tr>
+    <tr><td>PCR</td><td>Amplificar um trecho específico de DNA com primers e DNA polimerase termoestável</td></tr>
+    <tr><td>RT-qPCR</td><td>Quantificar RNA após conversão em cDNA</td></tr>
+    <tr><td>Sequenciamento de Sanger</td><td>Ler fragmentos individuais com alta exatidão</td></tr>
+    <tr><td>NGS</td><td>Sequenciar milhões de fragmentos em paralelo</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="bancos">8. Bancos de dados</h2>
+<ul>
+  <li><strong>NCBI</strong>: GenBank, RefSeq, Gene, dbSNP, ClinVar, PubMed.</li>
+  <li><strong>EMBL-EBI</strong>: ENA, Ensembl, UniProt, InterPro, AlphaFold DB.</li>
+  <li><strong>PDB</strong>: estruturas 3D experimentais.</li>
+  <li><strong>KEGG</strong> e <strong>Reactome</strong>: vias metabólicas e de sinalização.</li>
+  <li>Registros são identificados por números de acesso estáveis (ex.: NM_000518, P69905).</li>
+</ul>
+
+<h2 id="analise">9. Análise de sequências</h2>
+<ul>
+  <li><strong>FASTA</strong>: cabeçalho iniciado por “&gt;” e sequência nas linhas seguintes.</li>
+  <li><strong>Alinhamento</strong> global (sequências inteiras) ou local (melhores trechos semelhantes).</li>
+  <li><strong>BLAST</strong>: busca local heurística; avalie E-value, identidade e cobertura da consulta.</li>
+</ul>
+<p>Pratique no <a href="{{root}}laboratorio/index.html">Laboratório</a> e aprofunde no <a href="{{root}}curso/bancos-de-dados-e-ferramentas/index.html">Módulo 03</a>.</p>
+
+<h2 id="predicao">10. Predição de impacto de variantes</h2>
+<ul>
+  <li><strong>SIFT</strong>: usa conservação em sequências homólogas para prever se uma substituição é tolerada.</li>
+  <li><strong>PolyPhen-2</strong>: combina conservação e características estruturais.</li>
+  <li>Preditores de splicing estimam se uma variante altera sítios de splicing ou elementos reguladores.</li>
+  <li>Predições computacionais são apenas uma linha de evidência; a interpretação clínica segue diretrizes (como ACMG/AMP) e é feita por profissionais habilitados.</li>
+</ul>
+<p class="small muted">Resumo elaborado para o Portal Bioinformática como material de revisão. As referências completas estão nas aulas e na página de <a href="{{root}}biblioteca/referencias.html">referências</a>.</p>

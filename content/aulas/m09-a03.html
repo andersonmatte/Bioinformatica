@@ -1,0 +1,46 @@
+<h2 id="conceitos">Microbioma e metagenoma</h2>
+<p>O <strong>microbioma</strong> é a comunidade de microrganismos (bactérias, arqueias, fungos, vírus) de um ambiente — intestino humano, solo, oceano — e o conjunto de seus genomas é o <strong>metagenoma</strong>. A <strong>metagenômica</strong>, termo popularizado por Handelsman e colaboradores em 1998, analisa o DNA extraído diretamente da amostra, sem cultivo. Isso é decisivo porque a maioria dos microrganismos ambientais não cresce em meios de cultura convencionais.</p>
+
+<h2 id="abordagens">Duas abordagens principais</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Aspecto</th><th>Amplicons (16S rRNA)</th><th>Metagenômica shotgun</th></tr></thead>
+  <tbody>
+    <tr><td>O que se sequencia</td><td>Uma ou mais regiões variáveis do gene 16S (bactérias e arqueias); ITS para fungos</td><td>Todo o DNA da amostra</td></tr>
+    <tr><td>Resolução taxonômica</td><td>Geralmente gênero; espécie com limitações</td><td>Espécie ou linhagem, dependendo da profundidade e do banco</td></tr>
+    <tr><td>Informação funcional</td><td>Apenas inferida indiretamente</td><td>Genes e vias presentes (ex.: resistência antimicrobiana)</td></tr>
+    <tr><td>Custo e profundidade</td><td>Menor custo por amostra</td><td>Maior custo; exige mais leituras</td></tr>
+    <tr><td>DNA do hospedeiro</td><td>Pouco problema (amplificação específica)</td><td>Pode dominar a amostra e precisa ser removido</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Abordagens complementares incluem metatranscriptômica (RNA da comunidade, atividade) e metaproteômica.</p>
+
+<h2 id="amplicons">Pipeline de amplicons</h2>
+<ul class="flow"><li>FASTQ</li><li>Remoção de primers</li><li>Correção de erros e inferência de ASVs (DADA2)</li><li>Remoção de quimeras</li><li>Classificação taxonômica (SILVA, GTDB)</li><li>Tabela de abundância</li><li>Diversidade e estatística</li></ul>
+<p>As antigas <strong>OTUs</strong> agrupavam sequências por similaridade (tipicamente 97%). Hoje se preferem <strong>ASVs</strong> (<em>amplicon sequence variants</em>), sequências exatas inferidas após modelagem de erros, que são reprodutíveis entre estudos. O <strong>QIIME 2</strong> integra essas etapas com registro automático de proveniência.</p>
+
+<h2 id="shotgun">Pipeline shotgun</h2>
+<ol>
+  <li>QC e remoção de leituras do hospedeiro (ex.: alinhando contra o genoma humano).</li>
+  <li><strong>Perfil taxonômico</strong> por leitura: Kraken2 (k-mers) com Bracken para estimar abundâncias, ou MetaPhlAn (genes marcadores).</li>
+  <li><strong>Perfil funcional</strong>: HUMAnN, anotação de genes de resistência (ex.: CARD).</li>
+  <li><strong>Montagem</strong> (MEGAHIT, metaSPAdes) e agrupamento de contigs em genomas montados a partir do metagenoma (<strong>MAGs</strong>), avaliados quanto a completude e contaminação (ex.: CheckM).</li>
+</ol>
+
+<h2 id="diversidade">Diversidade e interpretação</h2>
+<ul>
+  <li><strong>Diversidade alfa</strong> (dentro da amostra): riqueza, índices de Shannon e Simpson.</li>
+  <li><strong>Diversidade beta</strong> (entre amostras): distâncias de Bray–Curtis, UniFrac; visualizadas por PCoA e testadas com PERMANOVA.</li>
+  <li><strong>Dados composicionais:</strong> abundâncias relativas somam 100%; o aumento de um táxon reduz a proporção dos outros. Métodos composicionais (como transformações log-razão) evitam conclusões espúrias.</li>
+</ul>
+<div class="callout callout--warning">
+  <span class="callout-title">Vieses e controles</span>
+  <p>O kit de extração, a região do 16S escolhida, contaminantes de reagentes (críticos em amostras com pouca biomassa) e o banco de referência influenciam os resultados. Inclua controles negativos (brancos de extração) e comunidades simuladas (<em>mock communities</em>).</p>
+</div>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Interpretando um resultado (dados sintéticos)</span>
+  <p>Duas amostras de intestino têm o mesmo índice de Shannon (diversidade alfa semelhante), mas distância de Bray–Curtis de 0,82 entre si (escala de 0 a 1). Conclusão: ambas são igualmente diversas, porém compostas por comunidades muito diferentes. Para afirmar que um grupo de pessoas difere de outro, é preciso testar estatisticamente com réplicas (por exemplo, PERMANOVA), considerando fatores como dieta, idade e uso de medicamentos.</p>
+</div>

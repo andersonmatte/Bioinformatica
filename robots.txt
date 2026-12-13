@@ -1,0 +1,5 @@
+# Válido quando o portal é servido na raiz de um domínio próprio.
+# Em subdiretório (ex.: /Bioinformatica/), adicione a linha Sitemap abaixo ao robots.txt da raiz do domínio.
+User-agent: *
+Allow: /
+Sitemap: https://webmatte.com.br/Bioinformatica/sitemap.xml

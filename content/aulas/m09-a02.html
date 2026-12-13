@@ -1,0 +1,49 @@
+<h2 id="arvores">Lendo uma árvore filogenética</h2>
+<p>Uma <strong>árvore filogenética</strong> representa hipóteses sobre relações evolutivas. Seus elementos:</p>
+<ul>
+  <li><strong>Folhas (terminais):</strong> as sequências ou táxons analisados.</li>
+  <li><strong>Nós internos:</strong> ancestrais comuns hipotéticos.</li>
+  <li><strong>Ramos:</strong> o comprimento costuma representar a quantidade de mudança (substituições por sítio).</li>
+  <li><strong>Clado:</strong> um ancestral e todos os seus descendentes (grupo monofilético).</li>
+  <li><strong>Raiz:</strong> o ancestral mais antigo; definida com um <em>grupo externo</em> ou outros métodos. Árvores sem raiz mostram apenas o parentesco relativo.</li>
+</ul>
+<pre><code>        ┌──────── Espécie A
+    ┌───┤
+    │   └──────── Espécie B
+────┤
+    │   ┌──────── Espécie C
+    └───┤
+        └──────── Espécie D</code></pre>
+<p>Atenção: a ordem vertical das folhas não tem significado; girar ramos em torno de um nó não muda a árvore.</p>
+
+<h2 id="fluxo">Fluxo de uma análise filogenética</h2>
+<ul class="flow"><li>Seleção de sequências homólogas</li><li>Alinhamento múltiplo</li><li>Curadoria do alinhamento</li><li>Seleção de modelo</li><li>Inferência da árvore</li><li>Avaliação de suporte</li><li>Interpretação</li></ul>
+<p><strong>Alinhamento múltiplo:</strong> MAFFT, MUSCLE e Clustal Omega alinham três ou mais sequências. Regiões mal alinhadas podem ser removidas com ferramentas de curadoria (por exemplo, trimAl), com cautela.</p>
+<p><strong>Modelos de substituição</strong> descrevem como as sequências mudam (ex.: JC69, HKY, GTR para DNA; LG e WAG para proteínas), incluindo variação de taxas entre sítios. Programas como o ModelFinder (integrado ao IQ-TREE) escolhem o modelo por critérios estatísticos.</p>
+
+<h2 id="metodos">Métodos de inferência</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Método</th><th>Ideia</th><th>Ferramentas</th></tr></thead>
+  <tbody>
+    <tr><td>Distância (Neighbor-Joining)</td><td>Calcula distâncias par a par e agrupa iterativamente; muito rápido</td><td>MEGA, PHYLIP</td></tr>
+    <tr><td>Máxima parcimônia</td><td>Árvore que exige o menor número de mudanças</td><td>PAUP*, TNT</td></tr>
+    <tr><td>Máxima verossimilhança</td><td>Árvore que torna os dados observados mais prováveis sob o modelo</td><td>IQ-TREE, RAxML-NG, PhyML</td></tr>
+    <tr><td>Inferência bayesiana</td><td>Distribuição posterior de árvores, por amostragem MCMC</td><td>MrBayes, BEAST (datação)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="suporte">Suporte dos ramos</h2>
+<p>O <strong>bootstrap</strong> (Felsenstein, 1985) reamostra colunas do alinhamento com reposição, reconstrói muitas árvores e registra a frequência de cada agrupamento. Valores altos (por exemplo, acima de 70–95%, conforme o método e a convenção) indicam agrupamentos robustos. Em métodos bayesianos, usam-se probabilidades posteriores. Suporte alto não garante que a árvore esteja correta: modelos inadequados ou dados enviesados podem gerar suporte alto para relações erradas.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Pipeline mínimo (ilustrativo)</span>
+<pre><code># alinhamento múltiplo
+mafft --auto sequencias.fasta &gt; alinhamento.fasta
+
+# seleção de modelo + árvore de máxima verossimilhança + 1000 réplicas de ultrafast bootstrap
+iqtree2 -s alinhamento.fasta -m MFP -B 1000</code></pre>
+  <p>O arquivo de árvore (formato Newick, <code>.treefile</code>) pode ser visualizado em ferramentas como FigTree ou iTOL. Em vigilância genômica, árvores como as do Nextstrain mostram como linhagens virais se relacionam no tempo e no espaço.</p>
+</div>

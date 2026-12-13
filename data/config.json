@@ -1,0 +1,41 @@
+{
+  "site": {
+    "name": "Portal Bioinformática",
+    "version": "2.0.2",
+    "language": "pt-BR",
+    "siteUrl": "https://webmatte.com.br/Bioinformatica/",
+    "description": "Curso aberto de Bioinformática do fundamental ao avançado: biologia molecular, genômica, NGS, transcriptômica, proteômica e IA aplicada às ciências da vida.",
+    "ogImage": "assets/images/og-portal-bioinformatica.png",
+    "themeColor": "#0F172A"
+  },
+  "institution": {
+    "name": "Webmatte Soluções Web",
+    "description": "Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.",
+    "website": "https://webmatte.com.br/",
+    "email": "contato@webmatte.com.br",
+    "phoneDisplay": "(51) 98575-5997",
+    "phoneE164": "+5551985755997",
+    "whatsappUrl": "https://wa.me/5551985755997",
+    "address": "Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS",
+    "cnpj": "17.503.896/0001-24",
+    "_source": "Dados copiados de https://webmatte.com.br/ em 2026-12-13; CNPJ informado pela Webmatte Soluções Web em 2026-12-13.",
+    "editorialResponsibility": "Curadoria educacional e responsabilidade editorial da Webmatte Soluções Web."
+  },
+  "course": {
+    "id": "bioinformatica-fundamental-ao-avancado",
+    "title": "Bioinformática: do fundamental ao avançado",
+    "curriculumVersion": "2026.2",
+    "passingScore": 0.7,
+    "finalExamPassingScore": 0.7,
+    "workloadHours": null,
+    "_workloadNote": "Carga horária oficial ainda não definida. O valor estimado exibido no portal é calculado a partir dos tempos de leitura e não constitui carga horária certificada."
+  },
+  "storage": {
+    "key": "pbio:v2",
+    "schemaVersion": 1
+  },
+  "features": {
+    "visitorCounter": false,
+    "certificates": false
+  }
+}

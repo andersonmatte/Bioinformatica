@@ -4,8 +4,9 @@
       "id": "design-patterns-java-bioinformatica",
       "title": "Aplicando Design Patterns em Java em um Sistema de Bioinformática",
       "subtitle": "Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica",
-      "author": "Anderson Matte Tamborim",
+      "author": "Webmatte Soluções Web",
       "date": "2026-04-09",
+      "category": "Programação",
       "tags": [
         "Java",
         "Design Patterns",
@@ -22,8 +23,9 @@
       "id": "leitor-fasta-biojava-brca1",
       "title": "Construindo um Leitor de FASTA em Java com BioJava para Análise de Sequências Genéticas",
       "subtitle": "Aplicando Bioinformática com Dados Reais do Gene BRCA1",
-      "author": "Anderson Matte Tamborim",
+      "author": "Webmatte Soluções Web",
       "date": "2026-03-25",
+      "category": "Programação",
       "tags": [
         "Java",
         "BioJava",
@@ -40,8 +42,9 @@
       "id": "dashboard-rnds-python-dash-dados-abertos-saude",
       "title": "Construindo um Dashboard Interativo da RNDS com Python e Dash a partir de Dados Abertos do Ministério da Saúde",
       "subtitle": "Visualização geográfica e analítica da Rede Nacional de Dados em Saúde utilizando Plotly e Render",
-      "author": "Anderson Matte Tamborim",
+      "author": "Webmatte Soluções Web",
       "date": "2026-04-01",
+      "category": "Dados de saúde",
       "tags": [
         "Python",
         "Dash",

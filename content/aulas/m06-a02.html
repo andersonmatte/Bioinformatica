@@ -1,0 +1,53 @@
+<h2 id="mapear-ou-montar">Mapear ou montar?</h2>
+<ul>
+  <li><strong>Alinhamento (mapeamento) a uma referência:</strong> cada leitura é posicionada em um genoma conhecido. É a abordagem padrão para organismos com boa referência, como humanos.</li>
+  <li><strong>Montagem de novo:</strong> as leituras são combinadas por sobreposição para reconstruir sequências longas (<em>contigs</em>) sem referência. É usada para organismos novos ou muito divergentes. Montadores comuns: SPAdes (genomas pequenos, leituras curtas), Flye e hifiasm (leituras longas).</li>
+</ul>
+
+<h2 id="como-funciona">Como alinhadores funcionam</h2>
+<p>Comparar cada leitura com todas as posições de um genoma de bilhões de bases seria inviável. Alinhadores constroem um <strong>índice</strong> do genoma — por exemplo, baseado na transformada de Burrows–Wheeler (BWT) e no índice FM — que permite localizar rapidamente onde trechos da leitura ocorrem. Em seguida, fazem o alinhamento fino, tolerando diferenças (variantes e erros de sequenciamento).</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Alinhadores e usos</caption>
+  <thead><tr><th>Ferramenta</th><th>Tipo de dado</th><th>Observação</th></tr></thead>
+  <tbody>
+    <tr><td>BWA-MEM</td><td>DNA, leituras curtas</td><td>Padrão em muitos pipelines de variantes germinativas</td></tr>
+    <tr><td>Bowtie2</td><td>DNA, leituras curtas</td><td>Muito usado em ChIP-Seq, ATAC-Seq e metagenômica</td></tr>
+    <tr><td>STAR, HISAT2</td><td>RNA-Seq</td><td>Alinham através de junções de splicing</td></tr>
+    <tr><td>minimap2</td><td>Leituras longas; genoma contra genoma</td><td>Rápido e versátil</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="leituras-ambiguas">Leituras ambíguas e regiões difíceis</h2>
+<p>Genomas têm repetições, famílias gênicas e pseudogenes. Leituras curtas vindas dessas regiões podem se alinhar igualmente bem em vários locais: recebem <strong>MAPQ</strong> baixo, e variantes nessas regiões são menos confiáveis. Leituras longas e paired-end reduzem o problema.</p>
+
+<h2 id="pos-alinhamento">Pós-processamento</h2>
+<ol>
+  <li><strong>Converter e ordenar</strong> por coordenada (SAM → BAM ordenado).</li>
+  <li><strong>Indexar</strong> o BAM.</li>
+  <li><strong>Marcar duplicatas</strong> (Picard MarkDuplicates ou samtools markdup): cópias do mesmo fragmento não são evidências independentes.</li>
+  <li><strong>Avaliar o alinhamento</strong>: taxa de mapeamento, profundidade, tamanho de inserto (Qualimap, mosdepth).</li>
+  <li>Etapas específicas do método, como a recalibração de qualidade de bases nas Best Practices do GATK.</li>
+</ol>
+
+<h2 id="analise">Da leitura alinhada à análise de dados</h2>
+<p>O BAM é a base de várias análises: chamada de variantes (Módulo 07), contagem de leituras por gene (Módulo 08), detecção de picos (ChIP-Seq) ou estimativa de cobertura e de número de cópias. Visualizadores como o <strong>IGV</strong> permitem inspecionar leituras em regiões de interesse — uma verificação manual muito útil para confirmar achados.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Alinhamento paired-end com BWA-MEM</span>
+<pre><code># indexar a referência (uma vez)
+bwa index GRCh38.fa
+
+# alinhar, ordenar e indexar (read group informado)
+bwa mem -t 8 -R '@RG\tID:S01\tSM:S01\tPL:ILLUMINA' GRCh38.fa \
+    S01_limpo_R1.fastq.gz S01_limpo_R2.fastq.gz \
+  | samtools sort -@ 4 -o S01.sorted.bam -
+samtools index S01.sorted.bam
+
+# marcar duplicatas e resumir
+samtools markdup S01.sorted.bam S01.dedup.bam  # requer etapas fixmate/sort por nome; ver documentação
+samtools flagstat S01.dedup.bam</code></pre>
+  <p>Comandos ilustrativos: a marcação de duplicatas com samtools exige preparação adicional (<code>samtools fixmate -m</code> sobre arquivo ordenado por nome). Siga a documentação oficial da versão em uso.</p>
+</div>

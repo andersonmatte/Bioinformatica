@@ -1,0 +1,57 @@
+<h2 id="camadas">As camadas ômicas</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Camada</th><th>O que mede</th><th>Tecnologias típicas</th></tr></thead>
+  <tbody>
+    <tr><td>Genômica</td><td>Sequência de DNA e variantes</td><td>WGS, WES, arrays de genotipagem</td></tr>
+    <tr><td>Epigenômica</td><td>Metilação do DNA, acessibilidade da cromatina, modificações de histonas</td><td>Bissulfito-seq, arrays de metilação, ATAC-Seq, ChIP-Seq</td></tr>
+    <tr><td>Transcriptômica</td><td>RNAs expressos</td><td>RNA-Seq, scRNA-seq</td></tr>
+    <tr><td>Proteômica</td><td>Proteínas e modificações</td><td>Espectrometria de massas, painéis de afinidade</td></tr>
+    <tr><td>Metabolômica</td><td>Pequenas moléculas e metabólitos</td><td>Espectrometria de massas, RMN</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Cada camada captura parte da regulação. Uma variante genética pode alterar a metilação de um promotor, a expressão do gene, o nível de proteína e, por fim, o perfil metabólico. A <strong>multi-ômica</strong> busca conectar esses níveis.</p>
+
+<h2 id="tipos">Tipos de integração</h2>
+<ul>
+  <li><strong>Vertical:</strong> camadas diferentes medidas nas mesmas amostras (ex.: DNA, RNA e proteína dos mesmos tumores).</li>
+  <li><strong>Horizontal:</strong> a mesma camada de estudos ou lotes diferentes (ex.: combinar vários estudos de RNA-Seq).</li>
+  <li><strong>Diagonal:</strong> camadas diferentes em amostras ou células diferentes, ligadas por características comuns.</li>
+</ul>
+<p>Quanto ao momento da integração:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Estratégia</th><th>Como funciona</th><th>Exemplos</th></tr></thead>
+  <tbody>
+    <tr><td>Precoce</td><td>Concatena as matrizes antes da análise</td><td>Simples, mas sensível a escalas e dimensões diferentes</td></tr>
+    <tr><td>Intermediária</td><td>Aprende uma representação comum (fatores latentes)</td><td>MOFA/MOFA+, mixOmics (DIABLO), autoencoders</td></tr>
+    <tr><td>Tardia</td><td>Analisa cada camada e combina os resultados</td><td>Combinação de listas de genes, meta-análise, modelos em conjunto</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Em single-cell, há métodos multimodais que medem duas camadas na mesma célula, como RNA e proteínas de superfície (CITE-seq) ou RNA e cromatina (multiome), com ferramentas de integração específicas (Seurat WNN, MultiVI).</p>
+
+<h2 id="desafios">Desafios</h2>
+<ul>
+  <li><strong>Escalas e distribuições diferentes:</strong> contagens, proporções de metilação, intensidades de proteína.</li>
+  <li><strong>Dados ausentes:</strong> nem toda amostra tem todas as camadas; proteômica tem muitos valores faltantes.</li>
+  <li><strong>Dimensionalidade:</strong> muito mais variáveis do que amostras, com risco de sobreajuste.</li>
+  <li><strong>Efeitos de lote</strong> em cada camada.</li>
+  <li><strong>Relações não lineares:</strong> a correlação entre mRNA e proteína é parcial e varia entre genes e condições.</li>
+  <li><strong>Interpretação:</strong> associações entre camadas não implicam causalidade.</li>
+</ul>
+
+<h2 id="recursos">Recursos públicos</h2>
+<ul>
+  <li><strong>TCGA</strong>: dados multiômicos de milhares de tumores de dezenas de tipos de câncer.</li>
+  <li><strong>GTEx</strong>: expressão e regulação gênica em tecidos humanos normais.</li>
+  <li><strong>PRIDE</strong> (proteômica) e <strong>MetaboLights</strong> (metabolômica), no EMBL-EBI.</li>
+  <li><strong>Cytoscape</strong>: visualização de redes biológicas que conectam genes, proteínas e metabólitos.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Raciocínio integrativo (cenário hipotético)</span>
+  <p>Em um estudo de tumores, o MOFA identifica um fator latente que (1) está associado a alta metilação no promotor de um gene supressor, (2) explica baixa expressão desse gene no RNA-Seq e (3) se associa a níveis reduzidos da proteína correspondente. A convergência de três camadas fortalece a hipótese de silenciamento epigenético — que ainda precisa ser testada experimentalmente, por exemplo com agentes desmetilantes.</p>
+</div>

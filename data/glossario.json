@@ -1,0 +1,1383 @@
+{
+  "updatedAt": "2026-12-13",
+  "terms": [
+    {
+      "id": "16s-rrna",
+      "term": "16S rRNA",
+      "category": "Genômica",
+      "definition": "Gene do RNA ribossômico de bactérias e arqueias com regiões conservadas e variáveis, usado como marcador taxonômico.",
+      "lessons": [
+        "m09-a03"
+      ]
+    },
+    {
+      "id": "adaptador",
+      "term": "Adaptador",
+      "category": "Sequenciamento",
+      "definition": "Sequência sintética ligada aos fragmentos da biblioteca; pode aparecer nas leituras quando o fragmento é curto.",
+      "lessons": [
+        "m05-a02"
+      ]
+    },
+    {
+      "id": "clustering",
+      "term": "Agrupamento (clustering)",
+      "category": "Estatística",
+      "definition": "Organização de observações em grupos de elementos semelhantes sem rótulos prévios.",
+      "lessons": [
+        "m11-a02",
+        "m12-a02"
+      ],
+      "aka": [
+        "Clusterização"
+      ]
+    },
+    {
+      "id": "alinhamento",
+      "term": "Alinhamento de sequências",
+      "category": "Alinhamento",
+      "definition": "Disposição de sequências lado a lado para identificar regiões de semelhança, com inserção de lacunas quando necessário.",
+      "lessons": [
+        "m03-a02",
+        "m04-a02",
+        "m06-a02"
+      ]
+    },
+    {
+      "id": "alinhamento-multiplo",
+      "term": "Alinhamento múltiplo",
+      "category": "Alinhamento",
+      "definition": "Alinhamento simultâneo de três ou mais sequências, base para análises filogenéticas e de conservação.",
+      "lessons": [
+        "m09-a02"
+      ],
+      "aka": [
+        "MSA"
+      ]
+    },
+    {
+      "id": "alphafold",
+      "term": "AlphaFold",
+      "category": "Ferramentas",
+      "definition": "Sistema de aprendizado profundo que prevê a estrutura 3D de proteínas a partir da sequência.",
+      "lessons": [
+        "m10-a02"
+      ]
+    },
+    {
+      "id": "anotacao",
+      "term": "Anotação",
+      "category": "Análise",
+      "definition": "Associação de informações a sequências ou variantes: genes, consequências funcionais, frequências e evidências clínicas.",
+      "lessons": [
+        "m07-a03"
+      ]
+    },
+    {
+      "id": "aprendizado-nao-supervisionado",
+      "term": "Aprendizado não supervisionado",
+      "category": "Estatística e IA",
+      "definition": "Aprendizado sem rótulos para encontrar estrutura nos dados, como grupos ou componentes.",
+      "lessons": [
+        "m12-a01"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "term": "Aprendizado profundo",
+      "category": "Estatística e IA",
+      "definition": "Classe de machine learning baseada em redes neurais com muitas camadas, capaz de aprender representações de dados brutos.",
+      "lessons": [
+        "m12-a03"
+      ],
+      "aka": [
+        "Deep learning"
+      ]
+    },
+    {
+      "id": "aprendizado-supervisionado",
+      "term": "Aprendizado supervisionado",
+      "category": "Estatística e IA",
+      "definition": "Aprendizado a partir de exemplos rotulados para prever categorias (classificação) ou valores (regressão).",
+      "lessons": [
+        "m12-a01"
+      ]
+    },
+    {
+      "id": "asv",
+      "term": "ASV",
+      "category": "Genômica",
+      "definition": "Amplicon sequence variant: sequência exata inferida em dados de amplicons após modelagem de erros.",
+      "lessons": [
+        "m09-a03"
+      ]
+    },
+    {
+      "id": "auc",
+      "term": "AUC-ROC",
+      "category": "Estatística e IA",
+      "definition": "Área sob a curva ROC; resume a capacidade de discriminação em todos os limiares (0,5 equivale ao acaso).",
+      "lessons": [
+        "m12-a02"
+      ]
+    },
+    {
+      "id": "barcode",
+      "term": "Barcode celular",
+      "category": "Sequenciamento",
+      "definition": "Sequência que identifica a célula (ou amostra) de origem de cada leitura.",
+      "lessons": [
+        "m11-a01"
+      ],
+      "aka": [
+        "Código de barras"
+      ]
+    },
+    {
+      "id": "bed",
+      "term": "BED",
+      "category": "Formatos",
+      "definition": "Formato tabulado de intervalos genômicos (cromossomo, início em base 0, fim), usado para regiões-alvo e anotações.",
+      "lessons": [
+        "m04-a03"
+      ]
+    },
+    {
+      "id": "biblioteca",
+      "term": "Biblioteca de sequenciamento",
+      "category": "Sequenciamento",
+      "definition": "Conjunto de fragmentos de DNA ou cDNA preparados com adaptadores para serem sequenciados.",
+      "lessons": [
+        "m05-a01"
+      ]
+    },
+    {
+      "id": "bioinformatica",
+      "term": "Bioinformática",
+      "category": "Conceitos gerais",
+      "definition": "Área interdisciplinar que aplica computação, estatística e matemática para armazenar, analisar e interpretar dados biológicos.",
+      "lessons": [
+        "m01-a01"
+      ]
+    },
+    {
+      "id": "blast",
+      "term": "BLAST",
+      "category": "Ferramentas",
+      "definition": "Basic Local Alignment Search Tool: programa que busca sequências semelhantes em bancos de dados por alinhamento local heurístico.",
+      "lessons": [
+        "m01-a02",
+        "m03-a02"
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "term": "Bootstrap",
+      "category": "Estatística",
+      "definition": "Reamostragem com reposição; em filogenia, mede com que frequência um agrupamento reaparece nas árvores reconstruídas.",
+      "lessons": [
+        "m09-a02"
+      ]
+    },
+    {
+      "id": "cdna",
+      "term": "cDNA",
+      "category": "Biologia molecular",
+      "definition": "DNA complementar sintetizado a partir de RNA pela transcriptase reversa.",
+      "lessons": [
+        "m08-a01"
+      ]
+    },
+    {
+      "id": "variant-calling",
+      "term": "Chamada de variantes",
+      "category": "Variantes",
+      "definition": "Identificação de posições em que as leituras diferem da referência, com atribuição de genótipo e qualidade.",
+      "lessons": [
+        "m07-a02"
+      ],
+      "aka": [
+        "Variant calling"
+      ]
+    },
+    {
+      "id": "cigar",
+      "term": "CIGAR",
+      "category": "Formatos",
+      "definition": "Cadeia do SAM/BAM que descreve o alinhamento de uma leitura com operações como M (correspondência), I (inserção), D (deleção) e S (soft clip).",
+      "lessons": [
+        "m04-a02"
+      ]
+    },
+    {
+      "id": "clado",
+      "term": "Clado",
+      "category": "Evolução",
+      "definition": "Grupo formado por um ancestral comum e todos os seus descendentes.",
+      "lessons": [
+        "m09-a02"
+      ],
+      "aka": [
+        "Grupo monofilético"
+      ]
+    },
+    {
+      "id": "cnv",
+      "term": "CNV",
+      "category": "Variantes",
+      "definition": "Variação no número de cópias de um segmento de DNA, como deleções ou duplicações de milhares de bases ou mais.",
+      "lessons": [
+        "m07-a01"
+      ],
+      "aka": [
+        "Variação no número de cópias"
+      ]
+    },
+    {
+      "id": "cobertura",
+      "term": "Cobertura (profundidade)",
+      "category": "Sequenciamento",
+      "definition": "Número de leituras que cobrem uma posição; também a fração do alvo coberta por pelo menos N leituras.",
+      "lessons": [
+        "m05-a01",
+        "m05-a03"
+      ],
+      "aka": [
+        "Profundidade"
+      ]
+    },
+    {
+      "id": "codon",
+      "term": "Códon",
+      "category": "Biologia molecular",
+      "definition": "Trinca de nucleotídeos do RNA mensageiro que especifica um aminoácido ou um sinal de parada.",
+      "lessons": [
+        "m02-a02"
+      ]
+    },
+    {
+      "id": "complemento-reverso",
+      "term": "Complemento reverso",
+      "category": "Biologia molecular",
+      "definition": "Sequência da fita oposta do DNA, obtida trocando cada base pela complementar e invertendo a ordem para leitura 5′→3′.",
+      "lessons": [
+        "m02-a01"
+      ],
+      "aka": [
+        "Reverse complement"
+      ]
+    },
+    {
+      "id": "conservacao",
+      "term": "Conservação",
+      "category": "Evolução",
+      "definition": "Manutenção de uma sequência ao longo da evolução entre espécies; regiões conservadas sugerem importância funcional.",
+      "lessons": [
+        "m03-a03"
+      ]
+    },
+    {
+      "id": "container",
+      "term": "Container",
+      "category": "Boas práticas",
+      "definition": "Pacote que reúne software e dependências para execução consistente em ambientes diferentes, como Docker e Apptainer.",
+      "lessons": [
+        "m06-a03"
+      ]
+    },
+    {
+      "id": "conteudo-gc",
+      "term": "Conteúdo GC",
+      "category": "Análise",
+      "definition": "Proporção de guaninas e citosinas em uma sequência; desvios inesperados podem indicar contaminação ou viés.",
+      "lessons": [
+        "m05-a02"
+      ],
+      "aka": [
+        "GC%"
+      ]
+    },
+    {
+      "id": "controle-de-qualidade",
+      "term": "Controle de qualidade (QC)",
+      "category": "Análise",
+      "definition": "Avaliação sistemática de métricas dos dados para detectar problemas técnicos antes das análises seguintes.",
+      "lessons": [
+        "m05-a02",
+        "m05-a03"
+      ],
+      "aka": [
+        "QC"
+      ]
+    },
+    {
+      "id": "crispr",
+      "term": "CRISPR-Cas",
+      "category": "Edição gênica",
+      "definition": "Sistema imune adaptativo de bactérias e arqueias adaptado como ferramenta programável de edição de genomas.",
+      "lessons": [
+        "m10-a03"
+      ],
+      "aka": [
+        "CRISPR-Cas9"
+      ]
+    },
+    {
+      "id": "cromossomo",
+      "term": "Cromossomo",
+      "category": "Biologia molecular",
+      "definition": "Estrutura formada por uma longa molécula de DNA associada a proteínas, que organiza o material genético.",
+      "lessons": [
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "diversidade",
+      "term": "Diversidade alfa e beta",
+      "category": "Genômica",
+      "definition": "Alfa mede a diversidade dentro de uma amostra; beta compara a composição entre amostras.",
+      "lessons": [
+        "m09-a03"
+      ]
+    },
+    {
+      "id": "docking",
+      "term": "Docking molecular",
+      "category": "Proteínas",
+      "definition": "Predição computacional de como um ligante se encaixa em uma proteína e da afinidade da interação.",
+      "lessons": [
+        "m10-a02"
+      ]
+    },
+    {
+      "id": "dogma-central",
+      "term": "Dogma central da biologia molecular",
+      "category": "Biologia molecular",
+      "definition": "Modelo que descreve o fluxo de informação genética: DNA é transcrito em RNA, que é traduzido em proteína.",
+      "lessons": [
+        "m02-a02"
+      ]
+    },
+    {
+      "id": "dominio-proteico",
+      "term": "Domínio proteico",
+      "category": "Proteínas",
+      "definition": "Unidade estrutural e frequentemente funcional de uma proteína, que pode se repetir em proteínas diferentes.",
+      "lessons": [
+        "m10-a01"
+      ]
+    },
+    {
+      "id": "doublet",
+      "term": "Doublet",
+      "category": "Transcriptômica",
+      "definition": "Artefato em que duas células são capturadas juntas e aparecem como uma só, com perfil misto.",
+      "lessons": [
+        "m11-a01"
+      ]
+    },
+    {
+      "id": "duplicata",
+      "term": "Duplicata",
+      "category": "Sequenciamento",
+      "definition": "Leituras idênticas derivadas da mesma molécula original, geralmente por amplificação por PCR.",
+      "lessons": [
+        "m05-a02",
+        "m06-a02"
+      ]
+    },
+    {
+      "id": "e-value",
+      "term": "E-value",
+      "category": "Alinhamento",
+      "definition": "Número de alinhamentos com pontuação igual ou melhor esperado ao acaso em uma busca; quanto menor, mais significativo.",
+      "lessons": [
+        "m03-a02"
+      ],
+      "aka": [
+        "Valor esperado"
+      ]
+    },
+    {
+      "id": "efeito-de-lote",
+      "term": "Efeito de lote",
+      "category": "Estatística",
+      "definition": "Variação técnica associada a quando, onde ou como as amostras foram processadas, não à biologia estudada.",
+      "lessons": [
+        "m08-a01"
+      ],
+      "aka": [
+        "Batch effect"
+      ]
+    },
+    {
+      "id": "ensembl",
+      "term": "Ensembl",
+      "category": "Bancos de dados",
+      "definition": "Navegador e banco de dados genômico do EMBL-EBI com anotação de genes, variantes e comparações entre espécies.",
+      "lessons": [
+        "m03-a01"
+      ]
+    },
+    {
+      "id": "epigenomica",
+      "term": "Epigenômica",
+      "category": "Genômica",
+      "definition": "Estudo de modificações químicas do DNA e da cromatina que regulam a expressão sem alterar a sequência.",
+      "lessons": [
+        "m11-a03"
+      ]
+    },
+    {
+      "id": "especificidade",
+      "term": "Especificidade",
+      "category": "Estatística e IA",
+      "definition": "Proporção dos negativos reais identificados corretamente: VN / (VN + FP).",
+      "lessons": [
+        "m12-a02"
+      ]
+    },
+    {
+      "id": "estrutura-secundaria",
+      "term": "Estrutura secundária",
+      "category": "Proteínas",
+      "definition": "Padrões locais da cadeia proteica, como hélices alfa e folhas beta.",
+      "lessons": [
+        "m10-a01"
+      ]
+    },
+    {
+      "id": "exon",
+      "term": "Éxon",
+      "category": "Biologia molecular",
+      "definition": "Trecho de um gene que permanece no RNA maduro após o splicing.",
+      "lessons": [
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "explicabilidade",
+      "term": "Explicabilidade",
+      "category": "Ética e dados",
+      "definition": "Capacidade de entender e comunicar por que um modelo produziu determinada saída.",
+      "lessons": [
+        "m12-a03"
+      ]
+    },
+    {
+      "id": "expressao-diferencial",
+      "term": "Expressão diferencial",
+      "category": "Transcriptômica",
+      "definition": "Diferença estatisticamente avaliada na expressão de um gene entre condições.",
+      "lessons": [
+        "m08-a02"
+      ]
+    },
+    {
+      "id": "farmacogenomica",
+      "term": "Farmacogenômica",
+      "category": "Aplicações",
+      "definition": "Estudo de como variações genéticas influenciam a resposta a medicamentos, incluindo eficácia e reações adversas.",
+      "lessons": [
+        "m01-a03"
+      ]
+    },
+    {
+      "id": "fasta",
+      "term": "FASTA",
+      "category": "Formatos",
+      "definition": "Formato de texto para sequências: uma linha de cabeçalho iniciada por “>” seguida das linhas de sequência.",
+      "lessons": [
+        "m04-a01"
+      ]
+    },
+    {
+      "id": "fastq",
+      "term": "FASTQ",
+      "category": "Formatos",
+      "definition": "Formato de leituras de sequenciamento com quatro linhas por registro: identificador, sequência, separador e qualidades codificadas.",
+      "lessons": [
+        "m04-a01"
+      ]
+    },
+    {
+      "id": "fdr",
+      "term": "FDR",
+      "category": "Estatística",
+      "definition": "Taxa de falsas descobertas: proporção esperada de falsos positivos entre os resultados declarados significativos.",
+      "lessons": [
+        "m08-a02"
+      ],
+      "aka": [
+        "Benjamini–Hochberg"
+      ]
+    },
+    {
+      "id": "filogenia",
+      "term": "Filogenia",
+      "category": "Evolução",
+      "definition": "História evolutiva das relações entre organismos ou genes, representada por árvores filogenéticas.",
+      "lessons": [
+        "m09-a02"
+      ],
+      "aka": [
+        "Árvore filogenética"
+      ]
+    },
+    {
+      "id": "fold-change",
+      "term": "Fold change",
+      "category": "Estatística",
+      "definition": "Razão entre medidas de duas condições; em RNA-Seq usa-se o log2, em que 1 indica o dobro e −1 a metade.",
+      "lessons": [
+        "m08-a02"
+      ],
+      "aka": [
+        "log2FC"
+      ]
+    },
+    {
+      "id": "frameshift",
+      "term": "Frameshift",
+      "category": "Variantes",
+      "definition": "Mudança na fase de leitura causada por indel cujo tamanho não é múltiplo de três em região codificante.",
+      "lessons": [
+        "m02-a03"
+      ],
+      "aka": [
+        "Mudança de fase de leitura"
+      ]
+    },
+    {
+      "id": "frequencia-alelica",
+      "term": "Frequência alélica",
+      "category": "Variantes",
+      "definition": "Proporção de um alelo em uma população ou, em uma amostra sequenciada, proporção das leituras que o apresentam.",
+      "lessons": [
+        "m07-a01"
+      ],
+      "aka": [
+        "VAF"
+      ]
+    },
+    {
+      "id": "gatk",
+      "term": "GATK",
+      "category": "Ferramentas",
+      "definition": "Genome Analysis Toolkit, conjunto de ferramentas do Broad Institute para descoberta de variantes e processamento de dados.",
+      "lessons": [
+        "m07-a02"
+      ]
+    },
+    {
+      "id": "genbank",
+      "term": "GenBank",
+      "category": "Bancos de dados",
+      "definition": "Banco de sequências de nucleotídeos mantido pelo NCBI, parte da colaboração internacional INSDC com ENA e DDBJ.",
+      "lessons": [
+        "m01-a02",
+        "m03-a01"
+      ]
+    },
+    {
+      "id": "gene",
+      "term": "Gene",
+      "category": "Biologia molecular",
+      "definition": "Segmento de DNA que contém a informação para produzir um RNA funcional ou uma proteína, incluindo regiões regulatórias.",
+      "lessons": [
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "gene-marcador",
+      "term": "Gene marcador",
+      "category": "Transcriptômica",
+      "definition": "Gene expresso de forma característica em um tipo celular ou grupo, usado para anotá-lo.",
+      "lessons": [
+        "m11-a02"
+      ]
+    },
+    {
+      "id": "gene-ontology",
+      "term": "Gene Ontology (GO)",
+      "category": "Bancos de dados",
+      "definition": "Vocabulário controlado que descreve funções gênicas em processo biológico, função molecular e componente celular.",
+      "lessons": [
+        "m08-a03"
+      ],
+      "aka": [
+        "GO"
+      ]
+    },
+    {
+      "id": "genoma",
+      "term": "Genoma",
+      "category": "Biologia molecular",
+      "definition": "Conjunto completo do material genético de um organismo, incluindo genes e regiões não codificantes.",
+      "lessons": [
+        "m01-a01",
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "genoma-de-referencia",
+      "term": "Genoma de referência",
+      "category": "Genômica",
+      "definition": "Montagem representativa do genoma de uma espécie usada como coordenada comum para alinhamento e anotação, como o GRCh38 humano.",
+      "lessons": [
+        "m03-a01",
+        "m06-a02"
+      ]
+    },
+    {
+      "id": "genomica-comparativa",
+      "term": "Genômica comparativa",
+      "category": "Genômica",
+      "definition": "Estudo de semelhanças e diferenças entre genomas de diferentes organismos.",
+      "lessons": [
+        "m09-a01"
+      ]
+    },
+    {
+      "id": "genotipo",
+      "term": "Genótipo",
+      "category": "Variantes",
+      "definition": "Combinação de alelos de um indivíduo em uma posição; em diploides, por exemplo, 0/0, 0/1 ou 1/1.",
+      "lessons": [
+        "m04-a03",
+        "m07-a02"
+      ]
+    },
+    {
+      "id": "workflow",
+      "term": "Gerenciador de workflow",
+      "category": "Boas práticas",
+      "definition": "Sistema que descreve e executa etapas de análise com suas dependências, como Snakemake, Nextflow e Galaxy.",
+      "lessons": [
+        "m06-a03"
+      ]
+    },
+    {
+      "id": "gff-gtf",
+      "term": "GFF/GTF",
+      "category": "Formatos",
+      "definition": "Formatos tabulados de anotação de genes, transcritos, éxons e outras características em coordenadas genômicas.",
+      "lessons": [
+        "m04-a03"
+      ]
+    },
+    {
+      "id": "gsea",
+      "term": "GSEA",
+      "category": "Transcriptômica",
+      "definition": "Gene Set Enrichment Analysis: avalia se um conjunto de genes se concentra no topo ou na base de uma lista ordenada.",
+      "lessons": [
+        "m08-a03"
+      ]
+    },
+    {
+      "id": "homologia",
+      "term": "Homologia",
+      "category": "Evolução",
+      "definition": "Relação de ancestralidade comum entre sequências ou estruturas; é qualitativa (existe ou não), e não uma porcentagem.",
+      "lessons": [
+        "m03-a02",
+        "m09-a01"
+      ]
+    },
+    {
+      "id": "indel",
+      "term": "Indel",
+      "category": "Variantes",
+      "definition": "Inserção ou deleção de um ou mais nucleotídeos em relação à sequência de referência.",
+      "lessons": [
+        "m02-a03",
+        "m07-a01"
+      ]
+    },
+    {
+      "id": "intron",
+      "term": "Íntron",
+      "category": "Biologia molecular",
+      "definition": "Trecho de um gene transcrito, mas removido do RNA durante o splicing.",
+      "lessons": [
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "isoforma",
+      "term": "Isoforma",
+      "category": "Biologia molecular",
+      "definition": "Variante de transcrito ou proteína produzida por um mesmo gene, por exemplo, por splicing alternativo.",
+      "lessons": [
+        "m08-a03"
+      ]
+    },
+    {
+      "id": "read",
+      "term": "Leitura (read)",
+      "category": "Sequenciamento",
+      "definition": "Sequência produzida pelo sequenciador a partir de um fragmento da biblioteca.",
+      "lessons": [
+        "m04-a01",
+        "m05-a01"
+      ],
+      "aka": [
+        "Read"
+      ]
+    },
+    {
+      "id": "lgpd",
+      "term": "LGPD",
+      "category": "Ética e dados",
+      "definition": "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), que classifica dados genéticos como dados pessoais sensíveis.",
+      "lessons": [
+        "m01-a03",
+        "m12-a03"
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "term": "Machine learning",
+      "category": "Estatística e IA",
+      "definition": "Métodos que aprendem padrões a partir de dados para fazer previsões ou encontrar estruturas.",
+      "lessons": [
+        "m12-a01"
+      ],
+      "aka": [
+        "Aprendizado de máquina"
+      ]
+    },
+    {
+      "id": "mapq",
+      "term": "MAPQ",
+      "category": "Alinhamento",
+      "definition": "Qualidade de mapeamento: escala Phred da confiança de que a leitura foi posicionada no local correto do genoma.",
+      "lessons": [
+        "m04-a02"
+      ]
+    },
+    {
+      "id": "matriz-de-confusao",
+      "term": "Matriz de confusão",
+      "category": "Estatística e IA",
+      "definition": "Tabela que cruza classes reais e previstas, contando verdadeiros e falsos positivos e negativos.",
+      "lessons": [
+        "m12-a02"
+      ]
+    },
+    {
+      "id": "matriz-de-substituicao",
+      "term": "Matriz de substituição",
+      "category": "Alinhamento",
+      "definition": "Tabela de pontuações para a troca entre resíduos em um alinhamento, como BLOSUM62 e PAM250.",
+      "lessons": [
+        "m03-a02"
+      ]
+    },
+    {
+      "id": "metabolomica",
+      "term": "Metabolômica",
+      "category": "Genômica",
+      "definition": "Estudo em larga escala dos metabólitos de uma amostra biológica.",
+      "lessons": [
+        "m11-a03"
+      ]
+    },
+    {
+      "id": "metadados",
+      "term": "Metadados",
+      "category": "Boas práticas",
+      "definition": "Informações que descrevem os dados: origem da amostra, protocolo, equipamento, datas e condições experimentais.",
+      "lessons": [
+        "m06-a01"
+      ]
+    },
+    {
+      "id": "metagenomica",
+      "term": "Metagenômica",
+      "category": "Genômica",
+      "definition": "Estudo do material genético recuperado diretamente de amostras ambientais ou clínicas, sem cultivo dos organismos.",
+      "lessons": [
+        "m01-a03",
+        "m09-a03"
+      ]
+    },
+    {
+      "id": "microbioma",
+      "term": "Microbioma",
+      "category": "Genômica",
+      "definition": "Comunidade de microrganismos de um ambiente e, em sentido amplo, seus genomas e interações.",
+      "lessons": [
+        "m09-a03"
+      ],
+      "aka": [
+        "Microbiota"
+      ]
+    },
+    {
+      "id": "modelagem-por-homologia",
+      "term": "Modelagem por homologia",
+      "category": "Proteínas",
+      "definition": "Construção de um modelo estrutural usando como molde a estrutura de uma proteína homóloga.",
+      "lessons": [
+        "m10-a02"
+      ],
+      "aka": [
+        "Modelagem comparativa"
+      ]
+    },
+    {
+      "id": "montagem-de-novo",
+      "term": "Montagem de novo",
+      "category": "Genômica",
+      "definition": "Reconstrução de um genoma ou transcriptoma a partir das leituras, sem genoma de referência.",
+      "lessons": [
+        "m06-a02"
+      ],
+      "aka": [
+        "De novo assembly"
+      ]
+    },
+    {
+      "id": "multi-omica",
+      "term": "Multi-ômica",
+      "category": "Genômica",
+      "definition": "Integração de dados de várias camadas, como genômica, transcriptômica, proteômica e metabolômica.",
+      "lessons": [
+        "m11-a03"
+      ],
+      "aka": [
+        "Multi-omics"
+      ]
+    },
+    {
+      "id": "mutacao",
+      "term": "Mutação",
+      "category": "Variantes",
+      "definition": "Alteração permanente na sequência de DNA; pode ser pontual, inserção, deleção ou rearranjo.",
+      "lessons": [
+        "m02-a03"
+      ]
+    },
+    {
+      "id": "ngs",
+      "term": "NGS (sequenciamento de nova geração)",
+      "category": "Sequenciamento",
+      "definition": "Tecnologias de sequenciamento massivamente paralelo que produzem milhões a bilhões de leituras por corrida.",
+      "lessons": [
+        "m01-a02",
+        "m05-a01"
+      ],
+      "aka": [
+        "Sequenciamento de alto rendimento"
+      ]
+    },
+    {
+      "id": "normalizacao",
+      "term": "Normalização",
+      "category": "Estatística",
+      "definition": "Ajuste dos dados para remover diferenças técnicas, como profundidade de sequenciamento, permitindo comparações justas.",
+      "lessons": [
+        "m08-a02"
+      ]
+    },
+    {
+      "id": "nucleotideo",
+      "term": "Nucleotídeo",
+      "category": "Biologia molecular",
+      "definition": "Unidade formadora dos ácidos nucleicos, composta por um açúcar, um grupo fosfato e uma base nitrogenada (A, C, G, T ou U).",
+      "lessons": [
+        "m02-a01"
+      ]
+    },
+    {
+      "id": "numero-de-acesso",
+      "term": "Número de acesso",
+      "category": "Bancos de dados",
+      "definition": "Identificador estável atribuído a um registro em um banco de dados, como NM_000518 (RefSeq) ou P69905 (UniProt).",
+      "lessons": [
+        "m03-a01"
+      ],
+      "aka": [
+        "Accession"
+      ]
+    },
+    {
+      "id": "off-target",
+      "term": "Off-target",
+      "category": "Edição gênica",
+      "definition": "Edição ou corte em local não desejado do genoma, com sequência semelhante ao alvo.",
+      "lessons": [
+        "m10-a03"
+      ],
+      "aka": [
+        "Efeito fora do alvo"
+      ]
+    },
+    {
+      "id": "orf",
+      "term": "ORF (fase aberta de leitura)",
+      "category": "Biologia molecular",
+      "definition": "Trecho de sequência que começa com um códon de início e segue sem códons de parada até um códon de término.",
+      "lessons": [
+        "m02-a02"
+      ],
+      "aka": [
+        "Open reading frame"
+      ]
+    },
+    {
+      "id": "ortologo",
+      "term": "Ortólogo",
+      "category": "Evolução",
+      "definition": "Gene de espécies diferentes que divergiu a partir de um evento de especiação; tende a manter a mesma função.",
+      "lessons": [
+        "m09-a01"
+      ]
+    },
+    {
+      "id": "p-valor",
+      "term": "p-valor",
+      "category": "Estatística",
+      "definition": "Probabilidade de observar um resultado tão extremo quanto o obtido se a hipótese nula fosse verdadeira.",
+      "lessons": [
+        "m08-a02"
+      ]
+    },
+    {
+      "id": "paired-end",
+      "term": "Paired-end",
+      "category": "Sequenciamento",
+      "definition": "Sequenciamento das duas extremidades de um mesmo fragmento, gerando pares de leituras com distância aproximada conhecida.",
+      "lessons": [
+        "m04-a01",
+        "m05-a01"
+      ],
+      "aka": [
+        "Leituras pareadas"
+      ]
+    },
+    {
+      "id": "pam",
+      "term": "PAM",
+      "category": "Edição gênica",
+      "definition": "Protospacer adjacent motif: sequência curta adjacente ao alvo exigida pela nuclease Cas; NGG para o SpCas9.",
+      "lessons": [
+        "m10-a03"
+      ]
+    },
+    {
+      "id": "paralogo",
+      "term": "Parálogo",
+      "category": "Evolução",
+      "definition": "Gene relacionado a outro por duplicação gênica; pode adquirir funções diferentes.",
+      "lessons": [
+        "m09-a01"
+      ]
+    },
+    {
+      "id": "pca",
+      "term": "PCA",
+      "category": "Estatística",
+      "definition": "Análise de componentes principais: reduz dados com muitas variáveis a poucas componentes que concentram a maior variação.",
+      "lessons": [
+        "m08-a03",
+        "m11-a02"
+      ],
+      "aka": [
+        "Análise de componentes principais"
+      ]
+    },
+    {
+      "id": "pdb",
+      "term": "PDB",
+      "category": "Bancos de dados",
+      "definition": "Protein Data Bank: arquivo mundial de estruturas tridimensionais de macromoléculas determinadas experimentalmente.",
+      "lessons": [
+        "m10-a01"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "term": "Pipeline",
+      "category": "Boas práticas",
+      "definition": "Sequência encadeada de etapas de análise, em que a saída de uma é a entrada da seguinte.",
+      "lessons": [
+        "m06-a01",
+        "m06-a03"
+      ]
+    },
+    {
+      "id": "plddt",
+      "term": "pLDDT",
+      "category": "Proteínas",
+      "definition": "Métrica de confiança local (0–100) por resíduo em modelos preditos pelo AlphaFold.",
+      "lessons": [
+        "m10-a02"
+      ]
+    },
+    {
+      "id": "polyphen",
+      "term": "PolyPhen-2",
+      "category": "Ferramentas",
+      "definition": "Ferramenta que prevê o possível impacto de substituições de aminoácidos usando conservação e características estruturais.",
+      "lessons": [
+        "m03-a03",
+        "m07-a03"
+      ]
+    },
+    {
+      "id": "proteina",
+      "term": "Proteína",
+      "category": "Biologia molecular",
+      "definition": "Macromolécula formada por cadeias de aminoácidos que se dobram em estruturas tridimensionais com funções específicas.",
+      "lessons": [
+        "m10-a01"
+      ]
+    },
+    {
+      "id": "proteomica",
+      "term": "Proteômica",
+      "category": "Proteínas",
+      "definition": "Estudo em larga escala do conjunto de proteínas de uma célula, tecido ou organismo.",
+      "lessons": [
+        "m10-a01",
+        "m11-a03"
+      ]
+    },
+    {
+      "id": "phred",
+      "term": "Qualidade Phred",
+      "category": "Sequenciamento",
+      "definition": "Escala de qualidade de base em que Q = −10·log10(P de erro); Q30 equivale a 1 erro em 1.000.",
+      "lessons": [
+        "m04-a01",
+        "m05-a02"
+      ]
+    },
+    {
+      "id": "refseq",
+      "term": "RefSeq",
+      "category": "Bancos de dados",
+      "definition": "Coleção do NCBI de sequências de referência curadas e não redundantes para genomas, transcritos e proteínas.",
+      "lessons": [
+        "m03-a01"
+      ]
+    },
+    {
+      "id": "replica-biologica",
+      "term": "Réplica biológica",
+      "category": "Estatística",
+      "definition": "Amostra independente (indivíduo, cultura ou animal diferente) da mesma condição, usada para estimar a variabilidade natural.",
+      "lessons": [
+        "m08-a01"
+      ]
+    },
+    {
+      "id": "reprodutibilidade",
+      "term": "Reprodutibilidade",
+      "category": "Boas práticas",
+      "definition": "Capacidade de repetir uma análise com os mesmos dados, código, versões e parâmetros e obter os mesmos resultados.",
+      "lessons": [
+        "m01-a01",
+        "m06-a01",
+        "m06-a03"
+      ]
+    },
+    {
+      "id": "rna-guia",
+      "term": "RNA guia (gRNA)",
+      "category": "Edição gênica",
+      "definition": "RNA que direciona a nuclease Cas ao alvo por complementaridade de bases.",
+      "lessons": [
+        "m10-a03"
+      ],
+      "aka": [
+        "sgRNA"
+      ]
+    },
+    {
+      "id": "rna-mensageiro",
+      "term": "RNA mensageiro (mRNA)",
+      "category": "Biologia molecular",
+      "definition": "RNA que carrega a informação de um gene codificante até os ribossomos, onde é traduzido em proteína.",
+      "lessons": [
+        "m02-a02"
+      ],
+      "aka": [
+        "mRNA"
+      ]
+    },
+    {
+      "id": "rna-seq",
+      "term": "RNA-Seq",
+      "category": "Transcriptômica",
+      "definition": "Sequenciamento do RNA (convertido em cDNA) para medir a expressão gênica e caracterizar transcritos.",
+      "lessons": [
+        "m08-a01"
+      ]
+    },
+    {
+      "id": "sam-bam",
+      "term": "SAM/BAM",
+      "category": "Formatos",
+      "definition": "Formatos de leituras alinhadas: SAM é texto tabulado e BAM é sua versão binária compactada e indexável.",
+      "lessons": [
+        "m04-a02",
+        "m06-a02"
+      ],
+      "aka": [
+        "CRAM"
+      ]
+    },
+    {
+      "id": "sensibilidade",
+      "term": "Sensibilidade",
+      "category": "Estatística e IA",
+      "definition": "Proporção dos positivos reais identificados corretamente: VP / (VP + FN).",
+      "lessons": [
+        "m12-a02"
+      ],
+      "aka": [
+        "Recall"
+      ]
+    },
+    {
+      "id": "sequenciamento",
+      "term": "Sequenciamento",
+      "category": "Sequenciamento",
+      "definition": "Determinação da ordem dos nucleotídeos em uma molécula de DNA ou RNA.",
+      "lessons": [
+        "m01-a01",
+        "m01-a02",
+        "m05-a01"
+      ]
+    },
+    {
+      "id": "sift",
+      "term": "SIFT",
+      "category": "Ferramentas",
+      "definition": "Ferramenta que prevê se uma substituição de aminoácido tende a afetar a função da proteína com base na conservação.",
+      "lessons": [
+        "m03-a03",
+        "m07-a03"
+      ]
+    },
+    {
+      "id": "single-cell",
+      "term": "Single-cell RNA-seq",
+      "category": "Transcriptômica",
+      "definition": "Sequenciamento do transcriptoma de células individuais, revelando heterogeneidade celular.",
+      "lessons": [
+        "m11-a01"
+      ],
+      "aka": [
+        "scRNA-seq"
+      ]
+    },
+    {
+      "id": "sintenia",
+      "term": "Sintenia",
+      "category": "Genômica",
+      "definition": "Conservação da ordem dos genes em regiões cromossômicas de espécies diferentes.",
+      "lessons": [
+        "m09-a01"
+      ]
+    },
+    {
+      "id": "snp",
+      "term": "SNP / SNV",
+      "category": "Variantes",
+      "definition": "Variante de um único nucleotídeo. SNP costuma designar variantes comuns na população; SNV é o termo genérico.",
+      "lessons": [
+        "m02-a03",
+        "m07-a01"
+      ],
+      "aka": [
+        "Polimorfismo de nucleotídeo único"
+      ]
+    },
+    {
+      "id": "sobreajuste",
+      "term": "Sobreajuste",
+      "category": "Estatística e IA",
+      "definition": "Situação em que o modelo memoriza os dados de treino, incluindo ruído, e generaliza mal para dados novos.",
+      "lessons": [
+        "m12-a01"
+      ],
+      "aka": [
+        "Overfitting"
+      ]
+    },
+    {
+      "id": "splicing",
+      "term": "Splicing",
+      "category": "Biologia molecular",
+      "definition": "Remoção dos íntrons e união dos éxons no RNA; o splicing alternativo gera diferentes isoformas a partir de um mesmo gene.",
+      "lessons": [
+        "m02-a02",
+        "m08-a03"
+      ],
+      "aka": [
+        "Processamento do RNA"
+      ]
+    },
+    {
+      "id": "taxa-de-mapeamento",
+      "term": "Taxa de mapeamento",
+      "category": "Alinhamento",
+      "definition": "Porcentagem das leituras alinhadas ao genoma de referência.",
+      "lessons": [
+        "m05-a03"
+      ]
+    },
+    {
+      "id": "tpm",
+      "term": "TPM",
+      "category": "Transcriptômica",
+      "definition": "Transcritos por milhão: medida de expressão normalizada por comprimento e profundidade, útil para comparar genes dentro de uma amostra.",
+      "lessons": [
+        "m08-a02"
+      ]
+    },
+    {
+      "id": "traducao",
+      "term": "Tradução",
+      "category": "Biologia molecular",
+      "definition": "Síntese de proteínas nos ribossomos a partir da leitura dos códons de um RNA mensageiro.",
+      "lessons": [
+        "m02-a02"
+      ]
+    },
+    {
+      "id": "transcricao",
+      "term": "Transcrição",
+      "category": "Biologia molecular",
+      "definition": "Síntese de RNA a partir de um molde de DNA, realizada pela RNA polimerase.",
+      "lessons": [
+        "m02-a02"
+      ]
+    },
+    {
+      "id": "transcriptoma",
+      "term": "Transcriptoma",
+      "category": "Transcriptômica",
+      "definition": "Conjunto de moléculas de RNA presentes em uma célula ou tecido em determinada condição.",
+      "lessons": [
+        "m08-a01"
+      ]
+    },
+    {
+      "id": "trimming",
+      "term": "Trimming",
+      "category": "Análise",
+      "definition": "Remoção de adaptadores e trechos de baixa qualidade das leituras.",
+      "lessons": [
+        "m05-a02"
+      ],
+      "aka": [
+        "Aparação"
+      ]
+    },
+    {
+      "id": "umap",
+      "term": "UMAP",
+      "category": "Estatística",
+      "definition": "Método de redução de dimensionalidade não linear usado para visualizar dados em duas dimensões.",
+      "lessons": [
+        "m11-a02"
+      ]
+    },
+    {
+      "id": "umi",
+      "term": "UMI",
+      "category": "Sequenciamento",
+      "definition": "Unique molecular identifier: sequência aleatória que marca cada molécula antes da amplificação para contagem sem duplicatas.",
+      "lessons": [
+        "m11-a01"
+      ]
+    },
+    {
+      "id": "uniprot",
+      "term": "UniProt",
+      "category": "Bancos de dados",
+      "definition": "Recurso central de sequências e anotação funcional de proteínas; inclui a seção revisada Swiss-Prot e a não revisada TrEMBL.",
+      "lessons": [
+        "m03-a01"
+      ]
+    },
+    {
+      "id": "validacao-cruzada",
+      "term": "Validação cruzada",
+      "category": "Estatística e IA",
+      "definition": "Técnica que divide os dados em partes, treinando e avaliando o modelo repetidamente em partições diferentes.",
+      "lessons": [
+        "m12-a01"
+      ],
+      "aka": [
+        "k-fold"
+      ]
+    },
+    {
+      "id": "variante",
+      "term": "Variante genética",
+      "category": "Variantes",
+      "definition": "Diferença na sequência de DNA em relação a uma referência; pode ser benigna, patogênica ou de significado incerto.",
+      "lessons": [
+        "m01-a03",
+        "m02-a03",
+        "m03-a03",
+        "m04-a03",
+        "m07-a01",
+        "m07-a03"
+      ],
+      "aka": [
+        "Variação genética"
+      ]
+    },
+    {
+      "id": "vazamento-de-dados",
+      "term": "Vazamento de dados",
+      "category": "Estatística e IA",
+      "definition": "Uso indevido de informação do conjunto de teste durante o treino, inflando o desempenho estimado.",
+      "lessons": [
+        "m12-a02"
+      ],
+      "aka": [
+        "Data leakage"
+      ]
+    },
+    {
+      "id": "vcf",
+      "term": "VCF",
+      "category": "Formatos",
+      "definition": "Variant Call Format: formato para variantes, com posição, alelos, qualidade, filtros, anotações e genótipos por amostra.",
+      "lessons": [
+        "m04-a03",
+        "m07-a02"
+      ]
+    },
+    {
+      "id": "vies-algoritmico",
+      "term": "Viés algorítmico",
+      "category": "Ética e dados",
+      "definition": "Erros sistemáticos de um modelo que afetam grupos de forma desigual, frequentemente herdados dos dados de treino.",
+      "lessons": [
+        "m12-a03"
+      ]
+    },
+    {
+      "id": "vus",
+      "term": "VUS",
+      "category": "Variantes",
+      "definition": "Variante de significado incerto: sem evidência suficiente para classificá-la como patogênica ou benigna.",
+      "lessons": [
+        "m07-a03"
+      ],
+      "aka": [
+        "Variante de significado incerto"
+      ]
+    }
+  ]
+}

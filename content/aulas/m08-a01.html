@@ -1,0 +1,31 @@
+<h2 id="transcriptoma">O que é o transcriptoma</h2>
+<p>Enquanto o genoma é praticamente o mesmo em todas as células de um organismo, o <strong>transcriptoma</strong> — o conjunto de moléculas de RNA presentes em uma célula ou tecido — varia com o tipo celular, o estágio de desenvolvimento, o ambiente, doenças e tratamentos. Estudar o transcriptoma revela quais genes estão ativos e em que intensidade.</p>
+<p>A <strong>transcriptômica</strong> evoluiu de métodos de poucos genes (Northern blot, RT-qPCR) para microarranjos e, desde o fim dos anos 2000, para o <strong>RNA-Seq</strong>, que mede a expressão de milhares de genes ao mesmo tempo sem precisar de sondas predefinidas.</p>
+
+<h2 id="laboratorio">Etapas de laboratório</h2>
+<ul class="flow" aria-label="Etapas experimentais"><li>Extração de RNA</li><li>Controle de integridade (RIN)</li><li>Seleção poli-A ou depleção de rRNA</li><li>Fragmentação</li><li>Síntese de cDNA</li><li>Biblioteca</li><li>Sequenciamento</li></ul>
+<ul>
+  <li><strong>Integridade do RNA:</strong> o RNA degrada com facilidade; métricas como o RIN indicam a qualidade da amostra.</li>
+  <li><strong>Seleção do RNA:</strong> o rRNA representa a maior parte do RNA total. A <em>seleção poli-A</em> captura mRNAs poliadenilados; a <em>depleção de rRNA</em> remove o rRNA e mantém outros RNAs, como RNAs não codificantes e transcritos não poliadenilados.</li>
+  <li><strong>Bibliotecas fita-específicas</strong> preservam a informação de qual fita foi transcrita, o que ajuda a separar genes sobrepostos em fitas opostas.</li>
+</ul>
+
+<h2 id="desenho">Desenho experimental</h2>
+<p>Decisões tomadas antes do sequenciamento determinam o que poderá ser concluído:</p>
+<ul>
+  <li><strong>Réplicas biológicas</strong> (indivíduos, culturas ou animais diferentes) são indispensáveis para estimar a variabilidade. Estudos de avaliação mostram que poucas réplicas reduzem fortemente a capacidade de detectar genes diferencialmente expressos; com frequência recomenda-se ao menos três por condição, e mais quando possível.</li>
+  <li><strong>Réplicas técnicas</strong> (o mesmo RNA sequenciado novamente) medem a variação técnica e não substituem as biológicas.</li>
+  <li><strong>Profundidade:</strong> para expressão gênica diferencial, mais réplicas costumam trazer mais poder do que leituras adicionais por amostra.</li>
+  <li><strong>Efeitos de lote:</strong> processar todas as amostras de uma condição em um dia e as da outra condição em outro dia confunde o efeito biológico com o técnico. Distribua as condições entre os lotes.</li>
+</ul>
+
+<h2 id="computacional">Visão geral da análise computacional</h2>
+<ul class="flow" aria-label="Etapas computacionais"><li>FASTQ</li><li>QC e trimming</li><li>Alinhamento (STAR/HISAT2) ou pseudoalinhamento (Salmon/kallisto)</li><li>Matriz de contagens</li><li>Normalização</li><li>Expressão diferencial</li><li>Análise funcional e visualização</li></ul>
+<p>Como as leituras vêm de mRNA maduro, muitas atravessam junções entre éxons; por isso o alinhamento ao genoma exige alinhadores com suporte a splicing. Uma alternativa é a quantificação direta contra o transcriptoma, que veremos na próxima aula.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Revise este desenho (hipotético)</span>
+  <p>Um grupo quer comparar fígado de camundongos tratados e não tratados. Planeja: 1 animal por grupo, RNA de cada animal sequenciado 3 vezes, tratados processados na segunda-feira e controles na sexta-feira.</p>
+  <p><strong>Problemas:</strong> não há réplicas biológicas (as três corridas são réplicas técnicas), e o lote (dia) coincide com a condição. <strong>Melhor:</strong> ao menos 3 a 5 animais por grupo, cada um sequenciado uma vez, com tratados e controles processados juntos em cada dia.</p>
+</div>

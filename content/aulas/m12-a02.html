@@ -1,0 +1,75 @@
+<h2 id="classificacao">Algoritmos de classificação</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Algoritmo</th><th>Ideia</th><th>Observações</th></tr></thead>
+  <tbody>
+    <tr><td>Regressão logística (com regularização)</td><td>Modelo linear que estima a probabilidade da classe</td><td>Interpretável; bom ponto de partida</td></tr>
+    <tr><td>k vizinhos mais próximos (k-NN)</td><td>Classe da maioria dos vizinhos</td><td>Sensível à escala e à dimensionalidade</td></tr>
+    <tr><td>Máquinas de vetores de suporte (SVM)</td><td>Fronteira de máxima margem, com kernels</td><td>Eficaz em alta dimensão</td></tr>
+    <tr><td>Random forest</td><td>Conjunto de árvores de decisão com amostragem aleatória</td><td>Robusto; fornece importância de atributos</td></tr>
+    <tr><td>Gradient boosting (XGBoost, LightGBM)</td><td>Árvores treinadas em sequência corrigindo erros</td><td>Alto desempenho em dados tabulares</td></tr>
+    <tr><td>Redes neurais</td><td>Camadas de transformações não lineares</td><td>Exigem mais dados; ver aula 3</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="agrupamento">Agrupamento (clustering)</h2>
+<ul>
+  <li><strong>k-means:</strong> divide os dados em k grupos minimizando a distância ao centróide; exige escolher k.</li>
+  <li><strong>Agrupamento hierárquico:</strong> constrói um dendrograma; muito usado em heatmaps de expressão.</li>
+  <li><strong>Baseado em grafos (Leiden/Louvain):</strong> padrão em single-cell.</li>
+  <li><strong>Baseado em densidade (DBSCAN):</strong> encontra grupos de formas arbitrárias e identifica ruído.</li>
+</ul>
+<p>Agrupamentos sempre produzem grupos, mesmo em dados sem estrutura real. Avalie estabilidade (reamostragem), métricas como a silhueta e, principalmente, a coerência biológica.</p>
+
+<h2 id="metricas">Avaliação de modelos</h2>
+<p>A <strong>matriz de confusão</strong> organiza acertos e erros de um classificador binário:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th></th><th>Previsto positivo</th><th>Previsto negativo</th></tr></thead>
+  <tbody>
+    <tr><th>Real positivo</th><td>Verdadeiro positivo (VP)</td><td>Falso negativo (FN)</td></tr>
+    <tr><th>Real negativo</th><td>Falso positivo (FP)</td><td>Verdadeiro negativo (VN)</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>Acurácia</strong> = (VP + VN) / total</li>
+  <li><strong>Sensibilidade (recall)</strong> = VP / (VP + FN)</li>
+  <li><strong>Especificidade</strong> = VN / (VN + FP)</li>
+  <li><strong>Precisão (valor preditivo positivo)</strong> = VP / (VP + FP)</li>
+  <li><strong>F1</strong> = média harmônica entre precisão e sensibilidade</li>
+  <li><strong>AUC-ROC</strong>: área sob a curva de sensibilidade × (1 − especificidade) em todos os limiares; 0,5 equivale ao acaso. Em classes muito desbalanceadas, a curva <strong>precisão-revocação</strong> é mais informativa.</li>
+</ul>
+<p>Para regressão, usam-se erro quadrático médio (RMSE), erro absoluto médio (MAE) e R².</p>
+
+<h2 id="vazamento">Vazamento de dados</h2>
+<p><strong>Vazamento</strong> (<em>data leakage</em>) ocorre quando informação do conjunto de teste influencia o treino, inflando o desempenho. Exemplos frequentes em biologia:</p>
+<ul>
+  <li>normalizar ou selecionar genes usando todas as amostras antes de dividir os dados;</li>
+  <li>amostras do mesmo paciente (ou células do mesmo indivíduo) em treino e teste;</li>
+  <li>sequências quase idênticas (homólogas) em treino e teste em modelos de proteínas;</li>
+  <li>efeito de lote correlacionado com o rótulo (o modelo aprende o hospital, não a doença).</li>
+</ul>
+<p>Solução: encapsular todo o pré-processamento em um <em>pipeline</em> ajustado apenas no treino de cada partição e fazer divisões agrupadas (por paciente, por família de proteína, por centro).</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Calculando métricas</span>
+  <p>Um classificador avaliado em 200 amostras (50 positivas) obteve VP = 40, FN = 10, FP = 15, VN = 135.</p>
+  <ul>
+    <li>Acurácia = (40 + 135) / 200 = <strong>87,5%</strong></li>
+    <li>Sensibilidade = 40 / 50 = <strong>80%</strong></li>
+    <li>Especificidade = 135 / 150 = <strong>90%</strong></li>
+    <li>Precisão = 40 / 55 ≈ <strong>72,7%</strong></li>
+  </ul>
+<pre><code>from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+modelo = make_pipeline(StandardScaler(), LogisticRegression(penalty="l2", max_iter=1000))
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+print(cross_val_score(modelo, X, y, cv=cv, scoring="roc_auc"))</code></pre>
+  <p>O <code>StandardScaler</code> dentro do pipeline é ajustado apenas nos dados de treino de cada partição, evitando vazamento.</p>
+</div>

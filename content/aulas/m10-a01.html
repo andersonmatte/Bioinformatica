@@ -1,0 +1,50 @@
+<h2 id="sequencia-e-estrutura">Da sequência à estrutura</h2>
+<p>Proteínas são cadeias de aminoácidos unidos por ligações peptídicas. A cadeia se dobra em uma forma tridimensional específica, e é essa forma que permite à proteína catalisar reações, transportar moléculas ou reconhecer outras proteínas. Os experimentos de Christian Anfinsen com a ribonuclease mostraram que, ao menos para proteínas pequenas, a informação para o dobramento está contida na própria sequência.</p>
+
+<h2 id="niveis">Níveis de estrutura</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Nível</th><th>Descrição</th><th>Exemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Primária</td><td>Sequência linear de aminoácidos</td><td><span class="seq">MKTAYIAKQR…</span></td></tr>
+    <tr><td>Secundária</td><td>Padrões locais estabilizados por pontes de hidrogênio do esqueleto</td><td>Hélice alfa, folha beta</td></tr>
+    <tr><td>Terciária</td><td>Dobramento tridimensional completo de uma cadeia</td><td>Arranjo de domínios de uma enzima</td></tr>
+    <tr><td>Quaternária</td><td>Associação de várias cadeias</td><td>Hemoglobina (2 cadeias alfa + 2 beta)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Um <strong>domínio</strong> é uma unidade estrutural e frequentemente funcional que pode aparecer em diferentes proteínas. Bancos como InterPro e Pfam classificam famílias e domínios a partir da sequência. Algumas proteínas, ou regiões delas, são <strong>intrinsecamente desordenadas</strong>: não têm estrutura fixa, mas são funcionais.</p>
+
+<h2 id="metodos">Métodos experimentais</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Método</th><th>Princípio</th><th>Observações</th></tr></thead>
+  <tbody>
+    <tr><td>Cristalografia de raios X</td><td>Difração de raios X por cristais da proteína</td><td>Método histórico dominante; exige cristalização</td></tr>
+    <tr><td>Ressonância magnética nuclear (RMN)</td><td>Interações entre núcleos atômicos em solução</td><td>Informa dinâmica; mais usada para proteínas menores</td></tr>
+    <tr><td>Criomicroscopia eletrônica (cryo-EM)</td><td>Imagens de moléculas congeladas, combinadas computacionalmente</td><td>Grandes complexos e proteínas de membrana; forte crescimento recente</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A <strong>resolução</strong>, em ångströms (Å), indica o nível de detalhe: valores menores significam mapas mais detalhados. Estruturas com resolução em torno de 2 Å permitem posicionar átomos com confiança; acima de 3,5–4 Å, detalhes das cadeias laterais tornam-se incertos.</p>
+
+<h2 id="bancos">Bancos de dados proteicos</h2>
+<ul>
+  <li><strong>PDB</strong> (wwPDB; portais RCSB, PDBe, PDBj): estruturas experimentais, cada uma com um código de 4 caracteres (ex.: <code>1HHO</code>, hemoglobina). Arquivos nos formatos PDB e mmCIF trazem coordenadas atômicas, método e resolução.</li>
+  <li><strong>UniProt</strong>: sequência, função e anotação, com links para estruturas.</li>
+  <li><strong>AlphaFold DB</strong>: modelos preditos (próxima aula).</li>
+  <li><strong>InterPro/Pfam</strong>: famílias e domínios.</li>
+  <li><strong>PRIDE</strong>: dados de proteômica por espectrometria de massas.</li>
+</ul>
+<p><strong>Proteômica</strong> é o estudo do conjunto de proteínas expressas. Em larga escala, a espectrometria de massas identifica peptídeos comparando espectros observados com os esperados a partir de bancos de sequências, permitindo quantificar milhares de proteínas e modificações pós-traducionais.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Explorando uma entrada do PDB</span>
+  <ol>
+    <li>Acesse o <a href="https://www.rcsb.org/" rel="noopener">RCSB PDB</a> e busque <code>hemoglobin human</code>.</li>
+    <li>Em uma entrada, observe: método experimental, resolução, organismo, cadeias (quantas e quais) e ligantes (como o grupo heme).</li>
+    <li>Use o visualizador 3D (Mol*) para localizar hélices alfa e o heme.</li>
+    <li>Compare com a entrada correspondente no UniProt (P69905 para a cadeia alfa humana).</li>
+  </ol>
+</div>

@@ -1,0 +1,50 @@
+<h2 id="dogma-central">O dogma central</h2>
+<p>Formulado por Francis Crick, o <strong>dogma central da biologia molecular</strong> descreve o fluxo de informação sequencial: o DNA é copiado (replicação), transcrito em RNA (transcrição) e o RNA é traduzido em proteína (tradução). Há exceções conhecidas e previstas por Crick, como a <strong>transcrição reversa</strong> (RNA → DNA) em retrovírus e a replicação de RNA em vírus de RNA.</p>
+<ul class="flow" aria-label="Fluxo da informação genética"><li>DNA</li><li>RNA</li><li>Proteína</li></ul>
+
+<h2 id="replicacao">Replicação</h2>
+<p>A replicação é <strong>semiconservativa</strong>: cada fita serve de molde, e cada nova molécula contém uma fita antiga e uma nova — como demonstrado por Meselson e Stahl (1958). Principais participantes:</p>
+<ul>
+  <li><strong>Helicase</strong>: separa as duas fitas na forquilha de replicação.</li>
+  <li><strong>Primase</strong>: sintetiza pequenos iniciadores (primers) de RNA.</li>
+  <li><strong>DNA polimerase</strong>: adiciona nucleotídeos apenas no sentido 5′→3′ e revisa erros.</li>
+  <li><strong>DNA ligase</strong>: une fragmentos.</li>
+</ul>
+<p>Como a síntese só ocorre de 5′ para 3′, uma fita é sintetizada de forma contínua (<em>leading strand</em>) e a outra em fragmentos de Okazaki (<em>lagging strand</em>). Nos eucariotos, a enzima <strong>telomerase</strong> ajuda a manter as extremidades dos cromossomos (telômeros).</p>
+
+<h2 id="transcricao">Transcrição e processamento do RNA</h2>
+<p>A <strong>RNA polimerase</strong> reconhece um <strong>promotor</strong> (em muitos genes eucarióticos, há elementos como a TATA box) e sintetiza RNA complementar à <strong>fita molde</strong>. O RNA resultante tem a mesma sequência da <strong>fita codificadora</strong> (senso), trocando T por U — por isso bancos de dados registram genes na orientação da fita codificadora.</p>
+<p>Em eucariotos, o pré-mRNA passa por:</p>
+<ol>
+  <li><strong>Adição do cap 5′</strong> (7-metilguanosina), que protege o RNA e ajuda no início da tradução;</li>
+  <li><strong>Splicing</strong>: remoção de íntrons pelo spliceossomo; o <strong>splicing alternativo</strong> combina éxons de formas diferentes e gera <strong>isoformas</strong>;</li>
+  <li><strong>Poliadenilação</strong>: adição de uma cauda poli-A na extremidade 3′.</li>
+</ol>
+
+<h2 id="traducao">Tradução e código genético</h2>
+<p>Nos ribossomos, o mRNA é lido em trincas chamadas <strong>códons</strong>. Cada tRNA traz um aminoácido e reconhece o códon pelo seu anticódon. São 4<sup>3</sup> = 64 códons: 61 codificam os 20 aminoácidos padrão e 3 são de <strong>parada</strong> (UAA, UAG, UGA). O códon <strong>AUG</strong> codifica metionina e é o códon de início mais comum.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Alguns códons do código genético padrão</caption>
+  <thead><tr><th>Códon</th><th>Aminoácido</th><th>Códon</th><th>Aminoácido</th></tr></thead>
+  <tbody>
+    <tr><td>AUG</td><td>Metionina (M) — início</td><td>UUU, UUC</td><td>Fenilalanina (F)</td></tr>
+    <tr><td>GCU, GCC, GCA, GCG</td><td>Alanina (A)</td><td>UGG</td><td>Triptofano (W)</td></tr>
+    <tr><td>UUA, UUG, CUU, CUC, CUA, CUG</td><td>Leucina (L)</td><td>GAA, GAG</td><td>Ácido glutâmico (E)</td></tr>
+    <tr><td>UAA, UAG, UGA</td><td>Parada (*)</td><td>GUU, GUC, GUA, GUG</td><td>Valina (V)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O código é <strong>degenerado</strong> (vários códons para um aminoácido) e <strong>quase universal</strong>: há variações, por exemplo no genoma mitocondrial de vertebrados, em que UGA codifica triptofano. O NCBI mantém as tabelas oficiais de códigos genéticos usadas pelo GenBank e pelo BLAST.</p>
+
+<h2 id="orf">Fase de leitura e ORF</h2>
+<p>Uma sequência de DNA pode ser lida em <strong>seis fases de leitura</strong> (três em cada fita). Uma <strong>ORF</strong> (<em>open reading frame</em>) é um trecho que começa em um códon de início e segue até um códon de parada sem interrupções. Encontrar ORFs é um primeiro passo, ainda que simplificado, na predição de genes. A região efetivamente traduzida de um transcrito é chamada de <strong>CDS</strong> (<em>coding sequence</em>).</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Da fita codificadora à proteína</span>
+  <p>Fita codificadora (DNA): <span class="seq">ATG GCG TAC GTT TAA</span></p>
+  <p>mRNA (T → U): <span class="seq">AUG GCG UAC GUU UAA</span></p>
+  <p>Proteína: <strong>Met – Ala – Tyr – Val – (parada)</strong>, ou <span class="seq">MAYV</span> no código de uma letra.</p>
+  <p>Experimente a transcrição na ferramenta <a href="{{root}}laboratorio/index.html#transcricao">DNA → RNA</a> do Laboratório.</p>
+</div>
