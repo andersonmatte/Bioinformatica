@@ -457,7 +457,7 @@ export function toolsPage(ctx, root) {
   <h3>${esc(t.name)}</h3>
   <p>${esc(t.description)}</p>
   <dl class="tool-detail"><div><dt>Finalidade:</dt> <dd>${esc(t.purpose)}</dd></div>${t.provider ? `<div><dt>Mantido por:</dt> <dd>${esc(t.provider)}</dd></div>` : ''}${t.access ? `<div><dt>Acesso:</dt> <dd>${esc(t.access)}</dd></div>` : ''}${mods.length ? `<div><dt>Módulos:</dt> <dd>${mods.map(m => `<a href="${root}${m.url}">${pad(m.number)} ${esc(m.title)}</a>`).join(', ')}</dd></div>` : ''}</dl>
-  <div class="card-foot">${ext(t.url, 'Site oficial', 'btn btn--sm')}</div>
+  ${t.availabilityNote ? `<p class="small muted">${esc(t.availabilityNote)}</p>` : ''}<div class="card-foot">${ext(t.url, 'Site oficial', 'btn btn--sm')}</div>
 </article>`;
   }).join('');
   return `${pageHero('Catálogo de ferramentas científicas', `${toolsData.tools.length} bancos de dados e ferramentas de Bioinformática, com descrição, finalidade, nível e link oficial. Condições de acesso e custos podem mudar: confira sempre o site oficial.`, root, [{ label: 'Início', href: 'index.html' }, { label: 'Ferramentas', href: 'ferramentas/index.html' }],
