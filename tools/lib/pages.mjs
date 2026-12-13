@@ -211,7 +211,7 @@ export function homeJsonLd(ctx) {
     { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.site.name, url: cfg.site.siteUrl, inLanguage: 'pt-BR',
       publisher: { '@type': 'Organization', name: cfg.institution.name, url: cfg.institution.website },
       potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${cfg.site.siteUrl}busca/index.html?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
-    { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.institution.name, url: cfg.institution.website, email: cfg.institution.email, telephone: cfg.institution.phoneE164 }
+    { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.institution.name, url: cfg.institution.website, email: cfg.institution.email, telephone: cfg.institution.phoneE164, ...(cfg.institution.cnpj ? { taxID: cfg.institution.cnpj } : {}) }
   ];
 }
 
@@ -345,7 +345,7 @@ export function lessonJsonLd(ctx, m, l) {
     learningResourceType: 'Aula', educationalLevel: m.levelName, timeRequired: `PT${l.minutes}M`, teaches: l.objectives, keywords: l.keyConcepts.join(', '),
     url: canonicalFor(ctx.cfg.site.siteUrl, l.url), isAccessibleForFree: true,
     isPartOf: { '@type': 'Course', name: ctx.cfg.course.title, url: canonicalFor(ctx.cfg.site.siteUrl, 'curso/index.html') },
-    author: { '@type': 'Person', name: ctx.cfg.author.fullName }, publisher: { '@type': 'Organization', name: ctx.cfg.institution.name } };
+    author: { '@type': 'Organization', name: ctx.cfg.institution.name }, publisher: { '@type': 'Organization', name: ctx.cfg.institution.name } };
 }
 
 export function assessmentPage(ctx, a, root) {
@@ -539,7 +539,7 @@ export function mindMapPage(ctx, root) {
   return `${pageHero('Mapa mental de Bioinformática', 'Visão geral dos tópicos estudados no Nível 1 do curso.', root, [{ label: 'Início', href: 'index.html' }, { label: 'Biblioteca', href: 'biblioteca/index.html' }, { label: 'Mapa mental', href: 'biblioteca/mapa-mental.html' }])}
 <div class="container section">
   <figure class="panel"><picture><source srcset="${root}assets/images/mapa-mental-bioinformatica.webp" type="image/webp"><img src="${root}assets/images/mapa-mental-bioinformatica.png" width="2146" height="1058" alt="Mapa mental com o tema central Bioinformática e oito ramos; a descrição completa está em texto logo abaixo." loading="lazy" decoding="async"></picture>
-  <figcaption class="small muted mt-4">Mapa mental elaborado por ${esc(ctx.cfg.author.name)}. <a href="${root}assets/images/mapa-mental-bioinformatica.png" download>Baixar imagem (PNG)</a></figcaption></figure>
+  <figcaption class="small muted mt-4">Mapa mental: ${esc(ctx.cfg.institution.name)}. <a href="${root}assets/images/mapa-mental-bioinformatica.png" download>Baixar imagem (PNG)</a></figcaption></figure>
   <section class="mt-6" aria-labelledby="mm-texto"><h2 id="mm-texto">Versão em texto</h2>
   <div class="grid grid--4">${branches.map(([b, items]) => `<div class="card"><h3>${esc(b)}</h3><ul class="mb-0">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div></section>
   <p class="mt-6"><a class="btn btn--primary" href="${root}${ctx.modules[0].url}">Estudar o Módulo 01 ${icon('arrow-right')}</a></p>
@@ -611,7 +611,7 @@ export function postPage(ctx, post, safeHtml, root) {
 
 export function postJsonLd(ctx, post) {
   return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.subtitle || undefined, datePublished: post.date, inLanguage: 'pt-BR',
-    author: { '@type': 'Person', name: post.author || ctx.cfg.author.fullName },
+    author: { '@type': 'Organization', name: ctx.cfg.institution.name, url: ctx.cfg.institution.website },
     publisher: { '@type': 'Organization', name: ctx.cfg.institution.name, url: ctx.cfg.institution.website },
     mainEntityOfPage: canonicalFor(ctx.cfg.site.siteUrl, `blog/artigos/${post.id}.html`),
     ...(post.cover ? { image: new URL(`blog/${post.cover}`, ctx.cfg.site.siteUrl).href } : {}),
@@ -642,7 +642,7 @@ export function aboutPage(ctx, root) {
       <p>A primeira versão (V1) reunia páginas de estudo e resumos pessoais. A V2 reorganizou esse material em um curso com ${ctx.stats.modules} módulos, ${ctx.stats.lessons} aulas, avaliações, laboratório interativo, glossário e biblioteca.</p>
     </div>
     <div class="stack">
-      <div class="panel"><h2>Autoria e curadoria</h2><p><strong>${esc(cfg.author.fullName)}</strong> — criação, conteúdo e curadoria do portal.</p><ul class="footer-list">${cfg.author.links.map(l => `<li>${ext(l.url, esc(l.label))}</li>`).join('')}</ul></div>
+      <div class="panel"><h2>Curadoria e responsabilidade editorial</h2><p class="mb-0">A curadoria educacional, o conteúdo do curso e do blog e a responsabilidade editorial do portal são da <strong>${esc(cfg.institution.name)}</strong>. Correções podem ser enviadas pelos <a href="${root}contato/index.html">canais oficiais de contato</a>.</p></div>
       <div class="panel"><h2>Instituição responsável</h2><p><strong>${esc(cfg.institution.name)}</strong><br>${esc(cfg.institution.description)}</p>${cfg.institution.cnpj ? `<p>CNPJ: ${esc(cfg.institution.cnpj)}</p>` : ''}<p class="mb-0">${ext(cfg.institution.website, 'webmatte.com.br')} · <a href="${root}contato/index.html">Contato</a></p></div>
       <div class="panel"><h2>Créditos técnicos</h2><ul class="mb-0 small"><li>Site estático em HTML, CSS e JavaScript, sem frameworks e sem dependências de terceiros em tempo de execução.</li><li>Ilustrações e ícones desenhados para o projeto em SVG.</li><li>Hospedagem: GitHub Pages.</li></ul></div>
     </div>
@@ -680,6 +680,8 @@ export function certificationPage(ctx, root) {
     </ul>
     <h2>Critérios educacionais atuais</h2>
     <p>Considera-se que você cumpriu a trilha, para fins de acompanhamento pessoal, quando concluir a leitura de todas as aulas, for aprovado(a) nas ${ctx.stats.modules} avaliações de módulo e na avaliação final.</p>
+    <h2>Previsão</h2>
+    <p>Quando disponível, a certificação de conclusão deste curso será emitida pela <strong>${esc(cfg.institution.name)}</strong>. Para o curso de Bioinformática, a previsão é de certificado <strong>gratuito</strong>. A emissão ainda não está disponível e não há data definida.</p>
     <h2>Por que o progresso local não basta para um certificado</h2>
     <p>Dados salvos no navegador podem ser alterados pelo próprio usuário e não podem ser verificados por terceiros. Por isso, um certificado confiável exige validação em servidor, identificação do estudante e um endereço público de verificação. Essas decisões serão tomadas em uma versão futura.</p>
   </div>
@@ -708,7 +710,7 @@ export function privacyPage(ctx, root) {
   <h2>Seus direitos (LGPD)</h2>
   <p>Como não coletamos dados pessoais em servidores, não há registros a corrigir ou excluir de nossa parte. Dúvidas sobre esta política podem ser enviadas para <a href="mailto:${esc(i.email)}">${esc(i.email)}</a>.</p>
   <h2>Responsável</h2>
-  <p>${esc(i.name)} — ${esc(i.address)}.</p>
+  <p>${esc(i.name)}${i.cnpj ? ` — CNPJ ${esc(i.cnpj)}` : ''} — ${esc(i.address)}.</p>
 </div></div>`;
 }
 
@@ -725,11 +727,11 @@ export function termsPage(ctx, root) {
   <h2>4. Conteúdo e referências</h2>
   <p>Buscamos precisão científica e citamos fontes em cada aula. Ainda assim, o conhecimento científico evolui; recomenda-se consultar as referências originais. Correções podem ser sugeridas pelos canais de contato.</p>
   <h2>5. Propriedade intelectual</h2>
-  <p>Os textos, ilustrações e o código do portal são de autoria do projeto, salvo indicação em contrário. Marcas e nomes de ferramentas citadas pertencem a seus respectivos titulares; sua menção não implica vínculo ou endosso.</p>
+  <p>Os textos, ilustrações e o código do portal são de responsabilidade da ${esc(i.name)}, salvo indicação em contrário. Marcas e nomes de ferramentas citadas pertencem a seus respectivos titulares; sua menção não implica vínculo ou endosso.</p>
   <h2>6. Links externos</h2>
   <p>Não nos responsabilizamos pelo conteúdo, disponibilidade, custos ou condições de uso de sites de terceiros.</p>
-  <h2>7. Contato</h2>
-  <p>${esc(i.name)} — <a href="mailto:${esc(i.email)}">${esc(i.email)}</a>.</p>
+  <h2>7. Responsável e contato</h2>
+  <p>${esc(i.name)}${i.cnpj ? ` — CNPJ ${esc(i.cnpj)}` : ''} — <a href="mailto:${esc(i.email)}">${esc(i.email)}</a>.</p>
 </div></div>`;
 }
 

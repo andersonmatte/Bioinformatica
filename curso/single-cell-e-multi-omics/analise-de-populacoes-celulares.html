@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Análise de populações celulares","description":"Após o QC, as contagens são normalizadas, selecionam-se genes altamente variáveis e reduz-se a dimensionalidade com PCA. Um grafo de vizinhos mais próximos é agrupado (Leiden ou Louvain) e visualizado com UMAP ou t-SNE. Clusters são anotados como tipos celulares a partir de genes marcadores e atlas de referência. Distâncias em UMAP não devem ser interpretadas literalmente.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Avançado","timeRequired":"PT16M","teaches":["Descrever normalização, seleção de genes variáveis e PCA em scRNA-seq.","Interpretar agrupamentos (Leiden/Louvain) e projeções UMAP/t-SNE.","Anotar tipos celulares com genes marcadores e referências."],"keywords":"Genes altamente variáveis, PCA, Grafo de vizinhos, Leiden, UMAP, Genes marcadores, Anotação celular, Trajetória","url":"https://webmatte.com.br/Bioinformatica/curso/single-cell-e-multi-omics/analise-de-populacoes-celulares.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.2">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Análise de populações celulares","description":"Após o QC, as contagens são normalizadas, selecionam-se genes altamente variáveis e reduz-se a dimensionalidade com PCA. Um grafo de vizinhos mais próximos é agrupado (Leiden ou Louvain) e visualizado com UMAP ou t-SNE. Clusters são anotados como tipos celulares a partir de genes marcadores e atlas de referência. Distâncias em UMAP não devem ser interpretadas literalmente.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Avançado","timeRequired":"PT16M","teaches":["Descrever normalização, seleção de genes variáveis e PCA em scRNA-seq.","Interpretar agrupamentos (Leiden/Louvain) e projeções UMAP/t-SNE.","Anotar tipos celulares com genes marcadores e referências."],"keywords":"Genes altamente variáveis, PCA, Grafo de vizinhos, Leiden, UMAP, Genes marcadores, Anotação celular, Trajetória","url":"https://webmatte.com.br/Bioinformatica/curso/single-cell-e-multi-omics/analise-de-populacoes-celulares.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Organization","name":"Webmatte Soluções Web"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Single Cell e Multi-Omics","item":"https://webmatte.com.br/Bioinformatica/curso/single-cell-e-multi-omics/"},{"@type":"ListItem","position":4,"name":"Análise de populações celulares","item":"https://webmatte.com.br/Bioinformatica/curso/single-cell-e-multi-omics/analise-de-populacoes-celulares.html"}]}</script>
 </head>
 <body data-page="lesson" data-root="../../">
@@ -185,7 +185,7 @@ sc.pl.umap(adata, color=["leiden", "CD3E", "MS4A1", "CD14"])</code></pre>
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
+        <p class="footer-note">Versão 2.0.2 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -214,7 +214,7 @@ sc.pl.umap(adata, color=["leiden", "CD3E", "MS4A1", "CD14"])</code></pre>
         <address>
           <ul class="footer-list">
             <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
-            
+            <li>CNPJ: 17.503.896/0001-24</li>
             <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
             <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
             <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
@@ -224,12 +224,11 @@ sc.pl.umap(adata, color=["leiden", "CD3E", "MS4A1", "CD14"])</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
-      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+      <span>© 2026 Webmatte Soluções Web. Curadoria educacional e responsabilidade editorial: Webmatte Soluções Web.</span>
     </div>
   </div>
 </footer>
 <script type="application/json" id="page-data">{"lessonId":"m11-a02","moduleId":"m11","exercises":[{"id":"m11-a02-e1","type":"mc","prompt":"Dois clusters aparecem distantes em um UMAP. O que se pode concluir com segurança?","options":["Que a distância no gráfico mede proporcionalmente a diferença biológica entre eles","Que têm perfis distintos, mas as distâncias globais no UMAP não são quantitativas","Que pertencem a amostras ou organismos diferentes","Que um dos clusters é formado por doublets e deve ser removido"],"answer":1,"explanation":"O UMAP preserva bem a vizinhança local, mas distorce distâncias globais; comparações devem usar o espaço original ou métricas apropriadas."},{"id":"m11-a02-e2","type":"tf","prompt":"A anotação de tipos celulares costuma combinar genes marcadores conhecidos com conjuntos de dados de referência.","answer":true,"explanation":"Verdadeiro. Marcadores (como CD3E para células T) e métodos de transferência de rótulos a partir de atlas são usados em conjunto."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
+<script type="module" src="../../assets/js/app.js?v=2.0.2"></script>
 </body>
 </html>

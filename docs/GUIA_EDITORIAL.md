@@ -25,7 +25,7 @@ Os artigos ficam em `blog/json/posts.json` (e no legado `posts1.json`), no forma
   "id": "meu-artigo",
   "title": "Título",
   "subtitle": "Linha fina (aparece no card e na descrição)",
-  "author": "Anderson Matte Tamborim",
+  "author": "Webmatte Soluções Web",
   "date": "2026-12-13",
   "category": "Programação",
   "tags": ["Python", "Genômica"],
@@ -75,8 +75,8 @@ Ficam em `data/config.json`, em `institution`:
 | `address` | Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS | webmatte.com.br |
 | `email` | contato@webmatte.com.br | webmatte.com.br |
 | `phone` / `whatsapp` | (51) 98575-5997 | webmatte.com.br |
-| `cnpj` | **pendente** (`null`, não exibido) | não localizado em fonte pública verificada |
+| `cnpj` | 17.503.896/0001-24 (exibido no rodapé, Sobre, Privacidade, Termos e no JSON-LD da organização) | informado pela Webmatte Soluções Web; o build valida formato e dígitos verificadores |
 
-Para informar o CNPJ (ou corrigir qualquer dado), edite `data/config.json`, rode `npm run build` e confira o rodapé e as páginas Sobre e Contato. Não publique dados não confirmados pela empresa.
+Para corrigir qualquer dado, edite `data/config.json`, rode `npm run build` e confira o rodapé e as páginas Sobre e Contato. Não publique dados não confirmados pela empresa.
 
-Dados do autor ficam em `author` (nome e links de perfis).
+A curadoria educacional e a responsabilidade editorial são atribuídas à instituição (`institution.name`): rodapé, página Sobre, JSON-LD (`author`/`publisher` como `Organization`) e autoria dos artigos. Não há dados pessoais de autor na configuração; referências científicas mantêm seus autores originais.

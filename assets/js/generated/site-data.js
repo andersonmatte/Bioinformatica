@@ -1,7 +1,7 @@
 // Arquivo gerado por tools/build.mjs — não edite manualmente.
 export const config = {
   "siteName": "Portal Bioinformática",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "courseId": "bioinformatica-fundamental-ao-avancado",
   "curriculumVersion": "2026.2",
   "passingScore": 0.7,

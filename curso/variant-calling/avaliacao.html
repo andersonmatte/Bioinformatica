@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.2">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.2">
 
 </head>
 <body data-page="assessment" data-root="../../">
@@ -79,7 +79,7 @@
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
+        <p class="footer-note">Versão 2.0.2 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -108,7 +108,7 @@
         <address>
           <ul class="footer-list">
             <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
-            
+            <li>CNPJ: 17.503.896/0001-24</li>
             <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
             <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
             <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
@@ -118,12 +118,11 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
-      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+      <span>© 2026 Webmatte Soluções Web. Curadoria educacional e responsabilidade editorial: Webmatte Soluções Web.</span>
     </div>
   </div>
 </footer>
 <script type="application/json" id="page-data">{"assessmentId":"m07","moduleId":"m07","questions":[{"id":"m07-q1","type":"mc","prompt":"Qual é a entrada típica de um chamador de variantes como o GATK HaplotypeCaller?","options":["Arquivos FASTQ brutos, antes do controle de qualidade e do alinhamento","BAM/CRAM de leituras alinhadas e o genoma de referência","Arquivo GTF com a anotação dos genes","Matriz de contagens de leituras por gene, gerada pelo featureCounts"],"answer":1,"explanation":"Chamadores de variantes analisam leituras já alinhadas à referência e produzem um VCF."},{"id":"m07-q2","type":"mc","prompt":"Qual é a diferença entre SNV e SNP?","options":["Não há diferença de natureza; SNP costuma designar SNVs comuns na população","SNP designa variantes somáticas, e SNV, germinativas","SNV é uma substituição no RNA, e SNP, uma substituição no DNA","SNP é uma variante patogênica, e SNV, uma variante benigna"],"answer":0,"explanation":"Ambos são trocas de um nucleotídeo; 'SNP' tradicionalmente se refere a variantes comuns (polimorfismos)."},{"id":"m07-q3","type":"tf","prompt":"Leituras curtas são a abordagem mais indicada para detectar variantes estruturais grandes em regiões repetitivas.","answer":false,"explanation":"Falso. Leituras curtas têm dificuldade com variantes estruturais grandes e com regiões repetitivas, que exigem sinais indiretos (pares discordantes, leituras divididas, profundidade). Leituras longas atravessam repetições e pontos de quebra."},{"id":"m07-q4","type":"mc","prompt":"Qual ferramenta é usada para anotar a consequência de variantes em genes e transcritos?","options":["Ensembl VEP","FastQC","STAR","Integrative Genomics Viewer (IGV)"],"answer":0,"explanation":"O VEP anota consequência (missense, frameshift etc.), frequências, preditores e outras informações."},{"id":"m07-q5","type":"mc","prompt":"Uma variante tem QUAL baixa, profundidade 4 e apenas 1 leitura com o alelo alternativo. A melhor conduta é:","options":["Reportá-la como confirmada, pois o chamador já a identificou","Tratá-la como de baixa confiança e, se relevante, confirmar por outro método","Descartar todas as variantes da amostra e repetir o sequenciamento","Aumentar manualmente o QUAL para que ela passe nos filtros"],"answer":1,"explanation":"Pouca evidência pode refletir erro de sequenciamento; variantes relevantes de baixa confiança devem ser confirmadas, por exemplo por Sanger."},{"id":"m07-q6","type":"tf","prompt":"A sub-representação de algumas populações nos bancos genômicos pode dificultar a interpretação de variantes em pessoas dessas populações.","answer":true,"explanation":"Verdadeiro. Sem dados de frequência adequados, variantes comuns em uma população podem parecer raras e ser superestimadas."}],"passingScore":0.7,"kind":"module"}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
+<script type="module" src="../../assets/js/app.js?v=2.0.2"></script>
 </body>
 </html>

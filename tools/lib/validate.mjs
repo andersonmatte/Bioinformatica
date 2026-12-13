@@ -105,5 +105,15 @@ export function validateAll({ cfg, modules, finalExam, toolsData, glossary, libr
     if (/data:image/.test(p.contentHtml || '')) warnings.push(`Blog ${p.id}: imagem embutida em base64 — prefira arquivos em blog/uploads/`);
   }
   if (cfg.institution.cnpj === null) warnings.push('Institucional: CNPJ pendente (não exibido até ser verificado).');
+  else if (!isValidCnpj(cfg.institution.cnpj)) errors.push(`Institucional: CNPJ inválido "${cfg.institution.cnpj}" (formato 00.000.000/0000-00 e dígitos verificadores).`);
   return { errors, warnings };
+}
+
+/** CNPJ no formato 00.000.000/0000-00 com dígitos verificadores corretos (módulo 11). */
+export function isValidCnpj(value) {
+  if (typeof value !== 'string' || !/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(value)) return false;
+  const d = value.replace(/\D/g, '').split('').map(Number);
+  if (d.every(x => x === d[0])) return false;
+  const dv = n => { const w = n === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; const r = w.reduce((a, x, i) => a + x * d[i], 0) % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === d[12] && dv(13) === d[13];
 }

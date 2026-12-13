@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [2.0.2] — 2026-12-13
+
+Ajustes institucionais. Currículo `2026.2` mantido; progresso dos alunos inalterado.
+
+### Alterado
+- Identidade institucional centralizada na **Webmatte Soluções Web**: curadoria educacional e responsabilidade editorial no rodapé, na página Sobre e na autoria dos artigos do blog; JSON-LD de aulas e artigos com `author` do tipo `Organization`. Removidos créditos pessoais e links para perfis pessoais (LinkedIn, GitHub, Medium, Lattes).
+- CNPJ 17.503.896/0001-24 exibido no rodapé, na página Sobre, na Política de Privacidade, nos Termos de Uso e no JSON-LD da organização (`taxID`). O build valida formato e dígitos verificadores.
+- Certificação (página informativa): futura emissão pela Webmatte Soluções Web, com previsão de certificado gratuito para Bioinformática; nenhuma emissão disponível nesta versão.
+
 ## [2.0.1] — 2026-12-13
 
 Correções da revisão independente. Currículo `2026.2` (o progresso salvo com `2026.1` continua válido).

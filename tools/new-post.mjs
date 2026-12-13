@@ -34,7 +34,7 @@ data.posts.unshift({
   id,
   title,
   subtitle: '',
-  author: config.author.fullName,
+  author: config.institution.name,
   date: new Date().toISOString().slice(0, 10),
   category: opt('category') || '',
   tags: (opt('tags') || '').split(',').map(s => s.trim()).filter(Boolean),

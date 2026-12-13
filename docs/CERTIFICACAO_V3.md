@@ -46,6 +46,6 @@ Adotar a **Alternativa B** quando houver decisão institucional e orçamento. At
 ## Decisões pendentes (responsável: Webmatte)
 
 - Carga horária oficial do curso e de cada módulo.
-- Natureza do certificado (curso livre) e responsável pela emissão.
-- Dados institucionais no certificado (CNPJ ainda pendente).
+- Natureza do certificado (curso livre). Emissora prevista: Webmatte Soluções Web; certificado de Bioinformática previsto como gratuito.
+- Dados institucionais no certificado (CNPJ 17.503.896/0001-24).
 - Política de retenção de dados e base legal (LGPD).

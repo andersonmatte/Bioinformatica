@@ -88,6 +88,6 @@ Histórico de mudanças: [CHANGELOG.md](CHANGELOG.md).
 - Conteúdo do blog sanitizado no build; a interface insere dados dinâmicos somente como texto.
 - O laboratório processa tudo localmente e orienta a não inserir dados genéticos pessoais ou clínicos.
 
-## Autoria
+## Responsabilidade
 
-Conteúdo e desenvolvimento: Anderson Matte Tamborim — Webmatte Soluções Web.
+Curadoria educacional, desenvolvimento e responsabilidade editorial: Webmatte Soluções Web (CNPJ 17.503.896/0001-24).

@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Filogenia molecular","description":"A filogenia molecular reconstrói relações evolutivas a partir de sequências. O fluxo típico é alinhamento múltiplo (MAFFT, MUSCLE, Clustal Omega), escolha de modelo de substituição e inferência da árvore por distâncias (Neighbor-Joining), máxima verossimilhança (IQ-TREE, RAxML) ou métodos bayesianos (MrBayes, BEAST). O suporte dos ramos é avaliado por bootstrap ou probabilidades posteriores.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Avançado","timeRequired":"PT15M","teaches":["Ler e interpretar uma árvore filogenética.","Comparar métodos de distância, máxima verossimilhança e inferência bayesiana.","Avaliar o suporte dos ramos com bootstrap."],"keywords":"Árvore filogenética, Clado, Alinhamento múltiplo, Modelo de substituição, Máxima verossimilhança, Bootstrap, Enraizamento","url":"https://webmatte.com.br/Bioinformatica/curso/genomica-comparativa-e-metagenomica/filogenia-molecular.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.2">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Filogenia molecular","description":"A filogenia molecular reconstrói relações evolutivas a partir de sequências. O fluxo típico é alinhamento múltiplo (MAFFT, MUSCLE, Clustal Omega), escolha de modelo de substituição e inferência da árvore por distâncias (Neighbor-Joining), máxima verossimilhança (IQ-TREE, RAxML) ou métodos bayesianos (MrBayes, BEAST). O suporte dos ramos é avaliado por bootstrap ou probabilidades posteriores.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Avançado","timeRequired":"PT15M","teaches":["Ler e interpretar uma árvore filogenética.","Comparar métodos de distância, máxima verossimilhança e inferência bayesiana.","Avaliar o suporte dos ramos com bootstrap."],"keywords":"Árvore filogenética, Clado, Alinhamento múltiplo, Modelo de substituição, Máxima verossimilhança, Bootstrap, Enraizamento","url":"https://webmatte.com.br/Bioinformatica/curso/genomica-comparativa-e-metagenomica/filogenia-molecular.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Organization","name":"Webmatte Soluções Web"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Genômica Comparativa e Metagenômica","item":"https://webmatte.com.br/Bioinformatica/curso/genomica-comparativa-e-metagenomica/"},{"@type":"ListItem","position":4,"name":"Filogenia molecular","item":"https://webmatte.com.br/Bioinformatica/curso/genomica-comparativa-e-metagenomica/filogenia-molecular.html"}]}</script>
 </head>
 <body data-page="lesson" data-root="../../">
@@ -184,7 +184,7 @@ iqtree2 -s alinhamento.fasta -m MFP -B 1000</code></pre>
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
+        <p class="footer-note">Versão 2.0.2 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -213,7 +213,7 @@ iqtree2 -s alinhamento.fasta -m MFP -B 1000</code></pre>
         <address>
           <ul class="footer-list">
             <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
-            
+            <li>CNPJ: 17.503.896/0001-24</li>
             <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
             <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
             <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
@@ -223,12 +223,11 @@ iqtree2 -s alinhamento.fasta -m MFP -B 1000</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
-      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+      <span>© 2026 Webmatte Soluções Web. Curadoria educacional e responsabilidade editorial: Webmatte Soluções Web.</span>
     </div>
   </div>
 </footer>
 <script type="application/json" id="page-data">{"lessonId":"m09-a02","moduleId":"m09","exercises":[{"id":"m09-a02-e1","type":"mc","prompt":"O que um valor de bootstrap de 98% em um ramo indica?","options":["Que há 98% de probabilidade de o clado ter existido na história evolutiva real","Que o agrupamento apareceu em 98% das árvores obtidas de reamostragens do alinhamento","Que as sequências do clado são 98% idênticas entre si","Que 98% dos sítios do alinhamento sustentam o ramo"],"answer":1,"explanation":"O bootstrap reamostra colunas do alinhamento; valores altos indicam que o agrupamento é robusto a essa reamostragem."},{"id":"m09-a02-e2","type":"tf","prompt":"A qualidade do alinhamento múltiplo influencia diretamente a árvore filogenética obtida.","answer":true,"explanation":"Verdadeiro. Erros de alinhamento criam homologias posicionais falsas e podem distorcer a topologia."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
+<script type="module" src="../../assets/js/app.js?v=2.0.2"></script>
 </body>
 </html>

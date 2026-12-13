@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"VCF, BED, GFF e GTF","description":"VCF descreve variantes (cromossomo, posição 1-based, alelos REF/ALT, qualidade, filtro, informações e genótipos por amostra). BED descreve intervalos com coordenadas 0-based e fim exclusivo. GFF3 e GTF descrevem anotações de genes, transcritos e éxons, com coordenadas 1-based e atributos em formatos ligeiramente diferentes.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Fundamental","timeRequired":"PT16M","teaches":["Interpretar as colunas e o genótipo de uma linha VCF.","Converter coordenadas BED (0-based) em 1-based.","Diferenciar GFF3 e GTF e reconhecer seus atributos."],"keywords":"VCF, Genótipo (GT), BED, Coordenadas 0-based, GFF3, GTF, Anotação","url":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/vcf-bed-gff-gtf.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.2">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"VCF, BED, GFF e GTF","description":"VCF descreve variantes (cromossomo, posição 1-based, alelos REF/ALT, qualidade, filtro, informações e genótipos por amostra). BED descreve intervalos com coordenadas 0-based e fim exclusivo. GFF3 e GTF descrevem anotações de genes, transcritos e éxons, com coordenadas 1-based e atributos em formatos ligeiramente diferentes.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Fundamental","timeRequired":"PT16M","teaches":["Interpretar as colunas e o genótipo de uma linha VCF.","Converter coordenadas BED (0-based) em 1-based.","Diferenciar GFF3 e GTF e reconhecer seus atributos."],"keywords":"VCF, Genótipo (GT), BED, Coordenadas 0-based, GFF3, GTF, Anotação","url":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/vcf-bed-gff-gtf.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Organization","name":"Webmatte Soluções Web"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Formatos de Arquivos Biológicos","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/"},{"@type":"ListItem","position":4,"name":"VCF, BED, GFF e GTF","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/vcf-bed-gff-gtf.html"}]}</script>
 </head>
 <body data-page="lesson" data-root="../../">
@@ -193,7 +193,7 @@ chr1  HAVANA  exon  11874  12227  .  +  .  gene_id "G1"; transcript_id "T1";</co
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
+        <p class="footer-note">Versão 2.0.2 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -222,7 +222,7 @@ chr1  HAVANA  exon  11874  12227  .  +  .  gene_id "G1"; transcript_id "T1";</co
         <address>
           <ul class="footer-list">
             <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
-            
+            <li>CNPJ: 17.503.896/0001-24</li>
             <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
             <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
             <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
@@ -232,12 +232,11 @@ chr1  HAVANA  exon  11874  12227  .  +  .  gene_id "G1"; transcript_id "T1";</co
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
-      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+      <span>© 2026 Webmatte Soluções Web. Curadoria educacional e responsabilidade editorial: Webmatte Soluções Web.</span>
     </div>
   </div>
 </footer>
 <script type="application/json" id="page-data">{"lessonId":"m04-a03","moduleId":"m04","exercises":[{"id":"m04-a03-e1","type":"mc","prompt":"Uma linha BED tem início 99 e fim 200. Em coordenadas 1-based inclusivas, qual é o intervalo?","options":["99–200","100–200","100–201","99–199"],"answer":1,"explanation":"BED é 0-based com fim exclusivo: soma-se 1 ao início e mantém-se o fim. O intervalo é 100–200 (101 bases)."},{"id":"m04-a03-e2","type":"mc","prompt":"Em um VCF de organismo diploide, o genótipo 0/1 indica:","options":["Homozigoto para o alelo de referência nos dois cromossomos","Heterozigoto: um alelo de referência e um alternativo","Homozigoto para o alelo alternativo","Genótipo não determinado por falta de cobertura"],"answer":1,"explanation":"0 representa o alelo REF e 1 o primeiro alelo ALT; 0/1 é heterozigoto, 1/1 homozigoto alternativo e ./. ausente."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
+<script type="module" src="../../assets/js/app.js?v=2.0.2"></script>
 </body>
 </html>

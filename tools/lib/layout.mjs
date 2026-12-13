@@ -99,7 +99,6 @@ function header(root, active) {
 
 function footer(root, cfg) {
   const inst = cfg.institution;
-  const author = cfg.author;
   const ext = (href, label) => `<a href="${esc(href)}" rel="noopener" target="_blank" data-external>${esc(label)}<span class="visually-hidden"> (abre em nova aba)</span></a>`;
   const cnpj = inst.cnpj ? `<li>CNPJ: ${esc(inst.cnpj)}</li>` : '';
   return `<footer class="site-footer">
@@ -147,8 +146,7 @@ function footer(root, cfg) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${esc(inst.name)}. Conteúdo e curadoria: ${esc(author.name)}.</span>
-      <span>${author.links.map(l => ext(l.url, l.label)).join(' · ')}</span>
+      <span>© ${new Date().getFullYear()} ${esc(inst.name)}. Curadoria educacional e responsabilidade editorial: ${esc(inst.name)}.</span>
     </div>
   </div>
 </footer>`;

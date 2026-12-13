@@ -4,7 +4,7 @@ O site é 100% estático e os arquivos gerados são versionados. Publicar consis
 
 ## Checklist antes de publicar
 
-1. `npm run build` sem erros (o único aviso esperado é o do CNPJ pendente).
+1. `npm run build` sem erros e sem avisos.
 2. `npm test`: todos os testes aprovados.
 3. `npm run e2e` e `npm run links`: sem falhas (veja docs/TESTES_V2.md).
 4. `git status` limpo; os arquivos gerados estão no commit.

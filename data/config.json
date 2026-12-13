@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Portal Bioinformática",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "language": "pt-BR",
     "siteUrl": "https://webmatte.com.br/Bioinformatica/",
     "description": "Curso aberto de Bioinformática do fundamental ao avançado: biologia molecular, genômica, NGS, transcriptômica, proteômica e IA aplicada às ciências da vida.",
@@ -17,21 +17,9 @@
     "phoneE164": "+5551985755997",
     "whatsappUrl": "https://wa.me/5551985755997",
     "address": "Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS",
-    "cnpj": null,
-    "_pending": [
-      "cnpj: não publicado em https://webmatte.com.br/ (consulta em 2026-12-13). Preencher somente com o número oficial verificado; enquanto for null, o rodapé não exibe CNPJ."
-    ],
-    "_source": "Dados copiados de https://webmatte.com.br/ em 2026-12-13."
-  },
-  "author": {
-    "name": "Anderson Matte",
-    "fullName": "Anderson Matte Tamborim",
-    "links": [
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/andersonmatte/" },
-      { "label": "GitHub", "url": "https://github.com/andersonmatte/" },
-      { "label": "Medium", "url": "https://medium.com/@anderson.matte" },
-      { "label": "Currículo Lattes", "url": "https://lattes.cnpq.br/8025680832155113" }
-    ]
+    "cnpj": "17.503.896/0001-24",
+    "_source": "Dados copiados de https://webmatte.com.br/ em 2026-12-13; CNPJ informado pela Webmatte Soluções Web em 2026-12-13.",
+    "editorialResponsibility": "Curadoria educacional e responsabilidade editorial da Webmatte Soluções Web."
   },
   "course": {
     "id": "bioinformatica-fundamental-ao-avancado",
