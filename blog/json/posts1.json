@@ -6,6 +6,7 @@
       "subtitle": "Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica",
       "author": "Anderson Matte Tamborim",
       "date": "2026-04-09",
+      "category": "Programação",
       "tags": [
         "Java",
         "Design Patterns",
@@ -24,6 +25,7 @@
       "subtitle": "Aplicando Bioinformática com Dados Reais do Gene BRCA1",
       "author": "Anderson Matte Tamborim",
       "date": "2026-03-25",
+      "category": "Programação",
       "tags": [
         "Java",
         "BioJava",
@@ -42,6 +44,7 @@
       "subtitle": "Visualização geográfica e analítica da Rede Nacional de Dados em Saúde utilizando Plotly e Render",
       "author": "Anderson Matte Tamborim",
       "date": "2026-04-01",
+      "category": "Dados de saúde",
       "tags": [
         "Python",
         "Dash",

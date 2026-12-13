@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-2DnmW/0UiVbYeGoK75F4xvqraRNg9ip18gcGV5sqgXA=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Laboratório prático · Portal Bioinformática</title>
+<meta name="description" content="Ferramentas interativas executadas no navegador: contador de nucleotídeos, conteúdo GC, complemento reverso, transcrição DNA→RNA e validador FASTA.">
+
+<link rel="canonical" href="https://webmatte.com.br/Bioinformatica/laboratorio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portal Bioinformática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Laboratório prático">
+<meta property="og:description" content="Ferramentas interativas executadas no navegador: contador de nucleotídeos, conteúdo GC, complemento reverso, transcrição DNA→RNA e validador FASTA.">
+<meta property="og:url" content="https://webmatte.com.br/Bioinformatica/laboratorio/">
+<meta property="og:image" content="https://webmatte.com.br/Bioinformatica/assets/images/og-portal-bioinformatica.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
+<link rel="stylesheet" href="../assets/css/main.css?v=2.0.0">
+<link rel="modulepreload" href="../assets/js/app.js?v=2.0.0">
+
+</head>
+<body data-page="lab" data-root="../">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span class="brand-text">Portal Bioinformática<small>Webmatte Soluções Web</small></span></a>
+    <nav class="nav" aria-label="Principal"><ul class="nav-list"><li><a class="nav-link" href="../index.html">Início</a></li><li><a class="nav-link" href="../curso/index.html">Curso</a></li><li><a class="nav-link" href="../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../ferramentas/index.html" aria-current="page">Ferramentas</a></li><li><a class="nav-link" href="../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../blog/index.html">Blog</a></li><li><a class="nav-link" href="../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="header-actions">
+      <form class="header-search" role="search" action="../busca/index.html" method="get">
+        <label class="visually-hidden" for="header-q">Buscar no portal</label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="header-q" name="q" type="search" placeholder="Buscar aulas, termos…" autocomplete="off" maxlength="80">
+      </form>
+      <a class="icon-btn search-link" href="../busca/index.html" aria-label="Buscar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro" data-theme-toggle><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <form role="search" action="../busca/index.html" method="get" class="search-box">
+      <label class="visually-hidden" for="mobile-q">Buscar no portal</label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="mobile-q" name="q" type="search" placeholder="Buscar aulas, termos, ferramentas…" maxlength="80">
+    </form>
+    <nav aria-label="Principal (móvel)"><ul class="nav-list"><li><a class="nav-link" href="../index.html">Início</a></li><li><a class="nav-link" href="../curso/index.html">Curso</a></li><li><a class="nav-link" href="../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../ferramentas/index.html" aria-current="page">Ferramentas</a></li><li><a class="nav-link" href="../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../blog/index.html">Blog</a></li><li><a class="nav-link" href="../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="mobile-nav-extra"><a class="chip" href="../laboratorio/index.html">Laboratório</a><a class="chip" href="../glossario/index.html">Glossário</a><a class="chip" href="../certificacao/index.html">Certificação</a><a class="chip" href="../contato/index.html">Contato</a></div>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="page-hero"><div class="container"><nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="../index.html">Início</a></li><li><span aria-current="page">Laboratório</span></li></ol></nav><h1>Laboratório prático</h1><p class="lead">Ferramentas educacionais executadas inteiramente no seu navegador e atividades guiadas com dados sintéticos.</p></div></section>
+<div class="container section">
+  <div class="alert alert--warning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><div><p class="mb-0"><strong>Finalidade educacional.</strong> Estas ferramentas não devem ser usadas para diagnóstico clínico ou decisões de saúde. Use apenas dados sintéticos ou públicos e <strong>não insira dados genéticos pessoais ou clínicos</strong>. O processamento ocorre localmente; nada é enviado a servidores. Limite: 1 milhão de caracteres por entrada.</p></div></div>
+  <nav class="lab-index" aria-label="Ferramentas do laboratório"><a class="chip" href="#contador">Nucleotídeos</a><a class="chip" href="#gc">Conteúdo GC</a><a class="chip" href="#complemento-reverso">Complemento reverso</a><a class="chip" href="#transcricao">DNA → RNA</a><a class="chip" href="#fasta">FASTA</a><a class="chip" href="#fastq">FASTQ</a><a class="chip" href="#atividades">Atividades guiadas</a></nav>
+  <div class="stack"><section class="lab-tool" id="contador" aria-labelledby="contador-t" data-lab-tool="contador">
+  <h2 id="contador-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg></span>Contador de nucleotídeos</h2>
+  <p class="muted">Conta A, C, G, T, U e N em uma sequência (ou arquivo FASTA) e mostra a composição percentual.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="contador-in">Sequência de DNA/RNA ou FASTA</label><textarea class="textarea" id="contador-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="&gt;minha_seq
+ATGC..." aria-describedby="contador-hint"></textarea><span class="field-hint" id="contador-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Contar nucleotídeos</button><button class="btn" type="button" data-example="&gt;seq_sintetica_1 exemplo educacional
+ATGGCGTACGTTAGCCATCGGA
+TTAGGCCATNNACGT">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section><section class="lab-tool" id="gc" aria-labelledby="gc-t" data-lab-tool="gc">
+  <h2 id="gc-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Calculadora de conteúdo GC</h2>
+  <p class="muted">Calcula a proporção de G + C entre as bases definidas (A, C, G, T/U). Bases ambíguas, como N, ficam fora do denominador. Para FASTA, calcula por registro.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="gc-in">Sequência ou FASTA</label><textarea class="textarea" id="gc-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="GCGCATAT..." aria-describedby="gc-hint"></textarea><span class="field-hint" id="gc-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Calcular GC</button><button class="btn" type="button" data-example="&gt;gc_alto
+GCGCGGCCGCGATGC
+&gt;gc_baixo
+ATATTAAATGCATAT">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section><section class="lab-tool" id="complemento-reverso" aria-labelledby="complemento-reverso-t" data-lab-tool="complemento-reverso">
+  <h2 id="complemento-reverso-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>Complemento reverso</h2>
+  <p class="muted">Gera o complemento reverso (fita oposta lida de 5′ para 3′), com suporte a códigos IUPAC como R, Y e N.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="complemento-reverso-in">Sequência de DNA</label><textarea class="textarea" id="complemento-reverso-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ATGCGT..." aria-describedby="complemento-reverso-hint"></textarea><span class="field-hint" id="complemento-reverso-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Gerar complemento reverso</button><button class="btn" type="button" data-example="ATGGCGTACGTTAGC">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section><section class="lab-tool" id="transcricao" aria-labelledby="transcricao-t" data-lab-tool="transcricao">
+  <h2 id="transcricao-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12"/><path d="M17 21c0-2-1-3.2-2.4-4"/><path d="M8.5 7h7"/><path d="M8.5 17h7"/><path d="M10 12h4"/></svg></span>Conversor de DNA para RNA</h2>
+  <p class="muted">Transcreve DNA em RNA. Por convenção, a entrada é tratada como fita codificadora (troca T por U). Marque a opção abaixo se a entrada for a fita molde.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="transcricao-in">Sequência de DNA (5′→3′)</label><textarea class="textarea" id="transcricao-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ATGGCC..." aria-describedby="transcricao-hint"></textarea><span class="field-hint" id="transcricao-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    <div class="field"><label class="flex items-center gap-2"><input type="checkbox" name="template"> A sequência informada é a fita molde (template)</label></div>
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Transcrever</button><button class="btn" type="button" data-example="ATGGCGTACGTTAGCTAA">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section><section class="lab-tool" id="fasta" aria-labelledby="fasta-t" data-lab-tool="fasta">
+  <h2 id="fasta-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Visualizador e validador FASTA</h2>
+  <p class="muted">Verifica a estrutura de um arquivo FASTA (cabeçalhos, sequências vazias, caracteres inválidos, identificadores duplicados) e exibe cada registro com tamanho, tipo e GC.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="fasta-in">Conteúdo FASTA</label><textarea class="textarea" id="fasta-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="&gt;id descrição
+SEQUÊNCIA" aria-describedby="fasta-hint"></textarea><span class="field-hint" id="fasta-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Validar e visualizar</button><button class="btn" type="button" data-example="&gt;gene_A sintético
+ATGAAACGCATTAGCACCACCATTACCACCACCATCACC
+&gt;proteina_B sintética
+MKTAYIAKQRQISFVKSHFSRQ
+&gt;registro_vazio
+&gt;gene_A duplicado
+ATGXXZ">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section><section class="lab-tool" id="fastq" aria-labelledby="fastq-t" data-lab-tool="fastq">
+  <h2 id="fastq-t"><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>Leitor de qualidade FASTQ</h2>
+  <p class="muted">Interpreta registros FASTQ (4 linhas), converte os caracteres de qualidade em escores Phred (codificação Phred+33) e destaca bases com Q &lt; 20.</p>
+  <form data-lab-form novalidate>
+    <div class="field"><label for="fastq-in">Registros FASTQ</label><textarea class="textarea" id="fastq-in" name="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="@read1
+ACGT
++
+IIII" aria-describedby="fastq-hint"></textarea><span class="field-hint" id="fastq-hint">Aceita letras maiúsculas ou minúsculas; espaços e números são ignorados.</span></div>
+    
+    <div class="btn-row"><button class="btn btn--primary" type="submit">Interpretar qualidade</button><button class="btn" type="button" data-example="@read_sintetico_1
+ATGGCGTACGTTAGCCATCG
++
+IIIIIIIIHHHGGF@:5/+#
+@read_sintetico_2
+TTAGGCCATAACGTACGGAT
++
+?????&gt;&gt;&gt;&gt;==&lt;&lt;;;::99#">Usar exemplo</button><button class="btn btn--ghost" type="reset">Limpar</button></div>
+  </form>
+  <div class="lab-output" data-output aria-live="polite"></div>
+</section></div>
+  <section class="mt-6" id="atividades" aria-labelledby="ativ-t">
+    <div class="section-head"><h2 id="ativ-t">Atividades guiadas</h2><p>Exercícios de interpretação com dados sintéticos. Tente responder antes de abrir a resposta comentada.</p></div>
+    <div class="grid grid--2"><article class="activity" id="atividade-blast"><h3>Interpretando um resultado de BLAST</h3><p>Uma sequência de 600 pb foi submetida ao BLASTn. Os três primeiros resultados (dados sintéticos) foram:</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Sequência no banco</th><th>Cobertura da consulta</th><th>Identidade</th><th>E-value</th></tr></thead><tbody>
+<tr><td>Espécie X, gene 16S rRNA</td><td>100%</td><td>99,5%</td><td>0,0</td></tr><tr><td>Espécie Y, gene 16S rRNA</td><td>100%</td><td>97,1%</td><td>0,0</td></tr><tr><td>Espécie Z, gene não relacionado</td><td>8%</td><td>92,0%</td><td>3,2</td></tr></tbody></table></div>
+<p><strong>Pergunta:</strong> qual resultado é mais confiável para identificar a origem da sequência, e por que o terceiro deve ser descartado?</p><details><summary>Ver resposta comentada</summary><p>O primeiro: alinha toda a consulta (cobertura de 100%) com a maior identidade. O terceiro cobre só 8% da consulta e tem E-value 3,2 — seriam esperados cerca de 3 alinhamentos tão bons quanto esse por acaso, portanto não é significativo. Mesmo com 99,5% de identidade, a identificação de espécie pelo 16S tem limites e deve ser confirmada com outros marcadores quando necessário.</p></details><p class="small mb-0 mt-4">Aula relacionada: <a href="../curso/bancos-de-dados-e-ferramentas/blast-busca-por-similaridade.html">BLAST: busca por similaridade</a></p></article><article class="activity" id="atividade-fastq"><h3>Interpretando um arquivo FASTQ</h3><pre tabindex="0"><code>@read_042
+GATTACAGATTACA
++
+IIIIIIII###III</code></pre><p><strong>Pergunta:</strong> usando a codificação Phred+33, qual é a qualidade das posições 9 a 11? O que isso indica?</p><details><summary>Ver resposta comentada</summary><p>O caractere &quot;#&quot; tem código ASCII 35; 35 − 33 = Q2, ou seja, probabilidade de erro de cerca de 63% (10^(−0,2)). As posições 9–11 são pouco confiáveis e candidatas a corte (trimming) ou mascaramento. O caractere &quot;I&quot; (ASCII 73) corresponde a Q40, probabilidade de erro de 0,01%. Use o leitor FASTQ acima para conferir.</p></details><p class="small mb-0 mt-4">Aula relacionada: <a href="../curso/formatos-de-arquivos-biologicos/fasta-e-fastq.html">FASTA e FASTQ</a></p></article><article class="activity" id="atividade-variantes"><h3>Interpretando variantes em um VCF</h3><pre tabindex="0"><code>#CHROM POS     ID  REF ALT QUAL FILTER INFO          FORMAT  AMOSTRA
+chr1   10450   .   C   T   812  PASS   DP=64;AF=0.5  GT:DP   0/1:64
+chr1   20871   .   G   A   14   LowQ   DP=5;AF=1.0   GT:DP   1/1:5
+chr2   3300    .   AT  A   590  PASS   DP=51;AF=0.5  GT:DP   0/1:51</code></pre><p><strong>Pergunta:</strong> classifique cada variante (tipo e zigosidade) e indique qual delas merece mais cautela.</p><details><summary>Ver resposta comentada</summary><p>chr1:10450 C&gt;T é um SNV heterozigoto (0/1), com boa qualidade (QUAL 812) e profundidade 64. chr1:20871 G&gt;A aparece como homozigoto alternativo (1/1), mas com QUAL 14, apenas 5 leituras e filtro &quot;LowQ&quot;: merece cautela e confirmação. chr2:3300 AT&gt;A é uma deleção de 1 base (indel) heterozigota. Lembre-se: os dados são sintéticos e a interpretação clínica de variantes exige diretrizes (como ACMG/AMP) e profissionais habilitados.</p></details><p class="small mb-0 mt-4">Aula relacionada: <a href="../curso/variant-calling/anotacao-interpretacao-e-limitacoes.html">Anotação, interpretação e limitações</a></p></article><article class="activity" id="atividade-expressao"><h3>Analisando expressão gênica diferencial</h3><div class="table-wrap" tabindex="0"><table><thead><tr><th>Gene</th><th>log2 fold change</th><th>p ajustado (FDR)</th></tr></thead><tbody>
+<tr><td>GENE_A</td><td>3,1</td><td>0,0004</td></tr><tr><td>GENE_B</td><td>−1,8</td><td>0,012</td></tr><tr><td>GENE_C</td><td>2,6</td><td>0,31</td></tr><tr><td>GENE_D</td><td>0,1</td><td>0,0001</td></tr></tbody></table></div>
+<p><strong>Pergunta:</strong> considerando FDR &lt; 0,05 e |log2FC| ≥ 1, quais genes são diferencialmente expressos e em que direção?</p><details><summary>Ver resposta comentada</summary><p>GENE_A (aumenta ~8,6 vezes, pois 2^3,1 ≈ 8,6) e GENE_B (diminui ~3,5 vezes) atendem aos dois critérios. GENE_C tem efeito grande, mas não é significativo (FDR 0,31). GENE_D é significativo, mas a mudança é muito pequena (≈1,07 vez) para o limiar adotado. Os limiares são convenções de análise e devem ser definidos antes de olhar os resultados.</p></details><p class="small mb-0 mt-4">Aula relacionada: <a href="../curso/transcriptomica-e-rna-seq/quantificacao-e-expressao-diferencial.html">Quantificação e expressão diferencial</a></p></article><article class="activity" id="atividade-pipeline"><h3>Introdução a pipelines: ordene as etapas</h3><p>Ordene as etapas de um fluxo típico de chamada de variantes germinativas a partir de leituras curtas:</p><ul><li>(a) Chamada de variantes (VCF)</li><li>(b) Controle de qualidade das leituras (FastQC)</li><li>(c) Alinhamento ao genoma de referência (BAM)</li><li>(d) Anotação funcional das variantes</li><li>(e) Remoção de adaptadores e bases de baixa qualidade</li><li>(f) Marcação de duplicatas</li></ul><details><summary>Ver resposta comentada</summary><p>Ordem: (b) controle de qualidade → (e) limpeza/trimming → (c) alinhamento → (f) marcação de duplicatas → (a) chamada de variantes → (d) anotação. Em um pipeline reprodutível, cada etapa registra versões de software, parâmetros e a versão do genoma de referência.</p></details><p class="small mb-0 mt-4">Aula relacionada: <a href="../curso/pipelines-bioinformaticos/organizacao-e-pre-processamento.html">Organização de pipelines e pré-processamento</a></p></article></div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span>Portal Bioinformática</span></div>
+        <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
+        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Aprender</h2>
+        <ul class="footer-list">
+          <li><a href="../curso/index.html">Curso completo</a></li>
+          <li><a href="../aprendizado/index.html">Meu aprendizado</a></li>
+          <li><a href="../laboratorio/index.html">Laboratório</a></li>
+          <li><a href="../ferramentas/index.html">Ferramentas científicas</a></li>
+          <li><a href="../glossario/index.html">Glossário</a></li>
+          <li><a href="../biblioteca/index.html">Biblioteca</a></li>
+          <li><a href="../blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Portal</h2>
+        <ul class="footer-list">
+          <li><a href="../sobre/index.html">Sobre e créditos</a></li>
+          <li><a href="../contato/index.html">Contato</a></li>
+          <li><a href="../certificacao/index.html">Certificação (futura)</a></li>
+          <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+          <li><a href="../termos/index.html">Termos de Uso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Webmatte Soluções Web</h2>
+        <address>
+          <ul class="footer-list">
+            <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
+            
+            <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
+            <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
+            <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://webmatte.com.br/" rel="noopener" target="_blank" data-external>webmatte.com.br<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
+      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/js/app.js?v=2.0.0"></script>
+</body>
+</html>

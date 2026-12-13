@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-2DnmW/0UiVbYeGoK75F4xvqraRNg9ip18gcGV5sqgXA=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aplicando Design Patterns em Java em um Sistema de Bioinformática · Portal Bioinformática</title>
+<meta name="description" content="Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica">
+
+<link rel="canonical" href="https://webmatte.com.br/Bioinformatica/blog/artigos/design-patterns-java-bioinformatica.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Portal Bioinformática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aplicando Design Patterns em Java em um Sistema de Bioinformática">
+<meta property="og:description" content="Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica">
+<meta property="og:url" content="https://webmatte.com.br/Bioinformatica/blog/artigos/design-patterns-java-bioinformatica.html">
+<meta property="og:image" content="https://webmatte.com.br/Bioinformatica/assets/images/og-portal-bioinformatica.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Aplicando Design Patterns em Java em um Sistema de Bioinformática","description":"Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica","datePublished":"2026-04-09","inLanguage":"pt-BR","author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web","url":"https://webmatte.com.br/"},"mainEntityOfPage":"https://webmatte.com.br/Bioinformatica/blog/artigos/design-patterns-java-bioinformatica.html","keywords":"Java, Design Patterns, Arquitetura de Software, Bioinformática, Genômica, Proteômica, Clean Code, Engenharia de Software"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://webmatte.com.br/Bioinformatica/blog/"},{"@type":"ListItem","position":3,"name":"Aplicando Design Patterns em Java em um Sistema de Bioinformática","item":"https://webmatte.com.br/Bioinformatica/blog/artigos/design-patterns-java-bioinformatica.html"}]}</script>
+</head>
+<body data-page="post" data-root="../../">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span class="brand-text">Portal Bioinformática<small>Webmatte Soluções Web</small></span></a>
+    <nav class="nav" aria-label="Principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html" aria-current="page">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="header-actions">
+      <form class="header-search" role="search" action="../../busca/index.html" method="get">
+        <label class="visually-hidden" for="header-q">Buscar no portal</label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="header-q" name="q" type="search" placeholder="Buscar aulas, termos…" autocomplete="off" maxlength="80">
+      </form>
+      <a class="icon-btn search-link" href="../../busca/index.html" aria-label="Buscar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro" data-theme-toggle><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <form role="search" action="../../busca/index.html" method="get" class="search-box">
+      <label class="visually-hidden" for="mobile-q">Buscar no portal</label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="mobile-q" name="q" type="search" placeholder="Buscar aulas, termos, ferramentas…" maxlength="80">
+    </form>
+    <nav aria-label="Principal (móvel)"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html" aria-current="page">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="mobile-nav-extra"><a class="chip" href="../../laboratorio/index.html">Laboratório</a><a class="chip" href="../../glossario/index.html">Glossário</a><a class="chip" href="../../certificacao/index.html">Certificação</a><a class="chip" href="../../contato/index.html">Contato</a></div>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<div class="container container--narrow">
+  <header class="article-head">
+    <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="../../index.html">Início</a></li><li><a href="../../blog/index.html">Blog</a></li><li><span aria-current="page">Aplicando Design Patterns em Java em um Sistema de Bioinformática</span></li></ol></nav>
+    <div class="card-meta mb-4"><time datetime="2026-04-09">09 de abril de 2026</time><span>· Anderson Matte Tamborim</span><span class="badge">Programação</span></div>
+    <h1>Aplicando Design Patterns em Java em um Sistema de Bioinformática</h1>
+    <p class="lead">Arquitetura de Software e Boas Práticas para Sistemas de Análise Genômica e Proteômica</p>
+    <div class="post-tags"><span class="badge">Java</span><span class="badge">Design Patterns</span><span class="badge">Arquitetura de Software</span><span class="badge">Bioinformática</span><span class="badge">Genômica</span><span class="badge">Proteômica</span><span class="badge">Clean Code</span><span class="badge">Engenharia de Software</span></div>
+  </header>
+  <article class="prose article-body"><p>A bioinformática é uma área que exige sistemas robustos, escaláveis e altamente organizados para processar grandes volumes de dados biológicos. Nesse contexto, o uso de <strong>Design Patterns</strong> (Padrões de Projeto) torna-se fundamental para garantir qualidade arquitetural, reutilização de código e facilidade de manutenção.</p><p>Este projeto demonstra a implementação prática de diversos padrões de projeto em <strong>Java</strong>, aplicados a um sistema que simula um laboratório de bioinformática responsável por realizar análises genômicas e proteômicas.</p><p>O objetivo é apresentar uma abordagem didática e aplicada, conectando teoria de engenharia de software com um domínio real: a análise de dados biológicos.</p><p><br></p><p><strong>Contexto do Sistema</strong></p><p><br></p><p>O sistema simula um ambiente de laboratório de bioinformática, onde diferentes operações são executadas como parte de um pipeline de análise científica.</p><ul><li>Sequenciamento de DNA e RNA</li><li>Alinhamento de sequências genéticas</li><li>Análise proteômica</li><li>Geração de relatórios científicos</li><li>Gerenciamento de equipamentos laboratoriais</li></ul><p>Esse cenário permite demonstrar como padrões de projeto podem ser utilizados para resolver problemas reais de arquitetura e organização de software.</p><p><br></p><p><strong>Padrões de Projeto Implementados</strong></p><p><br></p><p>O projeto cobre uma ampla variedade de padrões clássicos da engenharia de software, organizados em três categorias principais:</p><p><br></p><p><strong>1) Padrões de Criação (Creational Patterns)</strong></p><ul><li>Factory Method</li><li>Abstract Factory</li><li>Builder</li><li>Prototype</li><li>Singleton</li><li>Multiton</li><li>Object Pool</li></ul><p>Esses padrões são utilizados para controlar a criação de objetos complexos, como analisadores de sequências, equipamentos laboratoriais e protocolos experimentais.</p><p><br></p><p><strong>Exemplo prático: Factory Method</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">AnalisadorSequencias factory = new AnalisadorFactory();
+Analisador analisador = factory.criarAnalisador("FASTA");
+analisador.analisarSequencia("ATCGATCG");</pre><p><br></p><p><strong>2) Padrões Estruturais (Structural Patterns)</strong></p><ul><li>Adapter</li><li>Bridge</li><li>Composite</li><li>Decorator</li><li>Facade</li><li>Flyweight</li><li>Front Controller</li><li>Proxy</li></ul><p>Esses padrões são utilizados para organizar a estrutura do sistema e facilitar a integração entre diferentes componentes, como formatos de dados biológicos e algoritmos de análise.</p><p><br></p><p><strong>Exemplo prático: Facade</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">SistemaBioinformaticaFacade facade = new SistemaBioinformaticaFacade();
+facade.executarAnaliseCompleta(analiseGenomica);</pre><p><br></p><p><strong>3) Padrões Comportamentais (Behavioral Patterns)</strong></p><ul><li>Command</li><li>Iterator</li><li>Mediator</li><li>Observer</li><li>State</li><li>Template Method</li><li>Strategy</li><li>Visitor</li></ul><p>Esses padrões definem como os objetos interagem e como o comportamento do sistema pode ser configurado dinamicamente, por exemplo, na escolha de algoritmos de alinhamento genético.</p><p><br></p><p><strong>Exemplo prático: Strategy</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">AnaliseBioinformatica analise = new AnaliseBioinformatica();
+analise.setAlgoritmo(new AlgoritmoAlinhamentoGlobal());
+analise.executarAlinhamento("ATCG", "ATGG");</pre><p><br></p><p><strong>Benefícios do Uso de Design Patterns em Bioinformática</strong></p><p><br></p><ul><li>Flexibilidade para trocar algoritmos de análise</li><li>Reutilização de componentes científicos</li><li>Melhor organização arquitetural</li><li>Facilidade de manutenção e evolução do sistema</li><li>Escalabilidade para grandes volumes de dados</li><li>Melhoria de performance e gerenciamento de recursos</li></ul><p><br></p><p><strong>Tecnologias Utilizadas</strong></p><ul><li>Java</li><li>Maven</li><li>JUnit</li><li>Design Patterns</li><li>Arquitetura Orientada a Objetos</li><li>Git e GitHub</li></ul><p><br></p><p><strong>Como Executar o Projeto</strong></p><p><strong>1) Clonar o repositório</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">git clone https://github.com/andersonmatte/DesignPatternsJava</pre><p><strong>2) Compilar</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">mvn compile</pre><p><strong>3) Executar testes</strong></p><pre tabindex="0" class="ql-syntax" spellcheck="false">mvn test</pre><p><br></p><p><strong>Repositório do Projeto</strong></p><p><a href="https://github.com/andersonmatte/DesignPatternsJava" target="_blank" rel="noopener noreferrer">Código-fonte disponível no GitHub</a></p><p><br></p><p><strong>Conclusão</strong></p><p>Este projeto demonstra como os padrões de projeto podem ser aplicados em um domínio científico complexo como a bioinformática. Mais do que exemplos teóricos, a implementação mostra como construir sistemas modulares, escaláveis e preparados para evolução contínua.</p><p>O uso de Design Patterns em sistemas de análise genômica e proteômica contribui diretamente para a qualidade arquitetural, desempenho e sustentabilidade do software, tornando-o adequado para ambientes científicos e de pesquisa.</p></article>
+  <div class="share" aria-label="Compartilhar">
+    <strong class="small">Compartilhar:</strong>
+    <button class="btn btn--sm" type="button" data-share><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Compartilhar</button>
+    <button class="btn btn--sm" type="button" data-copy-link="https://webmatte.com.br/Bioinformatica/blog/artigos/design-patterns-java-bioinformatica.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar link</button>
+    <a class="btn btn--sm" href="https://wa.me/?text=Aplicando%20Design%20Patterns%20em%20Java%20em%20um%20Sistema%20de%20Bioinform%C3%A1tica%20%E2%80%94%20https%3A%2F%2Fwebmatte.com.br%2FBioinformatica%2Fblog%2Fartigos%2Fdesign-patterns-java-bioinformatica.html" target="_blank" rel="noopener" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a>
+    <a class="btn btn--sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwebmatte.com.br%2FBioinformatica%2Fblog%2Fartigos%2Fdesign-patterns-java-bioinformatica.html" target="_blank" rel="noopener" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a>
+  </div>
+  <section class="section" aria-labelledby="rel-t"><h2 id="rel-t">Artigos relacionados</h2><div class="grid"><article class="card card--link post-card" data-post data-category="Programação" data-search="construindo um leitor de fasta em java com biojava para análise de sequências genéticas aplicando bioinformática com dados reais do gene brca1 java biojava bioinformática genômica data science saúde análise de dados sequenciamento">
+  
+  <div class="card-meta"><time datetime="2026-03-25">25 de março de 2026</time><span class="badge">Programação</span></div>
+  <h3><a class="card-link" href="../../blog/artigos/leitor-fasta-biojava-brca1.html">Construindo um Leitor de FASTA em Java com BioJava para Análise de Sequências Genéticas</a></h3>
+  <p>Aplicando Bioinformática com Dados Reais do Gene BRCA1</p>
+  <div class="card-foot"><div class="post-tags"><span class="badge">Java</span><span class="badge">BioJava</span><span class="badge">Bioinformática</span></div></div>
+</article><article class="card card--link post-card" data-post data-category="Dados de saúde" data-search="construindo um dashboard interativo da rnds com python e dash a partir de dados abertos do ministério da saúde visualização geográfica e analítica da rede nacional de dados em saúde utilizando plotly e render python dash plotly data visualization dados abertos saúde digital rnds data science dashboard bioinformática">
+  
+  <div class="card-meta"><time datetime="2026-04-01">01 de abril de 2026</time><span class="badge">Dados de saúde</span></div>
+  <h3><a class="card-link" href="../../blog/artigos/dashboard-rnds-python-dash-dados-abertos-saude.html">Construindo um Dashboard Interativo da RNDS com Python e Dash a partir de Dados Abertos do Ministério da Saúde</a></h3>
+  <p>Visualização geográfica e analítica da Rede Nacional de Dados em Saúde utilizando Plotly e Render</p>
+  <div class="card-foot"><div class="post-tags"><span class="badge">Python</span><span class="badge">Dash</span><span class="badge">Plotly</span></div></div>
+</article><article class="card card--link post-card" data-post data-category="Dados de saúde" data-search="criando um dashboard de hospitais de alta complexidade em oncologia com r e shiny dashboards em saúde pública com dados abertos r shiny flexdashboard saúde pública data science dados abertos bioinformática">
+  
+  <div class="card-meta"><time datetime="2026-03-20">20 de março de 2026</time><span class="badge">Dados de saúde</span></div>
+  <h3><a class="card-link" href="../../blog/artigos/dashboard-oncologia-alta-complexidade-sus.html">Criando um Dashboard de Hospitais de Alta Complexidade em Oncologia com R e Shiny</a></h3>
+  <p>Dashboards em Saúde Pública com Dados Abertos</p>
+  <div class="card-foot"><div class="post-tags"><span class="badge">R</span><span class="badge">Shiny</span><span class="badge">Flexdashboard</span></div></div>
+</article></div></section>
+  <p class="mb-5"><a class="btn" href="../../blog/index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>Voltar ao blog</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span>Portal Bioinformática</span></div>
+        <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
+        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Aprender</h2>
+        <ul class="footer-list">
+          <li><a href="../../curso/index.html">Curso completo</a></li>
+          <li><a href="../../aprendizado/index.html">Meu aprendizado</a></li>
+          <li><a href="../../laboratorio/index.html">Laboratório</a></li>
+          <li><a href="../../ferramentas/index.html">Ferramentas científicas</a></li>
+          <li><a href="../../glossario/index.html">Glossário</a></li>
+          <li><a href="../../biblioteca/index.html">Biblioteca</a></li>
+          <li><a href="../../blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Portal</h2>
+        <ul class="footer-list">
+          <li><a href="../../sobre/index.html">Sobre e créditos</a></li>
+          <li><a href="../../contato/index.html">Contato</a></li>
+          <li><a href="../../certificacao/index.html">Certificação (futura)</a></li>
+          <li><a href="../../privacidade/index.html">Política de Privacidade</a></li>
+          <li><a href="../../termos/index.html">Termos de Uso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Webmatte Soluções Web</h2>
+        <address>
+          <ul class="footer-list">
+            <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
+            
+            <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
+            <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
+            <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://webmatte.com.br/" rel="noopener" target="_blank" data-external>webmatte.com.br<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
+      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+</body>
+</html>

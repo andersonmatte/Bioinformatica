@@ -1,0 +1,58 @@
+<h2 id="mapa">Onde cada formato aparece</h2>
+<ul class="flow" aria-label="Formatos ao longo de uma análise"><li>FASTQ (leituras)</li><li>SAM/BAM (alinhamentos)</li><li>VCF (variantes)</li><li>BED/GFF/GTF (anotações e regiões)</li></ul>
+<p>Formatos de texto simples dominam a Bioinformática porque são fáceis de inspecionar e processar em qualquer linguagem. Conhecer suas regras evita erros silenciosos, como trocar coordenadas ou ler qualidade com a codificação errada.</p>
+
+<h2 id="fasta">FASTA</h2>
+<p>Criado para o programa de mesmo nome (Pearson e Lipman), o FASTA é o formato mais simples para sequências de nucleotídeos ou proteínas:</p>
+<ul>
+  <li>cada registro começa com uma linha de <strong>cabeçalho</strong> iniciada por <code>&gt;</code>, seguida de um identificador e, opcionalmente, de uma descrição;</li>
+  <li>as linhas seguintes contêm a <strong>sequência</strong>, frequentemente quebrada em 60 a 80 caracteres por linha;</li>
+  <li>um arquivo pode ter vários registros (<em>multi-FASTA</em>).</li>
+</ul>
+<pre><code>&gt;NM_000001.1 gene sintético exemplo
+ATGGCGTACGTTAGCCATCGGATTAGGCCATAACGTACGGATCC
+GGTACCTTAAGCTAGCATGCAAGCTTGGCACTGGCCGTCGTTTT
+&gt;proteina_exemplo
+MKTAYIAKQRQISFVKSHFSRQ</code></pre>
+<p>Letras aceitas seguem o código IUPAC: além de A, C, G, T/U, há códigos de ambiguidade como <strong>N</strong> (qualquer base), <strong>R</strong> (A ou G) e <strong>Y</strong> (C ou T). Extensões comuns: <code>.fa</code>, <code>.fasta</code>, <code>.fna</code>, <code>.faa</code>.</p>
+
+<h2 id="fastq">FASTQ</h2>
+<p>O FASTQ, padrão para leituras de sequenciadores, tem <strong>quatro linhas por registro</strong>:</p>
+<pre><code>@read_001 1:N:0:ATCACG
+GATTACAGGCTTAACGGATCCATGCAAGTCCGTAGCTTAA
++
+IIIIIHHHHHGGGGGFFFFFEEEEEDDDDDCCCCC55555</code></pre>
+<ol>
+  <li><code>@</code> seguido do identificador da leitura;</li>
+  <li>a sequência;</li>
+  <li><code>+</code> (opcionalmente repetindo o identificador);</li>
+  <li>a <strong>qualidade</strong>, um caractere por base.</li>
+</ol>
+<p>Em sequenciamento <strong>paired-end</strong>, cada fragmento gera duas leituras (de cada extremidade), normalmente em dois arquivos (<code>_R1</code> e <code>_R2</code>) com registros na mesma ordem.</p>
+
+<h2 id="phred">Escores de qualidade Phred</h2>
+<p>O escore <strong>Phred</strong> expressa a probabilidade <em>P</em> de a base estar errada:</p>
+<p><strong>Q = −10 · log<sub>10</sub>(P)</strong> &nbsp;⇔&nbsp; <strong>P = 10<sup>−Q/10</sup></strong></p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Escore Phred e acurácia</caption>
+  <thead><tr><th>Q</th><th>Probabilidade de erro</th><th>Acurácia</th></tr></thead>
+  <tbody>
+    <tr><td>10</td><td>1 em 10</td><td>90%</td></tr>
+    <tr><td>20</td><td>1 em 100</td><td>99%</td></tr>
+    <tr><td>30</td><td>1 em 1.000</td><td>99,9%</td></tr>
+    <tr><td>40</td><td>1 em 10.000</td><td>99,99%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>No FASTQ, Q é codificado como caractere ASCII. A codificação atual, usada pelos instrumentos Illumina desde a versão 1.8 do software, é a <strong>Phred+33</strong>: <code>Q = código ASCII − 33</code>. Assim, <code>!</code> (33) é Q0, <code>+</code> (43) é Q10, <code>5</code> (53) é Q20, <code>?</code> (63) é Q30 e <code>I</code> (73) é Q40. Arquivos antigos podem usar Phred+64, e confundir as duas codificações distorce toda a análise.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Decodificando a qualidade</span>
+  <pre><code>@leitura_sintetica
+ACGTAC
++
+II?5+!</code></pre>
+  <p>I → 73 − 33 = Q40; ? → Q30; 5 → Q20; + → Q10; ! → Q0. A última base (Q0) não é confiável e a penúltima (Q10) tem 10% de chance de erro: são candidatas a corte. Confira com o <a href="{{root}}laboratorio/index.html#fastq">leitor de qualidade FASTQ</a> e valide arquivos com o <a href="{{root}}laboratorio/index.html#fasta">validador FASTA</a>.</p>
+</div>

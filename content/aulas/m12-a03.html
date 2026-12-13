@@ -1,0 +1,51 @@
+<h2 id="deep-learning">Aprendizado profundo em genômica</h2>
+<p>Redes neurais profundas aprendem representações diretamente de dados brutos, como sequências de DNA ou imagens de leituras alinhadas. Arquiteturas comuns:</p>
+<ul>
+  <li><strong>Redes convolucionais (CNNs):</strong> detectam motivos locais em sequências, como sítios de ligação de fatores de transcrição.</li>
+  <li><strong>Redes recorrentes e transformers:</strong> capturam dependências de longo alcance; transformers também são a base de modelos de linguagem de proteínas e de DNA.</li>
+  <li><strong>Redes em grafos:</strong> modelam interações entre moléculas e estruturas.</li>
+</ul>
+
+<h2 id="aplicacoes">Aplicações</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Área</th><th>Exemplo</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td>Chamada de variantes</td><td>DeepVariant</td><td>Classifica genótipos a partir de representações das leituras</td></tr>
+    <tr><td>Estrutura de proteínas</td><td>AlphaFold, RoseTTAFold</td><td>Prevê estruturas 3D a partir da sequência</td></tr>
+    <tr><td>Splicing</td><td>SpliceAI</td><td>Prevê o efeito de variantes sobre o splicing a partir da sequência</td></tr>
+    <tr><td>Regulação</td><td>Modelos sequência → função (ex.: DeepSEA, Enformer)</td><td>Preveem acessibilidade da cromatina e expressão a partir do DNA</td></tr>
+    <tr><td>Efeito de variantes missense</td><td>Preditores baseados em modelos de linguagem e estrutura</td><td>Estimam patogenicidade de substituições</td></tr>
+    <tr><td>Single-cell</td><td>scVI e afins</td><td>Integração e representação de dados de células</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Grandes modelos de linguagem também são usados para buscar literatura e escrever código. Eles podem gerar referências inexistentes e afirmações incorretas com aparência convincente: toda saída deve ser verificada nas fontes originais.</p>
+
+<h2 id="limitacoes">Limitações</h2>
+<ul>
+  <li><strong>Generalização fora da distribuição:</strong> modelos falham em dados diferentes dos de treino (outro sequenciador, tecido, população ou laboratório).</li>
+  <li><strong>Viés de dados:</strong> bases genômicas são majoritariamente de ancestralidade europeia; modelos podem funcionar pior para outras populações, inclusive a brasileira, miscigenada.</li>
+  <li><strong>Rótulos imperfeitos:</strong> se os rótulos de treino têm erros (ex.: classificações de variantes desatualizadas), o modelo os aprende.</li>
+  <li><strong>Circularidade:</strong> avaliar um preditor com variantes que já foram usadas para treiná-lo, ou classificadas com a ajuda de preditores semelhantes, superestima o desempenho.</li>
+  <li><strong>Explicabilidade:</strong> modelos complexos são difíceis de interpretar; métodos de atribuição (como SHAP ou mapas de saliência) ajudam, mas também têm limites.</li>
+  <li><strong>Correlação não é causalidade:</strong> um atributo preditivo não é necessariamente um mecanismo biológico.</li>
+</ul>
+
+<h2 id="responsabilidade">Responsabilidade científica</h2>
+<ul class="check-list">
+  <li>Documentar dados, pré-processamento, modelo, hiperparâmetros e avaliação (recomendações como DOME).</li>
+  <li>Compartilhar código e, quando ético e legal, dados e modelos treinados.</li>
+  <li>Avaliar em coortes externas e em subgrupos populacionais.</li>
+  <li>Comparar com <em>baselines</em> simples: um modelo complexo deve superar métodos estabelecidos.</li>
+  <li>Proteger dados pessoais: dados genéticos são sensíveis pela LGPD e exigem base legal, segurança e minimização.</li>
+  <li>Comunicar incertezas e limitações; não apresentar predições como diagnósticos.</li>
+  <li>Em saúde, seguir validação clínica e regulamentação antes do uso assistencial.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Revisão crítica de um resultado (cenário hipotético)</span>
+  <p>Um artigo relata AUC = 0,98 para prever uma doença a partir de dados de microbioma, com amostras de dois hospitais: casos do hospital A e controles do hospital B.</p>
+  <p><strong>Pergunta-chave:</strong> o modelo aprendeu a doença ou o hospital? Diferenças de coleta, extração e sequenciamento entre os centros podem separar os grupos perfeitamente. Uma avaliação confiável exigiria casos e controles em ambos os centros, divisão por centro na validação e teste em uma coorte independente.</p>
+</div>

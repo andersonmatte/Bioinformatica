@@ -1,0 +1,98 @@
+{
+  "id": "m07",
+  "number": 7,
+  "slug": "variant-calling",
+  "title": "Variant Calling",
+  "level": 2,
+  "icon": "variant",
+  "summary": "Variantes genéticas (SNPs, indels e estruturais), identificação de variantes a partir de leituras alinhadas, anotação, interpretação e limitações.",
+  "objectives": [
+    "Classificar variantes e relacioná-las aos formatos VCF.",
+    "Explicar como algoritmos distinguem variantes reais de erros.",
+    "Aplicar filtros de qualidade e anotar variantes.",
+    "Reconhecer limitações técnicas e cuidados na interpretação clínica."
+  ],
+  "lessons": [
+    {
+      "id": "m07-a01",
+      "slug": "variantes-geneticas-snps-e-indels",
+      "title": "Variantes genéticas: SNPs, indels e variantes estruturais",
+      "minutes": 14,
+      "objectives": [
+        "Diferenciar SNV, SNP, indel, CNV e variante estrutural.",
+        "Diferenciar variantes germinativas e somáticas na análise.",
+        "Reconhecer bancos de variantes populacionais e clínicas."
+      ],
+      "keyConcepts": ["SNV", "SNP", "Indel", "CNV", "Variante estrutural", "Frequência alélica", "dbSNP", "gnomAD", "ClinVar"],
+      "summary": "Variantes vão de trocas de uma base (SNVs; SNPs quando comuns na população) a pequenas inserções e deleções (indels) e variantes estruturais e de número de cópias. Bancos como dbSNP, gnomAD e ClinVar registram variantes conhecidas, frequências populacionais e interpretações clínicas submetidas.",
+      "glossary": ["snp", "indel", "variante", "cnv", "frequencia-alelica"],
+      "references": [
+        { "text": "The 1000 Genomes Project Consortium. A global reference for human genetic variation. Nature, 526: 68–74, 2015.", "url": "https://doi.org/10.1038/nature15393" },
+        { "text": "Karczewski KJ et al. The mutational constraint spectrum quantified from variation in 141,456 humans. Nature, 581: 434–443, 2020.", "url": "https://doi.org/10.1038/s41586-020-2308-7" },
+        { "text": "Landrum MJ et al. ClinVar: improving access to variant interpretations and supporting evidence. Nucleic Acids Research, 46(D1): D1062–D1067, 2018.", "url": "https://doi.org/10.1093/nar/gkx1153" },
+        { "text": "Sherry ST et al. dbSNP: the NCBI database of genetic variation. Nucleic Acids Research, 29(1): 308–311, 2001.", "url": "https://doi.org/10.1093/nar/29.1.308" }
+      ],
+      "exercises": [
+        { "id": "m07-a01-e1", "type": "mc", "prompt": "Qual banco reúne frequências de variantes em grandes populações humanas, útil para filtrar variantes comuns?", "options": ["gnomAD", "PDB", "KEGG", "SRA"], "answer": 0, "explanation": "O gnomAD agrega dados de exomas e genomas de dezenas de milhares de pessoas e informa a frequência de cada variante por população." },
+        { "id": "m07-a01-e2", "type": "tf", "prompt": "Uma variante somática em um tumor pode estar presente em apenas uma fração das células da amostra.", "answer": true, "explanation": "Verdadeiro. Por isso variantes somáticas podem ter frequência alélica baixa, exigindo maior profundidade e métodos específicos." }
+      ]
+    },
+    {
+      "id": "m07-a02",
+      "slug": "identificacao-de-variantes",
+      "title": "Identificação de variantes",
+      "minutes": 16,
+      "objectives": [
+        "Explicar o raciocínio probabilístico da chamada de variantes.",
+        "Comparar GATK HaplotypeCaller, bcftools, FreeBayes e DeepVariant.",
+        "Aplicar filtros de qualidade a um VCF."
+      ],
+      "keyConcepts": ["Verossimilhança do genótipo", "Pileup", "Haplótipo", "GATK", "DeepVariant", "Filtragem", "gVCF"],
+      "summary": "A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK HaplotypeCaller e FreeBayes usam modelos probabilísticos e reconstrução local de haplótipos; bcftools usa um modelo baseado em pileup; o DeepVariant usa redes neurais. Depois, filtros de qualidade separam chamadas confiáveis de artefatos.",
+      "glossary": ["variant-calling", "genotipo", "gatk", "vcf"],
+      "references": [
+        { "text": "McKenna A et al. The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. Genome Research, 20(9): 1297–1303, 2010.", "url": "https://doi.org/10.1101/gr.107524.110" },
+        { "text": "Poplin R et al. A universal SNP and small-indel variant caller using deep neural networks. Nature Biotechnology, 36(10): 983–987, 2018.", "url": "https://doi.org/10.1038/nbt.4235" },
+        { "text": "Garrison E, Marth G. Haplotype-based variant detection from short-read sequencing. arXiv:1207.3907, 2012.", "url": "https://arxiv.org/abs/1207.3907" },
+        { "text": "GATK — Best Practices Workflows (documentação oficial, Broad Institute).", "url": "https://gatk.broadinstitute.org/hc/en-us/sections/360007226651-Best-Practices-Workflows" }
+      ],
+      "exercises": [
+        { "id": "m07-a02-e1", "type": "mc", "prompt": "Numa posição com 40 leituras, 21 mostram G (referência) e 19 mostram A, todas com alta qualidade. Qual genótipo é mais provável?", "options": ["0/0 (homozigoto de referência)", "0/1 (heterozigoto)", "1/1 (homozigoto alternativo)", "Impossível estimar"], "answer": 1, "explanation": "Uma proporção próxima de 50% de leituras com o alelo alternativo, com boa qualidade, é o padrão esperado para um heterozigoto em amostra diploide." },
+        { "id": "m07-a02-e2", "type": "tf", "prompt": "O DeepVariant usa uma rede neural que analisa representações das leituras alinhadas para classificar genótipos.", "answer": true, "explanation": "Verdadeiro. O DeepVariant transforma as leituras em torno de cada candidato em tensores semelhantes a imagens e usa uma rede neural convolucional para classificar o genótipo." }
+      ]
+    },
+    {
+      "id": "m07-a03",
+      "slug": "anotacao-interpretacao-e-limitacoes",
+      "title": "Anotação, interpretação e limitações",
+      "minutes": 16,
+      "objectives": [
+        "Anotar variantes com consequência, frequência e informações clínicas.",
+        "Aplicar uma estratégia de filtragem para priorizar variantes.",
+        "Reconhecer limitações técnicas e éticas da interpretação."
+      ],
+      "keyConcepts": ["Anotação funcional", "VEP", "SnpEff", "ANNOVAR", "Consequência", "ACMG/AMP", "Variante de significado incerto (VUS)"],
+      "summary": "Anotar uma variante é acrescentar o gene e o transcrito afetados, a consequência prevista, a frequência populacional, preditores de impacto e registros clínicos. A priorização combina esses dados. A interpretação clínica segue diretrizes como ACMG/AMP e reconhece limitações: regiões difíceis, variantes estruturais, sub-representação de populações e variantes de significado incerto.",
+      "glossary": ["anotacao", "vus", "variante", "sift", "polyphen"],
+      "references": [
+        { "text": "McLaren W et al. The Ensembl Variant Effect Predictor. Genome Biology, 17: 122, 2016.", "url": "https://doi.org/10.1186/s13059-016-0974-4" },
+        { "text": "Cingolani P et al. A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff. Fly, 6(2): 80–92, 2012.", "url": "https://doi.org/10.4161/fly.19695" },
+        { "text": "Wang K, Li M, Hakonarson H. ANNOVAR: functional annotation of genetic variants from high-throughput sequencing data. Nucleic Acids Research, 38(16): e164, 2010.", "url": "https://doi.org/10.1093/nar/gkq603" },
+        { "text": "Richards S et al. Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology. Genetics in Medicine, 17(5): 405–424, 2015.", "url": "https://doi.org/10.1038/gim.2015.30" },
+        { "text": "Popejoy AB, Fullerton SM. Genomics is failing on diversity. Nature, 538: 161–164, 2016.", "url": "https://doi.org/10.1038/538161a" }
+      ],
+      "exercises": [
+        { "id": "m07-a03-e1", "type": "mc", "prompt": "Ao investigar uma doença rara e grave, por que se filtram variantes com alta frequência na população?", "options": ["Porque variantes comuns nunca afetam proteínas", "Porque uma variante frequente na população dificilmente explica uma doença rara e grave", "Porque bancos populacionais têm erros", "Para aumentar o número de candidatas"], "answer": 1, "explanation": "Se a variante fosse causa de uma doença rara e grave, não seria comum em pessoas sem a doença. O limiar exato depende do modo de herança e da prevalência." },
+        { "id": "m07-a03-e2", "type": "tf", "prompt": "VUS significa variante de significado incerto, ou seja, sem evidência suficiente para classificá-la como patogênica ou benigna.", "answer": true, "explanation": "Verdadeiro. VUS não deve orientar condutas clínicas por si só e pode ser reclassificada com novas evidências." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m07-q1", "type": "mc", "prompt": "Qual é a entrada típica de um chamador de variantes como o GATK HaplotypeCaller?", "options": ["Arquivos FASTQ brutos", "Arquivo BAM/CRAM de leituras alinhadas e genoma de referência", "Arquivo GTF", "Matriz de contagens"], "answer": 1, "explanation": "Chamadores de variantes analisam leituras já alinhadas à referência e produzem um VCF." },
+    { "id": "m07-q2", "type": "mc", "prompt": "Qual é a diferença entre SNV e SNP?", "options": ["Não há diferença de natureza; SNP costuma designar SNVs comuns na população", "SNP é uma inserção e SNV uma deleção", "SNV ocorre só em RNA", "SNP é sempre patogênico"], "answer": 0, "explanation": "Ambos são trocas de um nucleotídeo; 'SNP' tradicionalmente se refere a variantes comuns (polimorfismos)." },
+    { "id": "m07-q3", "type": "tf", "prompt": "Leituras curtas têm dificuldade para detectar variantes estruturais grandes e variantes em regiões repetitivas.", "answer": true, "explanation": "Verdadeiro. Leituras curtas não atravessam grandes rearranjos ou repetições; leituras longas e métodos específicos ajudam." },
+    { "id": "m07-q4", "type": "mc", "prompt": "Qual ferramenta é usada para anotar a consequência de variantes em genes e transcritos?", "options": ["Ensembl VEP", "FastQC", "STAR", "Cytoscape"], "answer": 0, "explanation": "O VEP anota consequência (missense, frameshift etc.), frequências, preditores e outras informações." },
+    { "id": "m07-q5", "type": "mc", "prompt": "Uma variante tem QUAL baixa, profundidade 4 e apenas 1 leitura com o alelo alternativo. A melhor conduta é:", "options": ["Reportá-la como confirmada", "Considerá-la de baixa confiança e, se relevante, confirmar por outro método", "Ignorar todas as variantes da amostra", "Aumentar artificialmente o QUAL"], "answer": 1, "explanation": "Pouca evidência pode refletir erro de sequenciamento; variantes relevantes de baixa confiança devem ser confirmadas, por exemplo por Sanger." },
+    { "id": "m07-q6", "type": "tf", "prompt": "A sub-representação de algumas populações nos bancos genômicos pode dificultar a interpretação de variantes em pessoas dessas populações.", "answer": true, "explanation": "Verdadeiro. Sem dados de frequência adequados, variantes comuns em uma população podem parecer raras e ser superestimadas." }
+  ]
+}

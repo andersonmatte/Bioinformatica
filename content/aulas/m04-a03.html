@@ -1,0 +1,58 @@
+<h2 id="coordenadas">Antes de tudo: sistemas de coordenadas</h2>
+<p>Formatos genômicos usam duas convenções:</p>
+<ul>
+  <li><strong>1-based, fechado</strong> (VCF, GFF/GTF, SAM): a primeira base é a posição 1 e o intervalo inclui início e fim.</li>
+  <li><strong>0-based, semiaberto</strong> (BED, e também o formato interno de BAM): a primeira base é 0 e o fim não está incluído.</li>
+</ul>
+<p>A região formada pelas bases 1 a 100 é escrita como <code>chr1 0 100</code> em BED e como <code>chr1:1-100</code> na notação 1-based. Para converter de BED para 1-based, <strong>some 1 ao início</strong> e mantenha o fim.</p>
+
+<h2 id="vcf">VCF — Variant Call Format</h2>
+<p>O VCF armazena variantes. Linhas iniciadas por <code>##</code> são metadados (incluindo definições de campos INFO e FORMAT e a referência usada); a linha <code>#CHROM</code> é o cabeçalho de colunas.</p>
+<pre><code>##fileformat=VCFv4.3
+##reference=GRCh38
+##INFO=&lt;ID=DP,Number=1,Type=Integer,Description="Profundidade total"&gt;
+##FORMAT=&lt;ID=GT,Number=1,Type=String,Description="Genótipo"&gt;
+#CHROM  POS    ID         REF  ALT  QUAL  FILTER  INFO   FORMAT  AMOSTRA1
+chr1    12345  rs0000001  G    A    99    PASS    DP=42  GT:DP   0/1:42
+chr2    67890  .          CTT  C    57    PASS    DP=30  GT:DP   1/1:30</code></pre>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Colunas fixas do VCF</caption>
+  <thead><tr><th>Coluna</th><th>Conteúdo</th></tr></thead>
+  <tbody>
+    <tr><td>CHROM, POS</td><td>Cromossomo e posição (1-based)</td></tr>
+    <tr><td>ID</td><td>Identificador (ex.: dbSNP rs) ou <code>.</code></td></tr>
+    <tr><td>REF, ALT</td><td>Alelo de referência e alelo(s) alternativo(s)</td></tr>
+    <tr><td>QUAL</td><td>Qualidade da chamada (escala Phred)</td></tr>
+    <tr><td>FILTER</td><td><code>PASS</code> ou o nome do filtro em que a variante falhou</td></tr>
+    <tr><td>INFO</td><td>Informações da variante (ex.: DP, AF)</td></tr>
+    <tr><td>FORMAT + amostras</td><td>Campos por amostra, como GT (genótipo), DP, AD, GQ</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Genótipo (GT):</strong> <code>0</code> = REF, <code>1</code> = primeiro ALT. Em diploides: <code>0/0</code> homozigoto de referência, <code>0/1</code> heterozigoto, <code>1/1</code> homozigoto alternativo; <code>|</code> em vez de <code>/</code> indica genótipo com fase conhecida. Na segunda linha do exemplo, <code>CTT → C</code> é uma deleção de duas bases: em indels, o VCF inclui a base anterior ao evento como âncora.</p>
+
+<h2 id="bed">BED</h2>
+<p>O BED descreve intervalos genômicos — regiões-alvo de um exoma, picos de ChIP-Seq, regiões filtradas. Três colunas são obrigatórias (cromossomo, início, fim); outras são opcionais (nome, escore, fita…).</p>
+<pre><code>chr7	117480024	117668665	CFTR	0	+
+chr17	43044294	43125483	BRCA1	0	-</code></pre>
+<p class="small muted">Coordenadas aproximadas dos genes no GRCh38, apenas para ilustração.</p>
+<p>Ferramentas como <strong>BEDTools</strong> fazem operações de intervalos: interseção, união, cobertura e vizinhança.</p>
+
+<h2 id="gff-gtf">GFF3 e GTF</h2>
+<p>Ambos descrevem <strong>anotações</strong> em nove colunas: sequência, fonte, tipo (gene, mRNA, exon, CDS…), início, fim (1-based), escore, fita, fase (para CDS) e atributos. A principal diferença está na coluna 9:</p>
+<pre><code># GFF3 — atributos chave=valor; hierarquia por ID/Parent
+chr1  RefSeq  gene  11874  14409  .  +  .  ID=gene1;Name=EXEMPLO
+chr1  RefSeq  mRNA  11874  14409  .  +  .  ID=tx1;Parent=gene1
+chr1  RefSeq  exon  11874  12227  .  +  .  Parent=tx1
+
+# GTF — atributos chave "valor"; exige gene_id e transcript_id
+chr1  HAVANA  exon  11874  12227  .  +  .  gene_id "G1"; transcript_id "T1";</code></pre>
+<p>O GTF é muito usado em RNA-Seq (por exemplo, por STAR e featureCounts) para atribuir leituras a genes. Use sempre uma anotação compatível com a mesma versão do genoma do alinhamento.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Interpretando uma linha</span>
+  <p>VCF: <code>chr1 12345 rs0000001 G A 99 PASS DP=42 GT:DP 0/1:42</code></p>
+  <p>Na posição 12.345 do cromossomo 1 (1-based), a referência tem G e foi observado A. A amostra é <strong>heterozigota</strong> (0/1), com 42 leituras cobrindo a posição, e a variante passou nos filtros. Em BED, essa mesma base seria descrita como <code>chr1 12344 12345</code>. Pratique na <a href="{{root}}laboratorio/index.html#atividade-variantes">atividade de variantes</a> do Laboratório.</p>
+</div>

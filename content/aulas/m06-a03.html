@@ -1,0 +1,54 @@
+<h2 id="por-que-automatizar">Por que automatizar</h2>
+<p>Executar comandos manualmente para dezenas de amostras é lento e sujeito a erros (pular uma etapa, usar o arquivo errado, esquecer um parâmetro). Scripts sequenciais ajudam, mas não sabem o que já foi feito nem paralelizam bem. <strong>Gerenciadores de workflow</strong> resolvem isso: descrevem regras com entradas e saídas, deduzem a ordem de execução, executam em paralelo e refazem apenas o que mudou.</p>
+
+<h2 id="snakemake">Snakemake</h2>
+<p>Baseado em Python, o Snakemake descreve regras que produzem arquivos de saída a partir de entradas:</p>
+<pre><code>SAMPLES = ["S01", "S02", "S03"]
+
+rule all:
+    input: expand("results/qc/{s}_R1_fastqc.html", s=SAMPLES)
+
+rule fastqc:
+    input:  "data/raw/{s}_R1.fastq.gz"
+    output: "results/qc/{s}_R1_fastqc.html"
+    conda:  "envs/qc.yaml"
+    shell:  "fastqc {input} -o results/qc/"</code></pre>
+<p>O comando <code>snakemake --use-conda --cores 8</code> constrói o grafo de dependências e executa o necessário.</p>
+
+<h2 id="nextflow">Nextflow e nf-core</h2>
+<p>O <strong>Nextflow</strong> organiza o pipeline em <em>processos</em> conectados por <em>canais</em> de dados e executa localmente, em clusters ou na nuvem. A comunidade <strong>nf-core</strong> mantém pipelines revisados, versionados e documentados — como <code>nf-core/rnaseq</code> e <code>nf-core/sarek</code> (variantes) —, executáveis com containers.</p>
+<pre><code>nextflow run nf-core/rnaseq -r &lt;versão&gt; -profile docker \
+  --input amostras.csv --genome GRCh38 --outdir resultados/</code></pre>
+<p>Fixar a versão do pipeline (<code>-r</code>) é essencial: sem ela, a execução usa a versão mais recente disponível, que pode mudar.</p>
+
+<h2 id="ambientes">Ambientes e containers</h2>
+<ul>
+  <li><strong>Conda / Bioconda:</strong> o canal Bioconda distribui milhares de ferramentas de Bioinformática; um arquivo <code>environment.yml</code> fixa versões.</li>
+  <li><strong>Containers (Docker, Apptainer/Singularity):</strong> empacotam o software com o sistema e as bibliotecas. O Apptainer é comum em clusters de alto desempenho, onde o Docker costuma não ser permitido.</li>
+  <li><strong>Plataformas web como o Galaxy</strong> oferecem workflows reproduzíveis por interface gráfica, registrando ferramentas, versões e parâmetros.</li>
+</ul>
+
+<h2 id="reprodutibilidade">Lista de verificação de reprodutibilidade</h2>
+<ul class="check-list">
+  <li>Código e configuração em controle de versão (Git), com <em>commits</em> descritivos.</li>
+  <li>Versões de todas as ferramentas registradas (ambiente ou container).</li>
+  <li>Genoma de referência e anotação com versão e origem (ex.: GRCh38, Ensembl release N).</li>
+  <li>Parâmetros em arquivos de configuração, não “escondidos” em comandos manuais.</li>
+  <li>Sementes aleatórias fixadas quando a análise tiver componentes estocásticos.</li>
+  <li>Logs de execução e relatórios (ex.: MultiQC) preservados com os resultados.</li>
+  <li>Dados depositados em repositórios públicos quando possível (SRA/ENA, GEO), respeitando ética e privacidade.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Fixando um ambiente</span>
+<pre><code># envs/qc.yaml
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastqc=0.12.1
+  - multiqc=1.21
+  - cutadapt=4.9</code></pre>
+  <p>Versões ilustrativas: escolha as versões disponíveis e testadas no momento do seu projeto e registre-as. Com o ambiente fixado, outra pessoa consegue recriar exatamente o mesmo conjunto de ferramentas.</p>
+</div>

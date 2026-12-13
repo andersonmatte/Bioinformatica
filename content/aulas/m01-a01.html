@@ -1,0 +1,49 @@
+<h2 id="definicao">Definição</h2>
+<p><strong>Bioinformática</strong> é a área do conhecimento que desenvolve e aplica métodos computacionais, matemáticos e estatísticos para <strong>armazenar, organizar, analisar e interpretar dados biológicos</strong>. Ela surgiu quando a biologia passou a produzir informação — sequências de DNA, RNA e proteínas, estruturas tridimensionais, medidas de expressão gênica — em volume e complexidade impossíveis de tratar manualmente.</p>
+<p>Em textos científicos, é comum encontrar também o termo <strong>Biologia Computacional</strong>. Não há uma fronteira rígida, mas uma distinção frequente é:</p>
+<ul>
+  <li><strong>Bioinformática</strong>: ênfase na construção de ferramentas, bancos de dados e fluxos de análise (por exemplo, um alinhador de sequências ou um banco de variantes).</li>
+  <li><strong>Biologia Computacional</strong>: ênfase em usar modelos computacionais para responder perguntas biológicas (por exemplo, inferir a história evolutiva de uma família de genes).</li>
+</ul>
+<p>Na prática, as duas atividades se sobrepõem e um mesmo profissional costuma transitar entre elas.</p>
+
+<h2 id="tres-pilares">Os três pilares: biologia, computação e estatística</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Contribuição de cada disciplina</caption>
+  <thead><tr><th>Pilar</th><th>Pergunta que responde</th><th>Exemplos</th></tr></thead>
+  <tbody>
+    <tr><td>Biologia</td><td>O que queremos saber e o que faz sentido biologicamente?</td><td>Dogma central, estrutura de genes, evolução, fisiologia</td></tr>
+    <tr><td>Computação</td><td>Como armazenar, processar e consultar os dados com eficiência?</td><td>Algoritmos de alinhamento, bancos de dados, programação em Python/R, pipelines</td></tr>
+    <tr><td>Estatística</td><td>Quanto podemos confiar na conclusão?</td><td>Testes de hipótese, correção para múltiplos testes, modelos probabilísticos</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Um bom resultado bioinformático depende dos três: um algoritmo correto aplicado a uma pergunta mal formulada, ou uma diferença “visível” sem análise estatística, levam a conclusões frágeis.</p>
+
+<h2 id="tipos-de-dados">Tipos de dados biológicos</h2>
+<ul>
+  <li><strong>Sequências</strong>: cadeias de nucleotídeos (A, C, G, T/U) ou de aminoácidos (20 letras padrão).</li>
+  <li><strong>Leituras de sequenciamento</strong> (<em>reads</em>): fragmentos produzidos pelos sequenciadores, acompanhados de valores de qualidade.</li>
+  <li><strong>Variantes</strong>: diferenças entre um genoma analisado e um genoma de referência.</li>
+  <li><strong>Expressão gênica</strong>: contagens de transcritos por gene e por amostra.</li>
+  <li><strong>Estruturas</strong>: coordenadas atômicas de proteínas e ácidos nucleicos.</li>
+  <li><strong>Anotações</strong>: posição de genes, éxons, regiões regulatórias e suas funções conhecidas.</li>
+  <li><strong>Metadados</strong>: informações sobre a amostra, o experimento e o protocolo — essenciais para reutilizar os dados.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Da pergunta à resposta</span>
+  <p><strong>Pergunta biológica:</strong> uma sequência de DNA isolada de uma amostra ambiental pertence a qual organismo?</p>
+  <ol>
+    <li>A sequência é registrada em formato FASTA.</li>
+    <li>Uma busca por similaridade (BLAST) compara a sequência com milhões de sequências depositadas em bancos públicos.</li>
+    <li>Os resultados são interpretados com métricas estatísticas, como o <em>E-value</em>, que estima quantos alinhamentos tão bons seriam esperados por acaso.</li>
+    <li>A conclusão é registrada com a versão do banco e os parâmetros usados, para que outra pessoa possa reproduzi-la.</li>
+  </ol>
+</div>
+<p>Você poderá praticar etapas desse fluxo no <a href="{{root}}laboratorio/">Laboratório</a> e estudá-las em detalhe nos módulos 03 e 04.</p>
+
+<h2 id="reprodutibilidade">Reprodutibilidade desde o início</h2>
+<p>Como as análises são computacionais, elas podem — e devem — ser reproduzíveis: registrar versões de software, parâmetros, bancos de dados e sementes aleatórias permite que outra pessoa chegue ao mesmo resultado. Esse princípio será aprofundado no Módulo 06, sobre pipelines.</p>

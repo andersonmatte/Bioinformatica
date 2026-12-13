@@ -1,0 +1,50 @@
+<h2 id="fluxo">Fluxo de análise</h2>
+<ul class="flow" aria-label="Etapas"><li>Matriz filtrada</li><li>Normalização</li><li>Genes altamente variáveis</li><li>PCA</li><li>Grafo de vizinhos</li><li>Agrupamento</li><li>UMAP</li><li>Genes marcadores</li><li>Anotação</li></ul>
+<p>Os dois ecossistemas mais usados são o <strong>Seurat</strong> (R) e o <strong>Scanpy</strong> (Python), que implementam essas etapas com funções padronizadas.</p>
+
+<h2 id="normalizacao">Normalização e genes variáveis</h2>
+<ul>
+  <li><strong>Normalização:</strong> células diferem no número total de moléculas capturadas. Abordagens comuns: normalização pelo total seguida de transformação logarítmica, ou modelos como o SCTransform.</li>
+  <li><strong>Genes altamente variáveis:</strong> seleciona-se um subconjunto (frequentemente da ordem de milhares) dos genes que mais variam entre células, concentrando a análise na informação biológica.</li>
+  <li><strong>PCA:</strong> reduz milhares de genes a algumas dezenas de componentes principais, que resumem a maior parte da variação.</li>
+</ul>
+
+<h2 id="agrupamento">Agrupamento e visualização</h2>
+<p>Constrói-se um <strong>grafo de k vizinhos mais próximos</strong> no espaço da PCA e aplica-se um algoritmo de detecção de comunidades — <strong>Leiden</strong> (aprimoramento do Louvain). O parâmetro de <strong>resolução</strong> controla quantos clusters surgem: não há um número “correto” absoluto.</p>
+<p>Para visualizar, usam-se <strong>UMAP</strong> ou <strong>t-SNE</strong>, que projetam as células em duas dimensões preservando vizinhanças locais.</p>
+<div class="callout callout--warning">
+  <span class="callout-title">Cuidado com o UMAP</span>
+  <p>Distâncias entre clusters distantes, tamanhos de clusters e espaços vazios no UMAP não têm interpretação quantitativa direta. Use o gráfico para explorar e comunicar, não como prova de diferenças.</p>
+</div>
+
+<h2 id="anotacao">Anotação de tipos celulares</h2>
+<ol>
+  <li><strong>Genes marcadores:</strong> testes de expressão diferencial entre um cluster e os demais revelam genes característicos.</li>
+  <li><strong>Conhecimento prévio:</strong> comparar com marcadores conhecidos. Exemplos em sangue humano: <em>CD3E</em> (células T), <em>MS4A1</em> (células B), <em>CD14</em> e <em>LYZ</em> (monócitos), <em>NKG7</em> e <em>GNLY</em> (células NK).</li>
+  <li><strong>Referências:</strong> transferir rótulos a partir de atlas anotados (SingleR, Azimuth, CellTypist), como os produzidos pelo Human Cell Atlas.</li>
+</ol>
+
+<h2 id="alem">Além dos clusters</h2>
+<ul>
+  <li><strong>Integração de amostras</strong> e correção de lote: Harmony, scVI, integração do Seurat — sem apagar diferenças biológicas reais.</li>
+  <li><strong>Trajetórias e pseudotempo:</strong> ordenar células ao longo de processos contínuos, como diferenciação (Monocle, Slingshot, PAGA); RNA velocity estima a direção das mudanças.</li>
+  <li><strong>Expressão diferencial entre condições:</strong> deve considerar as amostras (pacientes, animais) como unidade de replicação; somar contagens por amostra e tipo celular (<em>pseudobulk</em>) evita tratar milhares de células de um mesmo indivíduo como réplicas independentes.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Scanpy em poucas linhas (ilustrativo)</span>
+<pre><code>import scanpy as sc
+adata = sc.read_10x_h5("filtered_feature_bc_matrix.h5")
+sc.pp.filter_cells(adata, min_genes=200)
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, n_top_genes=2000)
+sc.pp.pca(adata, n_comps=50)
+sc.pp.neighbors(adata)
+sc.tl.leiden(adata, resolution=0.5)
+sc.tl.umap(adata)
+sc.tl.rank_genes_groups(adata, "leiden")
+sc.pl.umap(adata, color=["leiden", "CD3E", "MS4A1", "CD14"])</code></pre>
+  <p>Parâmetros ilustrativos; a API pode variar entre versões. Consulte a documentação oficial do Scanpy.</p>
+</div>

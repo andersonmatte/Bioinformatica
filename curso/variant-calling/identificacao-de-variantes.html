@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-2DnmW/0UiVbYeGoK75F4xvqraRNg9ip18gcGV5sqgXA=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Identificação de variantes — Módulo 07 · Portal Bioinformática</title>
+<meta name="description" content="A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK…">
+
+<link rel="canonical" href="https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Portal Bioinformática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Identificação de variantes — Módulo 07">
+<meta property="og:description" content="A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK…">
+<meta property="og:url" content="https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html">
+<meta property="og:image" content="https://webmatte.com.br/Bioinformatica/assets/images/og-portal-bioinformatica.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Identificação de variantes","description":"A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK HaplotypeCaller e FreeBayes usam modelos probabilísticos e reconstrução local de haplótipos; bcftools usa um modelo baseado em pileup; o DeepVariant usa redes neurais. Depois, filtros de qualidade separam chamadas confiáveis de artefatos.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Intermediário","timeRequired":"PT16M","teaches":["Explicar o raciocínio probabilístico da chamada de variantes.","Comparar GATK HaplotypeCaller, bcftools, FreeBayes e DeepVariant.","Aplicar filtros de qualidade a um VCF."],"keywords":"Verossimilhança do genótipo, Pileup, Haplótipo, GATK, DeepVariant, Filtragem, gVCF","url":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Variant Calling","item":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/"},{"@type":"ListItem","position":4,"name":"Identificação de variantes","item":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html"}]}</script>
+</head>
+<body data-page="lesson" data-root="../../">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span class="brand-text">Portal Bioinformática<small>Webmatte Soluções Web</small></span></a>
+    <nav class="nav" aria-label="Principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html" aria-current="page">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="header-actions">
+      <form class="header-search" role="search" action="../../busca/index.html" method="get">
+        <label class="visually-hidden" for="header-q">Buscar no portal</label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="header-q" name="q" type="search" placeholder="Buscar aulas, termos…" autocomplete="off" maxlength="80">
+      </form>
+      <a class="icon-btn search-link" href="../../busca/index.html" aria-label="Buscar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro" data-theme-toggle><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <form role="search" action="../../busca/index.html" method="get" class="search-box">
+      <label class="visually-hidden" for="mobile-q">Buscar no portal</label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="mobile-q" name="q" type="search" placeholder="Buscar aulas, termos, ferramentas…" maxlength="80">
+    </form>
+    <nav aria-label="Principal (móvel)"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Início</a></li><li><a class="nav-link" href="../../curso/index.html" aria-current="page">Curso</a></li><li><a class="nav-link" href="../../aprendizado/index.html">Meu aprendizado</a></li><li><a class="nav-link" href="../../ferramentas/index.html">Ferramentas</a></li><li><a class="nav-link" href="../../biblioteca/index.html">Biblioteca</a></li><li><a class="nav-link" href="../../blog/index.html">Blog</a></li><li><a class="nav-link" href="../../sobre/index.html">Sobre</a></li></ul></nav>
+    <div class="mobile-nav-extra"><a class="chip" href="../../laboratorio/index.html">Laboratório</a><a class="chip" href="../../glossario/index.html">Glossário</a><a class="chip" href="../../certificacao/index.html">Certificação</a><a class="chip" href="../../contato/index.html">Contato</a></div>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<div class="container lesson-layout">
+  <nav class="course-nav" aria-label="Módulos e aulas do curso">
+  <p class="course-nav-title">Conteúdo do curso</p>
+  <details><summary><span class="mod-num">01</span><span>Fundamentos da Bioinformática</span></summary>
+    <ul><li><a href="../../curso/fundamentos-da-bioinformatica/o-que-e-bioinformatica.html"><span class="status-dot" data-lesson-status="m01-a01" aria-hidden="true"></span><span>O que é Bioinformática</span></a></li><li><a href="../../curso/fundamentos-da-bioinformatica/historia-e-evolucao.html"><span class="status-dot" data-lesson-status="m01-a02" aria-hidden="true"></span><span>História e evolução da Bioinformática</span></a></li><li><a href="../../curso/fundamentos-da-bioinformatica/aplicacoes-e-saude.html"><span class="status-dot" data-lesson-status="m01-a03" aria-hidden="true"></span><span>Áreas de aplicação e Bioinformática na saúde</span></a></li>
+    <li><a href="../../curso/fundamentos-da-bioinformatica/avaliacao.html"><span class="status-dot" data-assessment-dot="m01" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">02</span><span>Biologia Molecular e Genética</span></summary>
+    <ul><li><a href="../../curso/biologia-molecular-e-genetica/dna-rna-genes-e-cromossomos.html"><span class="status-dot" data-lesson-status="m02-a01" aria-hidden="true"></span><span>DNA, RNA, genes e cromossomos</span></a></li><li><a href="../../curso/biologia-molecular-e-genetica/replicacao-transcricao-e-traducao.html"><span class="status-dot" data-lesson-status="m02-a02" aria-hidden="true"></span><span>Replicação, transcrição e tradução</span></a></li><li><a href="../../curso/biologia-molecular-e-genetica/mutacoes-e-variabilidade-genetica.html"><span class="status-dot" data-lesson-status="m02-a03" aria-hidden="true"></span><span>Mutações e variabilidade genética</span></a></li>
+    <li><a href="../../curso/biologia-molecular-e-genetica/avaliacao.html"><span class="status-dot" data-assessment-dot="m02" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">03</span><span>Bancos de Dados e Ferramentas</span></summary>
+    <ul><li><a href="../../curso/bancos-de-dados-e-ferramentas/ncbi-genbank-ensembl-uniprot.html"><span class="status-dot" data-lesson-status="m03-a01" aria-hidden="true"></span><span>Bancos biológicos: NCBI, GenBank, Ensembl e UniProt</span></a></li><li><a href="../../curso/bancos-de-dados-e-ferramentas/blast-busca-por-similaridade.html"><span class="status-dot" data-lesson-status="m03-a02" aria-hidden="true"></span><span>BLAST: busca por similaridade</span></a></li><li><a href="../../curso/bancos-de-dados-e-ferramentas/sift-e-polyphen.html"><span class="status-dot" data-lesson-status="m03-a03" aria-hidden="true"></span><span>Predição de impacto: SIFT e PolyPhen</span></a></li>
+    <li><a href="../../curso/bancos-de-dados-e-ferramentas/avaliacao.html"><span class="status-dot" data-assessment-dot="m03" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">04</span><span>Formatos de Arquivos Biológicos</span></summary>
+    <ul><li><a href="../../curso/formatos-de-arquivos-biologicos/fasta-e-fastq.html"><span class="status-dot" data-lesson-status="m04-a01" aria-hidden="true"></span><span>FASTA e FASTQ</span></a></li><li><a href="../../curso/formatos-de-arquivos-biologicos/sam-e-bam.html"><span class="status-dot" data-lesson-status="m04-a02" aria-hidden="true"></span><span>SAM e BAM</span></a></li><li><a href="../../curso/formatos-de-arquivos-biologicos/vcf-bed-gff-gtf.html"><span class="status-dot" data-lesson-status="m04-a03" aria-hidden="true"></span><span>VCF, BED, GFF e GTF</span></a></li>
+    <li><a href="../../curso/formatos-de-arquivos-biologicos/avaliacao.html"><span class="status-dot" data-assessment-dot="m04" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">05</span><span>Sequenciamento de Nova Geração (NGS)</span></summary>
+    <ul><li><a href="../../curso/sequenciamento-de-nova-geracao/fundamentos-e-tecnologias.html"><span class="status-dot" data-lesson-status="m05-a01" aria-hidden="true"></span><span>Fundamentos e tecnologias de sequenciamento</span></a></li><li><a href="../../curso/sequenciamento-de-nova-geracao/qualidade-e-controle-de-qualidade.html"><span class="status-dot" data-lesson-status="m05-a02" aria-hidden="true"></span><span>Qualidade das leituras e controle de qualidade</span></a></li><li><a href="../../curso/sequenciamento-de-nova-geracao/interpretacao-dos-resultados.html"><span class="status-dot" data-lesson-status="m05-a03" aria-hidden="true"></span><span>Interpretação dos resultados de sequenciamento</span></a></li>
+    <li><a href="../../curso/sequenciamento-de-nova-geracao/avaliacao.html"><span class="status-dot" data-assessment-dot="m05" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">06</span><span>Pipelines Bioinformáticos</span></summary>
+    <ul><li><a href="../../curso/pipelines-bioinformaticos/organizacao-e-pre-processamento.html"><span class="status-dot" data-lesson-status="m06-a01" aria-hidden="true"></span><span>Organização de pipelines e pré-processamento</span></a></li><li><a href="../../curso/pipelines-bioinformaticos/alinhamento-de-leituras.html"><span class="status-dot" data-lesson-status="m06-a02" aria-hidden="true"></span><span>Alinhamento de leituras</span></a></li><li><a href="../../curso/pipelines-bioinformaticos/automacao-e-reprodutibilidade.html"><span class="status-dot" data-lesson-status="m06-a03" aria-hidden="true"></span><span>Automação e reprodutibilidade</span></a></li>
+    <li><a href="../../curso/pipelines-bioinformaticos/avaliacao.html"><span class="status-dot" data-assessment-dot="m06" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details open><summary><span class="mod-num">07</span><span>Variant Calling</span></summary>
+    <ul><li><a href="../../curso/variant-calling/variantes-geneticas-snps-e-indels.html"><span class="status-dot" data-lesson-status="m07-a01" aria-hidden="true"></span><span>Variantes genéticas: SNPs, indels e variantes estruturais</span></a></li><li><a href="../../curso/variant-calling/identificacao-de-variantes.html" aria-current="page"><span class="status-dot" data-lesson-status="m07-a02" aria-hidden="true"></span><span>Identificação de variantes</span></a></li><li><a href="../../curso/variant-calling/anotacao-interpretacao-e-limitacoes.html"><span class="status-dot" data-lesson-status="m07-a03" aria-hidden="true"></span><span>Anotação, interpretação e limitações</span></a></li>
+    <li><a href="../../curso/variant-calling/avaliacao.html"><span class="status-dot" data-assessment-dot="m07" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">08</span><span>Transcriptômica e RNA-Seq</span></summary>
+    <ul><li><a href="../../curso/transcriptomica-e-rna-seq/fundamentos-de-transcriptomica.html"><span class="status-dot" data-lesson-status="m08-a01" aria-hidden="true"></span><span>Fundamentos de transcriptômica e RNA-Seq</span></a></li><li><a href="../../curso/transcriptomica-e-rna-seq/quantificacao-e-expressao-diferencial.html"><span class="status-dot" data-lesson-status="m08-a02" aria-hidden="true"></span><span>Quantificação e expressão diferencial</span></a></li><li><a href="../../curso/transcriptomica-e-rna-seq/rna-seq-avancado-e-visualizacao.html"><span class="status-dot" data-lesson-status="m08-a03" aria-hidden="true"></span><span>RNA-Seq avançado e visualização de resultados</span></a></li>
+    <li><a href="../../curso/transcriptomica-e-rna-seq/avaliacao.html"><span class="status-dot" data-assessment-dot="m08" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">09</span><span>Genômica Comparativa e Metagenômica</span></summary>
+    <ul><li><a href="../../curso/genomica-comparativa-e-metagenomica/comparacao-de-genomas-homologia-e-ortologia.html"><span class="status-dot" data-lesson-status="m09-a01" aria-hidden="true"></span><span>Comparação de genomas, homologia e ortologia</span></a></li><li><a href="../../curso/genomica-comparativa-e-metagenomica/filogenia-molecular.html"><span class="status-dot" data-lesson-status="m09-a02" aria-hidden="true"></span><span>Filogenia molecular</span></a></li><li><a href="../../curso/genomica-comparativa-e-metagenomica/microbioma-e-metagenomica.html"><span class="status-dot" data-lesson-status="m09-a03" aria-hidden="true"></span><span>Microbioma e análise metagenômica</span></a></li>
+    <li><a href="../../curso/genomica-comparativa-e-metagenomica/avaliacao.html"><span class="status-dot" data-assessment-dot="m09" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">10</span><span>Proteômica Estrutural e CRISPR</span></summary>
+    <ul><li><a href="../../curso/proteomica-estrutural-e-crispr/estrutura-de-proteinas-e-bancos-de-dados.html"><span class="status-dot" data-lesson-status="m10-a01" aria-hidden="true"></span><span>Estrutura de proteínas e bancos de dados proteicos</span></a></li><li><a href="../../curso/proteomica-estrutural-e-crispr/modelagem-estrutural-e-alphafold.html"><span class="status-dot" data-lesson-status="m10-a02" aria-hidden="true"></span><span>Modelagem estrutural e predição com IA</span></a></li><li><a href="../../curso/proteomica-estrutural-e-crispr/crispr-fundamentos-aplicacoes-e-etica.html"><span class="status-dot" data-lesson-status="m10-a03" aria-hidden="true"></span><span>CRISPR: fundamentos, aplicações e aspectos éticos</span></a></li>
+    <li><a href="../../curso/proteomica-estrutural-e-crispr/avaliacao.html"><span class="status-dot" data-assessment-dot="m10" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">11</span><span>Single Cell e Multi-Omics</span></summary>
+    <ul><li><a href="../../curso/single-cell-e-multi-omics/single-cell-rna-sequencing.html"><span class="status-dot" data-lesson-status="m11-a01" aria-hidden="true"></span><span>Single-cell RNA sequencing</span></a></li><li><a href="../../curso/single-cell-e-multi-omics/analise-de-populacoes-celulares.html"><span class="status-dot" data-lesson-status="m11-a02" aria-hidden="true"></span><span>Análise de populações celulares</span></a></li><li><a href="../../curso/single-cell-e-multi-omics/multi-omics-integracao.html"><span class="status-dot" data-lesson-status="m11-a03" aria-hidden="true"></span><span>Multi-ômica: genômica, transcriptômica, proteômica e integração</span></a></li>
+    <li><a href="../../curso/single-cell-e-multi-omics/avaliacao.html"><span class="status-dot" data-assessment-dot="m11" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details><details><summary><span class="mod-num">12</span><span>Machine Learning e Inteligência Artificial</span></summary>
+    <ul><li><a href="../../curso/machine-learning-e-inteligencia-artificial/fundamentos-de-machine-learning.html"><span class="status-dot" data-lesson-status="m12-a01" aria-hidden="true"></span><span>Fundamentos de machine learning</span></a></li><li><a href="../../curso/machine-learning-e-inteligencia-artificial/classificacao-agrupamento-e-avaliacao.html"><span class="status-dot" data-lesson-status="m12-a02" aria-hidden="true"></span><span>Classificação, agrupamento e avaliação de modelos</span></a></li><li><a href="../../curso/machine-learning-e-inteligencia-artificial/ia-na-genomica-limitacoes-e-responsabilidade.html"><span class="status-dot" data-lesson-status="m12-a03" aria-hidden="true"></span><span>IA aplicada à genômica: limitações e responsabilidade científica</span></a></li>
+    <li><a href="../../curso/machine-learning-e-inteligencia-artificial/avaliacao.html"><span class="status-dot" data-assessment-dot="m12" aria-hidden="true"></span><span>Avaliação do módulo</span></a></li></ul></details>
+  <p class="mt-4"><a class="btn btn--sm" href="../../curso/avaliacao-final.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/></svg>Avaliação final</a></p>
+</nav>
+  <article class="lesson-main" aria-labelledby="lesson-title">
+    <nav class="breadcrumb" aria-label="Trilha de navegação"><ol><li><a href="../../index.html">Início</a></li><li><a href="../../curso/index.html">Curso</a></li><li><a href="../../curso/variant-calling/index.html">Módulo 07</a></li><li><span aria-current="page">Identificação de variantes</span></li></ol></nav>
+    <div class="lesson-toolbar">
+      <button class="btn btn--sm open-course-nav" type="button" data-open-course-nav aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Aulas do curso</button>
+      <button class="btn btn--sm fav-btn" type="button" data-fav="m07-a02" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Favoritar</span></button>
+      <button class="btn btn--sm btn--ghost" type="button" data-share><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Compartilhar</button>
+    </div>
+    <header class="lesson-head">
+      <div class="lesson-meta"><span>Módulo 07 · Variant Calling</span><span class="badge badge--lvl-2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Nível 2 · Intermediário</span></div>
+      <h1 id="lesson-title">Identificação de variantes</h1>
+      <div class="lesson-meta"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 16 min de leitura</span><span>·</span><span>Aula 2 de 3</span><span class="badge badge--success" data-lesson-done-badge hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Concluída</span></div>
+      <div class="lesson-progress"><div><div class="progress-label"><span>Progresso do módulo</span><span data-progress-text="m07">—</span></div><span class="progress" role="progressbar" aria-label="Progresso do módulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress="m07"><span class="progress-bar"></span></span></div><div><div class="progress-label"><span>Progresso geral</span><span data-progress-text="overall">—</span></div><span class="progress" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress="overall"><span class="progress-bar"></span></span></div></div>
+    </header>
+    <details class="toc-mobile"><summary>Nesta aula</summary><ol><li><a href="#objetivos">Objetivos</a></li><li><a href="#desafio">O desafio: variante real ou erro?</a></li><li><a href="#modelo">O raciocínio probabilístico</a></li><li><a href="#ferramentas">Principais ferramentas</a></li><li><a href="#pipeline">Fluxo de referência (germinativo, leituras curtas)</a></li><li><a href="#filtragem">Filtragem</a></li><li><a href="#exemplo">Exemplo prático</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#conceitos-chave">Conceitos-chave</a></li><li><a href="#exercicios">Exercícios</a></li><li><a href="#referencias">Referências</a></li></ol></details>
+    <section class="lesson-box objectives" id="objetivos" aria-labelledby="objetivos-t"><h2 id="objetivos-t">Objetivos de aprendizado</h2><ul class="check-list"><li>Explicar o raciocínio probabilístico da chamada de variantes.</li><li>Comparar GATK HaplotypeCaller, bcftools, FreeBayes e DeepVariant.</li><li>Aplicar filtros de qualidade a um VCF.</li></ul></section>
+    <div class="prose"><h2 id="desafio">O desafio: variante real ou erro?</h2>
+<p>Em cada posição, o alinhamento mostra uma pilha de leituras (<em>pileup</em>). Uma base diferente da referência pode ser uma variante verdadeira, um erro de sequenciamento, um erro de PCR ou um alinhamento incorreto. Chamadores de variantes combinam as evidências de forma <strong>probabilística</strong>.</p>
+<pre tabindex="0"><code>Referência:  ...ACGTGACCTTAG...
+Leitura 1:   ...ACGTGACCTTAG...
+Leitura 2:   ...ACGTAACCTTAG...
+Leitura 3:   ...ACGTAACCTTAG...
+Leitura 4:   ...ACGTGACCTTAG...
+                    ^ posição candidata (G&gt;A em 2 de 4 leituras)</code></pre>
+
+<h2 id="modelo">O raciocínio probabilístico</h2>
+<p>Para cada genótipo possível (ex.: GG, GA, AA), o chamador calcula a <strong>verossimilhança</strong>: a probabilidade de observar as leituras dado aquele genótipo, levando em conta a qualidade de cada base e de cada mapeamento. Combinando com uma probabilidade a priori (bayesiana), escolhe o genótipo mais provável e expressa a confiança:</p>
+<ul>
+  <li><strong>QUAL</strong>: confiança de que existe variação na posição (escala Phred);</li>
+  <li><strong>GQ</strong>: confiança no genótipo atribuído à amostra;</li>
+  <li><strong>PL</strong>: verossimilhanças normalizadas de cada genótipo.</li>
+</ul>
+
+<h2 id="ferramentas">Principais ferramentas</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Ferramenta</th><th>Abordagem</th></tr></thead>
+  <tbody>
+    <tr><td>GATK HaplotypeCaller</td><td>Remonta haplótipos locais em regiões ativas e calcula verossimilhanças; integra as <em>Best Practices</em> do Broad Institute</td></tr>
+    <tr><td>bcftools mpileup/call</td><td>Modelo estatístico sobre o pileup; leve e rápido</td></tr>
+    <tr><td>FreeBayes</td><td>Detecção bayesiana baseada em haplótipos</td></tr>
+    <tr><td>DeepVariant</td><td>Rede neural convolucional sobre representações das leituras</td></tr>
+    <tr><td>GATK Mutect2</td><td>Variantes somáticas (tumor vs. normal)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Em estudos com muitas amostras, o GATK recomenda o modo <strong>gVCF</strong>: cada amostra gera um VCF que também descreve as regiões sem variação, e depois é feita a genotipagem conjunta.</p>
+
+<h2 id="pipeline">Fluxo de referência (germinativo, leituras curtas)</h2>
+<ul class="flow"><li>FASTQ</li><li>Alinhamento (BWA-MEM)</li><li>Marcação de duplicatas</li><li>Recalibração de qualidade de bases</li><li>HaplotypeCaller (gVCF)</li><li>Genotipagem conjunta</li><li>Filtragem</li><li>VCF final</li></ul>
+
+<h2 id="filtragem">Filtragem</h2>
+<p>As chamadas brutas incluem falsos positivos. Estratégias de filtragem:</p>
+<ul>
+  <li><strong>Filtros rígidos</strong> (<em>hard filters</em>) em métricas como QUAL, profundidade (DP), qualidade de mapeamento (MQ), viés de fita (FS, SOR) e qualidade normalizada pela profundidade (QD);</li>
+  <li><strong>Recalibração por aprendizado de máquina</strong> (como o VQSR do GATK), que usa conjuntos de variantes conhecidas para treinar um modelo — adequada para grandes conjuntos de dados;</li>
+  <li>exclusão de regiões problemáticas conhecidas (baixa complexidade, duplicações segmentares).</li>
+</ul>
+<p>Os limiares recomendados variam por ferramenta e versão; consulte a documentação oficial em vez de copiar valores de outros projetos.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Chamando variantes com bcftools (ilustrativo)</span>
+<pre tabindex="0"><code>bcftools mpileup -f GRCh38.fa -Ou S01.dedup.bam \
+  | bcftools call -mv -Oz -o S01.calls.vcf.gz
+bcftools index S01.calls.vcf.gz
+
+# filtro simples: qualidade &lt; 30 ou profundidade &lt; 10 recebem o rótulo LowQual
+bcftools filter -s LowQual -e 'QUAL&lt;30 || INFO/DP&lt;10' \
+  -Oz -o S01.filtrado.vcf.gz S01.calls.vcf.gz</code></pre>
+  <p>Variantes marcadas não são apagadas: recebem o rótulo na coluna FILTER, preservando a informação para revisão.</p>
+</div>
+</div>
+    <section class="lesson-box" id="resumo" aria-labelledby="resumo-t"><h2 id="resumo-t">Resumo</h2><p class="mb-0">A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK HaplotypeCaller e FreeBayes usam modelos probabilísticos e reconstrução local de haplótipos; bcftools usa um modelo baseado em pileup; o DeepVariant usa redes neurais. Depois, filtros de qualidade separam chamadas confiáveis de artefatos.</p></section>
+    <section class="lesson-box" id="conceitos-chave" aria-labelledby="cc-t"><h2 id="cc-t">Conceitos-chave</h2><div class="key-concepts"><span class="badge">Verossimilhança do genótipo</span><span class="badge">Pileup</span><span class="badge">Haplótipo</span><span class="badge">GATK</span><span class="badge">DeepVariant</span><span class="badge">Filtragem</span><span class="badge">gVCF</span></div>
+      <p class="mt-4 mb-0 small">No glossário: <a href="../../glossario/index.html#variant-calling">Chamada de variantes</a> · <a href="../../glossario/index.html#genotipo">Genótipo</a> · <a href="../../glossario/index.html#gatk">GATK</a> · <a href="../../glossario/index.html#vcf">VCF</a></p></section>
+    <section id="exercicios" aria-labelledby="ex-t" class="mt-6"><h2 id="ex-t">Exercícios de fixação</h2><p class="muted">Responda para receber a correção e a explicação. Os resultados ficam no seu histórico.</p><div data-quiz-root="exercise"><noscript><p class="alert alert--warning">Ative o JavaScript para responder aos exercícios.</p></noscript></div></section>
+    <section class="lesson-box refs" id="referencias" aria-labelledby="ref-t"><h2 id="ref-t">Referências</h2><ol><li>McKenna A et al. The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. Genome Research, 20(9): 1297–1303, 2010. <a class="ext-link" href="https://doi.org/10.1101/gr.107524.110" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li><li>Poplin R et al. A universal SNP and small-indel variant caller using deep neural networks. Nature Biotechnology, 36(10): 983–987, 2018. <a class="ext-link" href="https://doi.org/10.1038/nbt.4235" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li><li>Garrison E, Marth G. Haplotype-based variant detection from short-read sequencing. arXiv:1207.3907, 2012. <a class="ext-link" href="https://arxiv.org/abs/1207.3907" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li><li>GATK — Best Practices Workflows (documentação oficial, Broad Institute). <a class="ext-link" href="https://gatk.broadinstitute.org/hc/en-us/sections/360007226651-Best-Practices-Workflows" target="_blank" rel="noopener" data-external>Acessar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden"> (abre em nova aba)</span></a></li></ol></section>
+    <div class="complete-box" data-complete-box>
+      <div><strong data-complete-title>Terminou a leitura?</strong><p class="mb-0 small muted" data-complete-text>Marque a aula como concluída para registrar seu progresso.</p></div>
+      <button class="btn btn--primary" type="button" data-complete="m07-a02" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluída</span></button>
+    </div>
+    <nav class="pager" aria-label="Navegação entre aulas">
+      <a class="prev" href="../../curso/variant-calling/variantes-geneticas-snps-e-indels.html"><small>Aula anterior</small>Variantes genéticas: SNPs, indels e variantes estruturais</a>
+      <a class="next" href="../../curso/variant-calling/anotacao-interpretacao-e-limitacoes.html"><small>Próxima aula</small>Anotação, interpretação e limitações</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="Sumário da aula"><p class="course-nav-title">Nesta aula</p><ol><li><a href="#objetivos">Objetivos</a></li><li><a href="#desafio">O desafio: variante real ou erro?</a></li><li><a href="#modelo">O raciocínio probabilístico</a></li><li><a href="#ferramentas">Principais ferramentas</a></li><li><a href="#pipeline">Fluxo de referência (germinativo, leituras curtas)</a></li><li><a href="#filtragem">Filtragem</a></li><li><a href="#exemplo">Exemplo prático</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#conceitos-chave">Conceitos-chave</a></li><li><a href="#exercicios">Exercícios</a></li><li><a href="#referencias">Referências</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+<rect width="40" height="40" rx="10" fill="#0F172A"/>
+<path d="M13 8c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M27 8c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg><span>Portal Bioinformática</span></div>
+        <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
+        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Aprender</h2>
+        <ul class="footer-list">
+          <li><a href="../../curso/index.html">Curso completo</a></li>
+          <li><a href="../../aprendizado/index.html">Meu aprendizado</a></li>
+          <li><a href="../../laboratorio/index.html">Laboratório</a></li>
+          <li><a href="../../ferramentas/index.html">Ferramentas científicas</a></li>
+          <li><a href="../../glossario/index.html">Glossário</a></li>
+          <li><a href="../../biblioteca/index.html">Biblioteca</a></li>
+          <li><a href="../../blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Portal</h2>
+        <ul class="footer-list">
+          <li><a href="../../sobre/index.html">Sobre e créditos</a></li>
+          <li><a href="../../contato/index.html">Contato</a></li>
+          <li><a href="../../certificacao/index.html">Certificação (futura)</a></li>
+          <li><a href="../../privacidade/index.html">Política de Privacidade</a></li>
+          <li><a href="../../termos/index.html">Termos de Uso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Webmatte Soluções Web</h2>
+        <address>
+          <ul class="footer-list">
+            <li>Tecnologia com propósito: saúde, aplicativos e jogos que conectam pessoas.</li>
+            
+            <li>Rua Vinte e Cinco de Janeiro, 78 · Viamão — RS</li>
+            <li><a href="mailto:contato@webmatte.com.br">contato@webmatte.com.br</a></li>
+            <li><a href="tel:+5551985755997">(51) 98575-5997</a> · <a href="https://wa.me/5551985755997" rel="noopener" target="_blank" data-external>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://webmatte.com.br/" rel="noopener" target="_blank" data-external>webmatte.com.br<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Webmatte Soluções Web. Conteúdo e curadoria: Anderson Matte.</span>
+      <span><a href="https://www.linkedin.com/in/andersonmatte/" rel="noopener" target="_blank" data-external>LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://github.com/andersonmatte/" rel="noopener" target="_blank" data-external>GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://medium.com/@anderson.matte" rel="noopener" target="_blank" data-external>Medium<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="https://lattes.cnpq.br/8025680832155113" rel="noopener" target="_blank" data-external>Currículo Lattes<span class="visually-hidden"> (abre em nova aba)</span></a></span>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="page-data">{"lessonId":"m07-a02","moduleId":"m07","exercises":[{"id":"m07-a02-e1","type":"mc","prompt":"Numa posição com 40 leituras, 21 mostram G (referência) e 19 mostram A, todas com alta qualidade. Qual genótipo é mais provável?","options":["0/0 (homozigoto de referência)","0/1 (heterozigoto)","1/1 (homozigoto alternativo)","Impossível estimar"],"answer":1,"explanation":"Uma proporção próxima de 50% de leituras com o alelo alternativo, com boa qualidade, é o padrão esperado para um heterozigoto em amostra diploide."},{"id":"m07-a02-e2","type":"tf","prompt":"O DeepVariant usa uma rede neural que analisa representações das leituras alinhadas para classificar genótipos.","answer":true,"explanation":"Verdadeiro. O DeepVariant transforma as leituras em torno de cada candidato em tensores semelhantes a imagens e usa uma rede neural convolucional para classificar o genótipo."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+</body>
+</html>

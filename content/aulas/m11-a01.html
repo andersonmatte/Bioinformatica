@@ -1,0 +1,49 @@
+<h2 id="bulk-vs-single">Bulk vs. single-cell</h2>
+<p>No RNA-Seq tradicional (<em>bulk</em>), o RNA de milhares ou milhões de células é extraído junto, e o resultado é uma <strong>média</strong>. Se um tecido contém 5% de um tipo celular raro, suas assinaturas ficam diluídas. O <strong>single-cell RNA sequencing</strong> (scRNA-seq) mede a expressão de cada célula separadamente, revelando tipos celulares, estados transitórios e heterogeneidade — por exemplo, subpopulações de células imunes em um tumor.</p>
+<p>O primeiro transcriptoma de célula única por sequenciamento foi publicado em 2009 (Tang e colaboradores). Desde então, métodos de alto rendimento permitiram analisar de milhares a milhões de células por estudo.</p>
+
+<h2 id="tecnologias">Tecnologias</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Abordagem</th><th>Exemplos</th><th>Características</th></tr></thead>
+  <tbody>
+    <tr><td>Gotículas (microfluídica)</td><td>10x Genomics Chromium, Drop-seq, inDrop</td><td>Milhares de células por corrida; sequencia a extremidade 3′ ou 5′ dos transcritos</td></tr>
+    <tr><td>Placas</td><td>Smart-seq2/Smart-seq3</td><td>Menos células, transcritos de comprimento completo; útil para isoformas</td></tr>
+    <tr><td>Indexação combinatória</td><td>SPLiT-seq, sci-RNA-seq</td><td>Grande escala sem microfluídica</td></tr>
+    <tr><td>Núcleo único (snRNA-seq)</td><td>Diversas</td><td>Tecidos difíceis de dissociar ou congelados (ex.: cérebro)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="barcodes">Barcodes e UMIs</h2>
+<p>Nos métodos de gotículas, cada célula é encapsulada com uma esfera que carrega oligonucleotídeos com:</p>
+<ul>
+  <li>um <strong>barcode celular</strong>, igual para todas as moléculas de uma gotícula — identifica a célula de origem;</li>
+  <li>um <strong>UMI</strong> (identificador molecular único), diferente para cada molécula capturada — permite contar moléculas originais, colapsando cópias geradas por amplificação;</li>
+  <li>uma sequência poli-T para capturar mRNAs poliadenilados.</li>
+</ul>
+<p>Ferramentas como Cell Ranger (10x Genomics), STARsolo e alevin-fry processam as leituras e produzem uma <strong>matriz de contagens genes × células</strong>. Ela é <strong>esparsa</strong>: a maioria dos valores é zero, porque apenas uma fração das moléculas de cada célula é capturada.</p>
+
+<h2 id="qc">Controle de qualidade por célula</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Métrica</th><th>Sinal de problema</th><th>Possível causa</th></tr></thead>
+  <tbody>
+    <tr><td>Número de UMIs/genes por célula muito baixo</td><td>Pouca informação</td><td>Gotícula vazia ou célula danificada</td></tr>
+    <tr><td>Número muito alto</td><td>Perfil inflado</td><td>Doublet (duas células na mesma gotícula)</td></tr>
+    <tr><td>% de leituras mitocondriais alta</td><td>Perda de RNA citoplasmático</td><td>Célula danificada ou em morte</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Ferramentas dedicadas detectam <strong>doublets</strong> (scDblFinder, Scrublet) e corrigem o <strong>RNA ambiente</strong> — RNA livre na suspensão que contamina todas as gotículas (SoupX, CellBender). Os limiares devem ser definidos por tecido e protocolo, observando as distribuições.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Decisões de QC (dados sintéticos)</span>
+<pre><code>célula      genes_detectados  UMIs    %mito
+AAACCTG…          2.150       6.800     3,1
+AAACGGG…            180         230     1,0
+AAAGATG…          7.900      48.000     2,5
+AAAGCAA…          1.900       5.100    41,0</code></pre>
+  <p>A primeira célula parece adequada. A segunda tem pouquíssimos genes (provável gotícula vazia ou fragmento). A terceira tem contagens muito acima das demais (candidata a doublet; confirme com um detector). A quarta tem 41% de leituras mitocondriais (provavelmente danificada). Antes de excluir, verifique se não se trata de um tipo celular naturalmente diferente — células como cardiomiócitos têm alta atividade mitocondrial.</p>
+</div>

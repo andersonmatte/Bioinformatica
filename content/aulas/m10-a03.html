@@ -1,0 +1,56 @@
+<h2 id="origem">Origem: um sistema imune bacteriano</h2>
+<p><strong>CRISPR</strong> (<em>Clustered Regularly Interspaced Short Palindromic Repeats</em>) são arranjos de repetições intercaladas por espaçadores no genoma de bactérias e arqueias. Os espaçadores são fragmentos de DNA de vírus e plasmídeos encontrados no passado; junto com proteínas <strong>Cas</strong>, formam um sistema imune adaptativo que reconhece e corta material genético invasor.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Marcos</caption>
+  <thead><tr><th>Ano</th><th>Marco</th></tr></thead>
+  <tbody>
+    <tr><td>1987</td><td>Repetições incomuns descritas no genoma de <em>E. coli</em> (Ishino e colaboradores)</td></tr>
+    <tr><td>2005</td><td>Espaçadores identificados como derivados de DNA invasor, sugerindo função imune (Mojica e outros grupos)</td></tr>
+    <tr><td>2007</td><td>Demonstração experimental de imunidade adaptativa em bactérias (Barrangou e colaboradores)</td></tr>
+    <tr><td>2012</td><td>Cas9 programável com RNA guia para cortar DNA <em>in vitro</em> (Jinek, Charpentier, Doudna e colaboradores)</td></tr>
+    <tr><td>2013</td><td>Edição de genomas em células de mamíferos</td></tr>
+    <tr><td>2020</td><td>Prêmio Nobel de Química para Emmanuelle Charpentier e Jennifer Doudna</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="mecanismo">Mecanismo do CRISPR-Cas9</h2>
+<ol>
+  <li>O <strong>RNA guia (gRNA)</strong> — na forma de RNA guia único (sgRNA), que funde crRNA e tracrRNA — contém cerca de 20 nucleotídeos complementares ao alvo.</li>
+  <li>O complexo Cas9–gRNA procura a <strong>PAM</strong>; para o SpCas9 (de <em>Streptococcus pyogenes</em>), a PAM é <span class="seq">5′-NGG-3′</span>, imediatamente após o protoespaçador.</li>
+  <li>Se o guia pareia com o alvo, o Cas9 faz um <strong>corte de dupla fita</strong>, cerca de 3 pb antes da PAM.</li>
+  <li>A célula repara o corte:
+    <ul>
+      <li><strong>NHEJ</strong> (junção de extremidades não homólogas): propenso a erros; gera indels que frequentemente inativam o gene (<em>knockout</em>).</li>
+      <li><strong>HDR</strong> (reparo dirigido por homologia): usa um molde fornecido para introduzir uma edição precisa; menos eficiente e dependente do ciclo celular.</li>
+    </ul>
+  </li>
+</ol>
+<p>Variações do sistema incluem <strong>Cas12a</strong> (PAM rica em T, como TTTV), <strong>Cas13</strong> (alvo em RNA), <strong>editores de bases</strong> (trocam uma base sem corte de dupla fita) e <strong>prime editing</strong> (edições programadas por um RNA estendido).</p>
+
+<h2 id="bioinformatica">Papel da Bioinformática</h2>
+<ul>
+  <li><strong>Desenho de guias:</strong> localizar sítios com PAM no gene-alvo, preferencialmente em éxons iniciais e conservados entre isoformas, e prever eficiência (on-target).</li>
+  <li><strong>Off-targets:</strong> buscar no genoma sequências semelhantes ao guia, tolerando alguns pareamentos incorretos, e ranquear riscos (CRISPOR, CHOPCHOP, Cas-OFFinder).</li>
+  <li><strong>Análise de resultados:</strong> sequenciar a região editada e quantificar indels e edições (CRISPResso2; para Sanger, TIDE e ICE).</li>
+  <li><strong>Triagens em larga escala:</strong> bibliotecas de guias para inativar milhares de genes e identificar genes essenciais (ferramentas como MAGeCK).</li>
+</ul>
+
+<h2 id="aplicacoes-etica">Aplicações e aspectos éticos</h2>
+<p>Aplicações incluem pesquisa básica (modelos celulares e animais), agricultura e terapias somáticas. Em 2023, agências regulatórias como a FDA (EUA) e a MHRA (Reino Unido) aprovaram a primeira terapia baseada em CRISPR, para doença falciforme e beta-talassemia, que edita células-tronco hematopoiéticas do próprio paciente fora do corpo.</p>
+<p>Questões éticas centrais:</p>
+<ul>
+  <li><strong>Edição somática vs. germinativa:</strong> edições somáticas afetam apenas o paciente; edições germinativas seriam herdadas. Em 2018, o nascimento de bebês com embriões editados na China foi amplamente condenado pela comunidade científica. A OMS publicou em 2021 recomendações de governança sobre edição do genoma humano.</li>
+  <li><strong>Segurança:</strong> off-targets, mosaicismo e efeitos de longo prazo.</li>
+  <li><strong>Equidade e acesso:</strong> custo elevado das terapias.</li>
+  <li><strong>Usos não terapêuticos</strong> e impactos ambientais (por exemplo, <em>gene drives</em>).</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Encontrando um alvo para SpCas9 (sequência sintética)</span>
+  <pre><code>5′- ATGCTAGG CTTACGATCGTACCGATTGA AGG TCA -3′
+             protoespaçador (20 nt)  PAM</code></pre>
+  <p>Procure um trio <span class="seq">NGG</span> e tome os 20 nucleotídeos imediatamente anteriores. Aqui, <span class="seq">CTTACGATCGTACCGATTGA</span> é seguido de <span class="seq">AGG</span> (N = A), uma PAM válida para o SpCas9; o corte ocorreria cerca de 3 pb antes da PAM, entre <span class="seq">…GAT</span> e <span class="seq">TGA…</span>. O RNA guia teria a sequência do protoespaçador, com U no lugar de T. Na prática, avalie também a fita oposta (complemento reverso), a posição no gene e os possíveis off-targets em ferramentas especializadas.</p>
+</div>

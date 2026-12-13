@@ -1,0 +1,48 @@
+<h2 id="metricas">Métricas para decidir se os dados estão bons</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Métricas comuns e o que indicam</caption>
+  <thead><tr><th>Métrica</th><th>O que mede</th><th>Ferramentas</th></tr></thead>
+  <tbody>
+    <tr><td>Rendimento</td><td>Número de leituras ou bases por amostra</td><td>Relatório do equipamento, FastQC</td></tr>
+    <tr><td>% de bases ≥ Q30</td><td>Proporção de bases com acurácia ≥ 99,9%</td><td>Relatório do equipamento, MultiQC</td></tr>
+    <tr><td>Taxa de mapeamento</td><td>% de leituras alinhadas à referência</td><td><code>samtools flagstat</code></td></tr>
+    <tr><td>Profundidade média</td><td>Leituras por posição, em média</td><td><code>samtools depth</code>, mosdepth, Qualimap</td></tr>
+    <tr><td>Uniformidade / cobertura ≥ N</td><td>% do alvo com profundidade mínima</td><td>mosdepth, Qualimap</td></tr>
+    <tr><td>Taxa de duplicação</td><td>% de leituras duplicadas</td><td>Picard MarkDuplicates, samtools markdup</td></tr>
+    <tr><td>Tamanho de inserto</td><td>Distribuição do tamanho dos fragmentos</td><td>Picard, Qualimap</td></tr>
+    <tr><td>Contaminação</td><td>Presença de DNA de outras espécies ou amostras</td><td>Kraken2, FastQ Screen, VerifyBamID</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="padroes">Padrões que indicam problemas</h2>
+<ul>
+  <li><strong>Taxa de mapeamento baixa</strong> em organismo bem conhecido: contaminação, referência errada ou troca de amostra.</li>
+  <li><strong>Duplicação muito alta</strong> em DNA genômico: biblioteca de baixa complexidade (pouco material inicial, PCR excessiva).</li>
+  <li><strong>Cobertura irregular</strong> com perda em regiões ricas em GC: viés de amplificação ou de captura.</li>
+  <li><strong>Sexo genético incoerente</strong> com os metadados (ex.: leituras no cromossomo Y em amostra declarada feminina): possível troca de amostra.</li>
+  <li><strong>Distribuição de inserto inesperada</strong>: problema na fragmentação.</li>
+</ul>
+
+<h2 id="contexto">Interpretação depende do experimento</h2>
+<p>Não existe um único conjunto de limites universal. Profundidades usuais variam: algo como 30x é frequentemente adotado para genomas humanos germinativos, enquanto exomas e painéis costumam exigir profundidades médias maiores por causa da cobertura desigual, e a detecção de variantes somáticas de baixa frequência exige ainda mais. Os valores adequados dependem da pergunta, da tecnologia e das recomendações da área — consulte guias e literatura do seu tipo de estudo.</p>
+
+<h2 id="documentar">Documentar critérios de aceitação</h2>
+<p>Antes de analisar, registre por escrito os critérios para aceitar, repetir ou descartar uma amostra (por exemplo: mínimo de leituras, % de Q30, taxa de mapeamento, cobertura mínima). Isso evita decisões influenciadas pelos resultados e torna a análise auditável. Em ambientes clínicos, esses critérios fazem parte da validação do método.</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Avalie as amostras (dados sintéticos)</span>
+  <div class="table-wrap" tabindex="0">
+  <table>
+    <thead><tr><th>Amostra</th><th>Leituras (M)</th><th>% ≥ Q30</th><th>Mapeamento</th><th>Duplicação</th><th>Bases ≥ 20x</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>62</td><td>92%</td><td>99,1%</td><td>8%</td><td>97%</td></tr>
+      <tr><td>B</td><td>58</td><td>90%</td><td>71,4%</td><td>9%</td><td>81%</td></tr>
+      <tr><td>C</td><td>15</td><td>93%</td><td>98,8%</td><td>41%</td><td>52%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>A</strong> atende a critérios típicos. <strong>B</strong> tem mapeamento baixo: investigar contaminação ou troca de amostra (por exemplo, com Kraken2). <strong>C</strong> tem poucas leituras e duplicação alta, sugerindo biblioteca de baixa complexidade; provavelmente precisa ser refeita.</p>
+</div>

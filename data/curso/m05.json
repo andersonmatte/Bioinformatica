@@ -1,0 +1,97 @@
+{
+  "id": "m05",
+  "number": 5,
+  "slug": "sequenciamento-de-nova-geracao",
+  "title": "Sequenciamento de Nova Geração (NGS)",
+  "level": 2,
+  "icon": "layers",
+  "summary": "Fundamentos e tecnologias de sequenciamento, qualidade das leituras, controle de qualidade e interpretação de resultados.",
+  "objectives": [
+    "Comparar Sanger, leituras curtas e leituras longas.",
+    "Descrever a preparação de bibliotecas e conceitos como cobertura e profundidade.",
+    "Executar e interpretar o controle de qualidade de leituras.",
+    "Decidir, com base em métricas, se os dados estão aptos para análise."
+  ],
+  "lessons": [
+    {
+      "id": "m05-a01",
+      "slug": "fundamentos-e-tecnologias",
+      "title": "Fundamentos e tecnologias de sequenciamento",
+      "minutes": 16,
+      "objectives": [
+        "Explicar o princípio do método de Sanger e do sequenciamento por síntese.",
+        "Comparar plataformas de leituras curtas e longas.",
+        "Definir biblioteca, leitura, cobertura e profundidade."
+      ],
+      "keyConcepts": ["Sanger", "Sequenciamento por síntese", "Leituras longas", "Biblioteca", "Cobertura", "Profundidade", "WGS e WES"],
+      "summary": "O método de Sanger lê um fragmento por reação com alta acurácia. O NGS sequencia milhões de fragmentos em paralelo: plataformas de leituras curtas (como a Illumina, por síntese) oferecem alta acurácia por base, enquanto leituras longas (PacBio, Oxford Nanopore) cobrem regiões repetitivas e variantes estruturais. A escolha depende da pergunta, do orçamento e da profundidade necessária.",
+      "glossary": ["sequenciamento", "ngs", "cobertura", "biblioteca", "read", "paired-end"],
+      "references": [
+        { "text": "Sanger F, Nicklen S, Coulson AR. DNA sequencing with chain-terminating inhibitors. PNAS, 74(12): 5463–5467, 1977.", "url": "https://doi.org/10.1073/pnas.74.12.5463" },
+        { "text": "Goodwin S, McPherson JD, McCombie WR. Coming of age: ten years of next-generation sequencing technologies. Nature Reviews Genetics, 17(6): 333–351, 2016.", "url": "https://doi.org/10.1038/nrg.2016.49" },
+        { "text": "Bentley DR et al. Accurate whole human genome sequencing using reversible terminator chemistry. Nature, 456: 53–59, 2008.", "url": "https://doi.org/10.1038/nature07517" },
+        { "text": "Logsdon GA, Vollger MR, Eichler EE. Long-read human genome sequencing and its applications. Nature Reviews Genetics, 21: 597–614, 2020.", "url": "https://doi.org/10.1038/s41576-020-0236-x" }
+      ],
+      "exercises": [
+        { "id": "m05-a01-e1", "type": "mc", "prompt": "Qual tecnologia é mais indicada para resolver grandes regiões repetitivas e variantes estruturais?", "options": ["Leituras curtas de 150 pb", "Leituras longas (PacBio ou Nanopore)", "Microarranjos", "PCR convencional"], "answer": 1, "explanation": "Leituras longas atravessam repetições e pontos de quebra de rearranjos, que leituras curtas não conseguem posicionar de forma única." },
+        { "id": "m05-a01-e2", "type": "mc", "prompt": "Um genoma de 3 Gb foi sequenciado com 900 Gb de leituras. Qual a profundidade média aproximada?", "options": ["3x", "30x", "300x", "0,3x"], "answer": 2, "explanation": "Profundidade média ≈ total de bases sequenciadas ÷ tamanho do genoma = 900 ÷ 3 = 300x." }
+      ]
+    },
+    {
+      "id": "m05-a02",
+      "slug": "qualidade-e-controle-de-qualidade",
+      "title": "Qualidade das leituras e controle de qualidade",
+      "minutes": 15,
+      "objectives": [
+        "Listar as fontes de erro e de viés em dados de NGS.",
+        "Usar FastQC e MultiQC para avaliar leituras.",
+        "Aplicar corte de adaptadores e de bases de baixa qualidade."
+      ],
+      "keyConcepts": ["Controle de qualidade", "FastQC", "MultiQC", "Adaptadores", "Trimming", "Duplicatas", "Conteúdo GC"],
+      "summary": "Erros de sequenciamento, adaptadores remanescentes, duplicatas e contaminações comprometem análises. O controle de qualidade (QC) com FastQC resume, por amostra, qualidade por posição, conteúdo GC, duplicação e adaptadores; o MultiQC agrega muitos relatórios. Ferramentas como Cutadapt, Trimmomatic ou fastp removem adaptadores e bases ruins, e o QC deve ser repetido após o corte.",
+      "glossary": ["controle-de-qualidade", "adaptador", "trimming", "conteudo-gc", "duplicata", "phred"],
+      "references": [
+        { "text": "Andrews S. FastQC: a quality control tool for high throughput sequence data. Babraham Bioinformatics.", "url": "https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" },
+        { "text": "Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics, 32(19): 3047–3048, 2016.", "url": "https://doi.org/10.1093/bioinformatics/btw354" },
+        { "text": "Martin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1): 10–12, 2011.", "url": "https://doi.org/10.14806/ej.17.1.200" },
+        { "text": "Bolger AM, Lohse M, Usadel B. Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15): 2114–2120, 2014.", "url": "https://doi.org/10.1093/bioinformatics/btu170" },
+        { "text": "Chen S, Zhou Y, Chen Y, Gu J. fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics, 34(17): i884–i890, 2018.", "url": "https://doi.org/10.1093/bioinformatics/bty560" }
+      ],
+      "exercises": [
+        { "id": "m05-a02-e1", "type": "mc", "prompt": "O FastQC indica 'Adapter Content' elevado no final das leituras. Qual a explicação mais provável?", "options": ["Contaminação bacteriana", "Fragmentos da biblioteca menores que o comprimento da leitura", "Erro na codificação Phred", "Genoma com alto conteúdo GC"], "answer": 1, "explanation": "Quando o fragmento é mais curto que a leitura, o sequenciador lê além do inserto e entra no adaptador. A solução é o corte de adaptadores (trimming)." },
+        { "id": "m05-a02-e2", "type": "tf", "prompt": "Um alerta (warning) do FastQC sempre significa que a amostra deve ser descartada.", "answer": false, "explanation": "Falso. Os limites do FastQC são genéricos. Em RNA-Seq, por exemplo, é esperado alto nível de duplicação para genes muito expressos. A interpretação depende do tipo de experimento." }
+      ]
+    },
+    {
+      "id": "m05-a03",
+      "slug": "interpretacao-dos-resultados",
+      "title": "Interpretação dos resultados de sequenciamento",
+      "minutes": 14,
+      "objectives": [
+        "Interpretar métricas de rendimento, mapeamento e cobertura.",
+        "Reconhecer padrões que indicam problemas técnicos.",
+        "Documentar critérios de aceitação antes da análise."
+      ],
+      "keyConcepts": ["Rendimento", "Taxa de mapeamento", "Uniformidade da cobertura", "Tamanho de inserto", "Contaminação", "Critério de aceitação"],
+      "summary": "Após o sequenciamento, avaliam-se rendimento, qualidade, taxa de mapeamento, profundidade e uniformidade da cobertura, tamanho dos fragmentos e sinais de contaminação. Os critérios de aceitação devem ser definidos antes da análise e adaptados ao tipo de experimento (genoma, exoma, RNA-Seq, amplicons).",
+      "glossary": ["cobertura", "taxa-de-mapeamento", "controle-de-qualidade"],
+      "references": [
+        { "text": "Sims D, Sudbery I, Ilott NE, Heger A, Ponting CP. Sequencing depth and coverage: key considerations in genomic analyses. Nature Reviews Genetics, 15(2): 121–132, 2014.", "url": "https://doi.org/10.1038/nrg3642" },
+        { "text": "Danecek P et al. Twelve years of SAMtools and BCFtools. GigaScience, 10(2): giab008, 2021.", "url": "https://doi.org/10.1093/gigascience/giab008" },
+        { "text": "Okonechnikov K, Conesa A, García-Alcalde F. Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data. Bioinformatics, 32(2): 292–294, 2016.", "url": "https://doi.org/10.1093/bioinformatics/btv566" }
+      ],
+      "exercises": [
+        { "id": "m05-a03-e1", "type": "mc", "prompt": "Uma amostra de DNA humano tem apenas 40% das leituras mapeadas no genoma humano. Qual a hipótese a investigar primeiro?", "options": ["O genoma de referência está correto e não há problema", "Contaminação ou erro de referência/espécie", "Profundidade excessiva", "Excesso de qualidade das bases"], "answer": 1, "explanation": "Para DNA humano bem preparado, espera-se taxa de mapeamento alta. Uma taxa baixa sugere contaminação, troca de amostra ou referência inadequada." },
+        { "id": "m05-a03-e2", "type": "tf", "prompt": "Duas amostras com a mesma profundidade média sempre têm a mesma qualidade de cobertura.", "answer": false, "explanation": "Falso. A média esconde a uniformidade: uma amostra pode ter regiões com cobertura muito alta e outras quase sem leituras." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m05-q1", "type": "mc", "prompt": "Qual é a principal característica do sequenciamento de nova geração em relação ao método de Sanger?", "options": ["Sequenciamento massivamente paralelo de milhões de fragmentos", "Leituras sempre mais longas", "Ausência de erros", "Dispensa preparo de amostra"], "answer": 0, "explanation": "O NGS sequencia milhões a bilhões de fragmentos em paralelo, reduzindo o custo por base." },
+    { "id": "m05-q2", "type": "mc", "prompt": "Em sequenciamento paired-end, o que é obtido de cada fragmento?", "options": ["Uma leitura de cada extremidade", "Duas cópias da mesma extremidade", "A sequência completa do cromossomo", "Somente a qualidade"], "answer": 0, "explanation": "O paired-end lê as duas extremidades do fragmento, o que melhora o mapeamento e permite detectar rearranjos." },
+    { "id": "m05-q3", "type": "tf", "prompt": "Profundidade de 30x significa que, em média, cada base do genoma foi coberta por 30 leituras.", "answer": true, "explanation": "Verdadeiro. A profundidade média é o número médio de leituras que cobrem cada posição." },
+    { "id": "m05-q4", "type": "mc", "prompt": "Qual ferramenta agrega relatórios de QC de muitas amostras em um único relatório?", "options": ["MultiQC", "BLAST", "GATK", "PyMOL"], "answer": 0, "explanation": "O MultiQC reúne resultados de FastQC, alinhadores e outras ferramentas em um relatório único." },
+    { "id": "m05-q5", "type": "mc", "prompt": "Qual é o efeito esperado de não remover adaptadores antes do alinhamento?", "options": ["Melhora da taxa de mapeamento", "Leituras com trechos que não correspondem ao genoma, prejudicando o alinhamento", "Aumento da qualidade Phred", "Nenhum efeito"], "answer": 1, "explanation": "Adaptadores não fazem parte do genoma; eles reduzem o mapeamento e podem gerar falsas variantes próximas às extremidades." },
+    { "id": "m05-q6", "type": "tf", "prompt": "Critérios de aceitação de qualidade devem ser definidos antes de olhar os resultados biológicos.", "answer": true, "explanation": "Verdadeiro. Definir critérios a priori evita decisões enviesadas pelo resultado desejado." }
+  ]
+}

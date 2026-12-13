@@ -1,0 +1,51 @@
+<h2 id="anotacao">Anotação funcional</h2>
+<p>Um VCF bruto informa posição e alelos, mas não o significado biológico. A <strong>anotação</strong> acrescenta:</p>
+<ul>
+  <li><strong>gene e transcrito</strong> afetados;</li>
+  <li><strong>consequência</strong> prevista, segundo termos da Sequence Ontology: <em>missense_variant</em>, <em>stop_gained</em>, <em>frameshift_variant</em>, <em>splice_donor_variant</em>, <em>synonymous_variant</em>, <em>intron_variant</em>…;</li>
+  <li>notação HGVS (<code>c.</code> e <code>p.</code>);</li>
+  <li><strong>frequência populacional</strong> (gnomAD);</li>
+  <li><strong>preditores de impacto</strong> (SIFT, PolyPhen-2, CADD, REVEL…);</li>
+  <li><strong>registros clínicos</strong> (ClinVar) e literatura.</li>
+</ul>
+<p>Ferramentas comuns: <strong>Ensembl VEP</strong>, <strong>SnpEff</strong> e <strong>ANNOVAR</strong>. A mesma variante pode ter consequências diferentes em transcritos diferentes do mesmo gene; por isso, define-se um transcrito de referência (por exemplo, os transcritos MANE Select, acordados entre NCBI e EMBL-EBI).</p>
+
+<h2 id="priorizacao">Priorização de variantes</h2>
+<p>Em uma investigação de doença rara, a priorização costuma seguir etapas como:</p>
+<ol>
+  <li>remover chamadas de baixa qualidade;</li>
+  <li>remover variantes frequentes na população (limiar compatível com a doença e o modo de herança);</li>
+  <li>priorizar consequências com maior potencial de impacto (perda de função, missense em domínios importantes, splicing);</li>
+  <li>considerar o modo de herança (dominante, recessivo, ligado ao X, <em>de novo</em> em trios);</li>
+  <li>cruzar com genes associados ao fenótipo do paciente (ex.: ontologia HPO);</li>
+  <li>revisar manualmente as candidatas no IGV e na literatura.</li>
+</ol>
+
+<h2 id="interpretacao">Interpretação clínica</h2>
+<p>As diretrizes <strong>ACMG/AMP</strong> classificam variantes em cinco categorias — patogênica, provavelmente patogênica, de significado incerto (VUS), provavelmente benigna e benigna — combinando critérios de evidência populacional, computacional, funcional, de segregação e clínica. Grupos de especialistas (ClinGen) publicam refinamentos dos critérios para genes específicos.</p>
+<div class="callout callout--warning">
+  <span class="callout-title">Responsabilidade</span>
+  <p>A classificação clínica é feita por laboratórios habilitados e profissionais qualificados, com aconselhamento genético. Este curso apresenta os conceitos para fins educacionais.</p>
+</div>
+
+<h2 id="limitacoes">Limitações</h2>
+<ul>
+  <li><strong>Regiões difíceis:</strong> repetições, duplicações segmentares e genes com pseudogenes têm baixa mapeabilidade.</li>
+  <li><strong>Tipos de variante:</strong> exomas e leituras curtas detectam mal variantes estruturais, expansões de repetições e algumas CNVs.</li>
+  <li><strong>Cobertura:</strong> ausência de variante em região mal coberta não é evidência de ausência.</li>
+  <li><strong>Referência e anotação:</strong> versões diferentes (GRCh37/38, transcritos) mudam coordenadas e consequências.</li>
+  <li><strong>Diversidade populacional:</strong> a sub-representação de populações nos bancos prejudica a interpretação, inclusive para a população brasileira, miscigenada. Iniciativas nacionais de genômica buscam reduzir essa lacuna.</li>
+  <li><strong>Conhecimento em evolução:</strong> classificações mudam; uma VUS hoje pode ser reclassificada no futuro.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Lendo uma anotação (exemplo sintético, formato simplificado do VEP)</span>
+<pre><code>Variante: chr17:g.0000000C&gt;T (posição fictícia)
+Gene: GENE_X   Transcrito: NM_000000.0
+Consequência: stop_gained    HGVSc: c.1000C&gt;T   HGVSp: p.Gln334Ter
+gnomAD AF: ausente
+ClinVar: sem registro
+SIFT/PolyPhen: não se aplicam (variante nonsense)</code></pre>
+  <p>Uma variante nonsense ausente em bancos populacionais é uma forte candidata em uma investigação, mas sua relevância depende, por exemplo, de a perda de função desse gene causar a doença investigada e de o códon de parada provocar degradação do mRNA. Pratique na <a href="{{root}}laboratorio/index.html#atividade-variantes">atividade de interpretação de variantes</a>.</p>
+</div>

@@ -1,0 +1,60 @@
+<h2 id="o-que-e">O que é um pipeline</h2>
+<p>Um <strong>pipeline</strong> (ou <em>workflow</em>) é uma sequência de etapas em que a saída de uma é a entrada da seguinte. Em Bioinformática, transforma dados brutos (ex.: FASTQ) em resultados interpretáveis (ex.: lista de variantes anotadas ou genes diferencialmente expressos).</p>
+<ul class="flow" aria-label="Pipeline genômico típico"><li>FASTQ</li><li>QC</li><li>Trimming</li><li>Alinhamento (BAM)</li><li>Pós-processamento</li><li>Chamada de variantes (VCF)</li><li>Anotação</li><li>Relatório</li></ul>
+<p>Cada etapa tem <strong>entradas</strong>, <strong>saídas</strong>, <strong>parâmetros</strong> e uma <strong>ferramenta com versão</strong>. Pensar o pipeline como um grafo de dependências (quem depende de quem) é a base da automação que veremos na aula 3.</p>
+
+<h2 id="organizacao">Organização do projeto</h2>
+<p>Uma estrutura previsível facilita o trabalho em equipe e a revisão:</p>
+<pre><code>projeto/
+├── README.md            # objetivo, como executar, contatos
+├── config/
+│   ├── amostras.tsv     # planilha de amostras e metadados
+│   └── parametros.yaml  # parâmetros de cada etapa
+├── data/
+│   ├── raw/             # dados brutos (somente leitura) + checksums
+│   └── reference/       # genoma e anotação, com versão
+├── workflow/            # Snakefile ou main.nf, scripts
+├── envs/                # ambientes Conda ou definições de container
+├── results/             # saídas finais
+└── logs/                # registros de execução</code></pre>
+<ul>
+  <li><strong>Dados brutos são imutáveis</strong>: nunca são editados; toda transformação gera um novo arquivo.</li>
+  <li><strong>Integridade</strong>: confira checksums (<code>md5sum</code>, <code>sha256sum</code>) após transferir arquivos.</li>
+  <li><strong>Nomes consistentes</strong>: sem espaços ou acentos, com o identificador da amostra no nome.</li>
+</ul>
+
+<h2 id="metadados">Planilha de amostras e metadados</h2>
+<p>A planilha de amostras liga cada arquivo ao contexto experimental. Erros nela (troca de condição, de lote ou de sexo) se propagam por toda a análise.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Exemplo de amostras.tsv (sintético)</caption>
+  <thead><tr><th>amostra</th><th>condicao</th><th>lote</th><th>fastq_1</th><th>fastq_2</th></tr></thead>
+  <tbody>
+    <tr><td>S01</td><td>controle</td><td>L1</td><td>S01_R1.fastq.gz</td><td>S01_R2.fastq.gz</td></tr>
+    <tr><td>S02</td><td>tratado</td><td>L1</td><td>S02_R1.fastq.gz</td><td>S02_R2.fastq.gz</td></tr>
+    <tr><td>S03</td><td>controle</td><td>L2</td><td>S03_R1.fastq.gz</td><td>S03_R2.fastq.gz</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Registrar o <strong>lote</strong> (data de preparo ou corrida) permite detectar e corrigir <em>efeitos de lote</em> na análise estatística. Os princípios <strong>FAIR</strong> (encontrável, acessível, interoperável e reutilizável) orientam como descrever e compartilhar esses dados.</p>
+
+<h2 id="pre-processamento">Pré-processamento</h2>
+<p>O pré-processamento prepara os dados para a análise principal:</p>
+<ol>
+  <li>conferência de integridade e de formato (FASTQ válido, pares sincronizados);</li>
+  <li>controle de qualidade inicial (FastQC);</li>
+  <li>remoção de adaptadores e bases de baixa qualidade;</li>
+  <li>quando aplicável, remoção de leituras de contaminantes (ex.: leituras humanas em amostras de microbioma);</li>
+  <li>novo controle de qualidade e relatório agregado (MultiQC).</li>
+</ol>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Verificando integridade e contando leituras</span>
+<pre><code># conferir checksums fornecidos pelo centro de sequenciamento
+sha256sum -c checksums.sha256
+
+# contar leituras de um FASTQ comprimido (4 linhas por leitura)
+echo $(( $(zcat S01_R1.fastq.gz | wc -l) / 4 ))</code></pre>
+  <p>Se R1 e R2 de uma mesma amostra tiverem números de leituras diferentes, os arquivos estão dessincronizados ou incompletos. Pratique a ordenação das etapas na <a href="{{root}}laboratorio/index.html#atividade-pipeline">atividade de pipeline</a> do Laboratório.</p>
+</div>

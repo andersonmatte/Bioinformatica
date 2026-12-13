@@ -1,0 +1,99 @@
+{
+  "id": "m09",
+  "number": 9,
+  "slug": "genomica-comparativa-e-metagenomica",
+  "title": "Genômica Comparativa e Metagenômica",
+  "level": 3,
+  "icon": "tree",
+  "summary": "Comparação de genomas, homologia, ortologia, filogenia molecular, microbioma e análise metagenômica.",
+  "objectives": [
+    "Diferenciar homologia, ortologia e paralogia e aplicar esses conceitos à inferência de função.",
+    "Construir e interpretar árvores filogenéticas a partir de alinhamentos múltiplos.",
+    "Comparar abordagens de 16S rRNA e metagenômica shotgun.",
+    "Interpretar análises de diversidade e de composição de microbiomas."
+  ],
+  "lessons": [
+    {
+      "id": "m09-a01",
+      "slug": "comparacao-de-genomas-homologia-e-ortologia",
+      "title": "Comparação de genomas, homologia e ortologia",
+      "minutes": 15,
+      "objectives": [
+        "Definir homólogos, ortólogos e parálogos.",
+        "Explicar sintenia e eventos de rearranjo e duplicação.",
+        "Usar ortologia para transferir anotação funcional com cautela."
+      ],
+      "keyConcepts": ["Genômica comparativa", "Homologia", "Ortólogo", "Parálogo", "Sintenia", "Transferência horizontal", "Região conservada"],
+      "summary": "A genômica comparativa estuda semelhanças e diferenças entre genomas. Genes homólogos têm ancestral comum: ortólogos se separaram por especiação e tendem a manter a função; parálogos surgiram por duplicação e podem divergir de função. A conservação da ordem dos genes (sintenia) revela rearranjos, e regiões conservadas entre espécies distantes sugerem importância funcional.",
+      "glossary": ["genomica-comparativa", "homologia", "ortologo", "paralogo", "sintenia"],
+      "references": [
+        { "text": "Fitch WM. Distinguishing homologous from analogous proteins. Systematic Zoology, 19(2): 99–113, 1970.", "url": "https://doi.org/10.2307/2412448" },
+        { "text": "Koonin EV. Orthologs, paralogs, and evolutionary genomics. Annual Review of Genetics, 39: 309–338, 2005.", "url": "https://doi.org/10.1146/annurev.genet.39.073003.114725" },
+        { "text": "Tatusov RL, Koonin EV, Lipman DJ. A genomic perspective on protein families. Science, 278(5338): 631–637, 1997.", "url": "https://doi.org/10.1126/science.278.5338.631" },
+        { "text": "OrthoDB — catálogo hierárquico de ortólogos.", "url": "https://www.orthodb.org/" }
+      ],
+      "exercises": [
+        { "id": "m09-a01-e1", "type": "mc", "prompt": "Os genes da hemoglobina alfa e beta de humanos surgiram de uma duplicação gênica ancestral. Eles são:", "options": ["Ortólogos", "Parálogos", "Análogos", "Xenólogos"], "answer": 1, "explanation": "Genes relacionados por duplicação dentro de uma linhagem são parálogos." },
+        { "id": "m09-a01-e2", "type": "tf", "prompt": "Similaridade de sequência alta pode ser usada como evidência de homologia, mas homologia é uma relação de ancestralidade, não uma porcentagem.", "answer": true, "explanation": "Verdadeiro. Dizer “70% de homologia” é incorreto; o correto é falar em identidade ou similaridade, e inferir se há homologia." }
+      ]
+    },
+    {
+      "id": "m09-a02",
+      "slug": "filogenia-molecular",
+      "title": "Filogenia molecular",
+      "minutes": 15,
+      "objectives": [
+        "Ler e interpretar uma árvore filogenética.",
+        "Comparar métodos de distância, máxima verossimilhança e inferência bayesiana.",
+        "Avaliar o suporte dos ramos com bootstrap."
+      ],
+      "keyConcepts": ["Árvore filogenética", "Clado", "Alinhamento múltiplo", "Modelo de substituição", "Máxima verossimilhança", "Bootstrap", "Enraizamento"],
+      "summary": "A filogenia molecular reconstrói relações evolutivas a partir de sequências. O fluxo típico é alinhamento múltiplo (MAFFT, MUSCLE, Clustal Omega), escolha de modelo de substituição e inferência da árvore por distâncias (Neighbor-Joining), máxima verossimilhança (IQ-TREE, RAxML) ou métodos bayesianos (MrBayes, BEAST). O suporte dos ramos é avaliado por bootstrap ou probabilidades posteriores.",
+      "glossary": ["filogenia", "alinhamento-multiplo", "bootstrap", "clado"],
+      "references": [
+        { "text": "Saitou N, Nei M. The neighbor-joining method: a new method for reconstructing phylogenetic trees. Molecular Biology and Evolution, 4(4): 406–425, 1987.", "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040454" },
+        { "text": "Felsenstein J. Evolutionary trees from DNA sequences: a maximum likelihood approach. Journal of Molecular Evolution, 17(6): 368–376, 1981.", "url": "https://doi.org/10.1007/BF01734359" },
+        { "text": "Katoh K, Standley DM. MAFFT multiple sequence alignment software version 7. Molecular Biology and Evolution, 30(4): 772–780, 2013.", "url": "https://doi.org/10.1093/molbev/mst010" },
+        { "text": "Minh BQ et al. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. Molecular Biology and Evolution, 37(5): 1530–1534, 2020.", "url": "https://doi.org/10.1093/molbev/msaa015" },
+        { "text": "Felsenstein J. Confidence limits on phylogenies: an approach using the bootstrap. Evolution, 39(4): 783–791, 1985.", "url": "https://doi.org/10.1111/j.1558-5646.1985.tb00420.x" }
+      ],
+      "exercises": [
+        { "id": "m09-a02-e1", "type": "mc", "prompt": "O que um valor de bootstrap de 98% em um ramo indica?", "options": ["Que 98% das espécies pertencem ao clado", "Que o agrupamento apareceu em 98% das árvores reconstruídas a partir de reamostragens do alinhamento", "Que as sequências são 98% idênticas", "Que o ramo tem 98 mutações"], "answer": 1, "explanation": "O bootstrap reamostra colunas do alinhamento; valores altos indicam que o agrupamento é robusto a essa reamostragem." },
+        { "id": "m09-a02-e2", "type": "tf", "prompt": "A qualidade do alinhamento múltiplo influencia diretamente a árvore filogenética obtida.", "answer": true, "explanation": "Verdadeiro. Erros de alinhamento criam homologias posicionais falsas e podem distorcer a topologia." }
+      ]
+    },
+    {
+      "id": "m09-a03",
+      "slug": "microbioma-e-metagenomica",
+      "title": "Microbioma e análise metagenômica",
+      "minutes": 16,
+      "objectives": [
+        "Diferenciar sequenciamento de amplicons 16S e metagenômica shotgun.",
+        "Descrever um pipeline metagenômico e suas ferramentas.",
+        "Interpretar diversidade alfa e beta e reconhecer vieses."
+      ],
+      "keyConcepts": ["Microbioma", "Metagenoma", "16S rRNA", "ASV", "Shotgun", "Classificação taxonômica", "Diversidade alfa e beta", "MAG"],
+      "summary": "A metagenômica estuda o material genético recuperado diretamente de comunidades microbianas, sem cultivo. O sequenciamento de amplicons do gene 16S rRNA identifica a composição bacteriana a baixo custo; a metagenômica shotgun sequencia todo o DNA e permite análise taxonômica mais fina e funcional, além da montagem de genomas (MAGs). Diversidade alfa mede a riqueza dentro de uma amostra e diversidade beta compara amostras.",
+      "glossary": ["metagenomica", "microbioma", "16s-rrna", "asv", "diversidade"],
+      "references": [
+        { "text": "Handelsman J et al. Molecular biological access to the chemistry of unknown soil microbes: a new frontier for natural products. Chemistry & Biology, 5(10): R245–R249, 1998.", "url": "https://doi.org/10.1016/S1074-5521(98)90108-9" },
+        { "text": "Bolyen E et al. Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. Nature Biotechnology, 37(8): 852–857, 2019.", "url": "https://doi.org/10.1038/s41587-019-0209-9" },
+        { "text": "Callahan BJ et al. DADA2: high-resolution sample inference from Illumina amplicon data. Nature Methods, 13(7): 581–583, 2016.", "url": "https://doi.org/10.1038/nmeth.3869" },
+        { "text": "Wood DE, Lu J, Langmead B. Improved metagenomic analysis with Kraken 2. Genome Biology, 20: 257, 2019.", "url": "https://doi.org/10.1186/s13059-019-1891-0" },
+        { "text": "Quince C et al. Shotgun metagenomics, from sampling to analysis. Nature Biotechnology, 35(9): 833–844, 2017.", "url": "https://doi.org/10.1038/nbt.3935" }
+      ],
+      "exercises": [
+        { "id": "m09-a03-e1", "type": "mc", "prompt": "Qual abordagem permite avaliar genes funcionais (por exemplo, de resistência a antimicrobianos) presentes em uma comunidade?", "options": ["Amplicons do 16S rRNA", "Metagenômica shotgun", "Sanger de um único clone", "Western blot"], "answer": 1, "explanation": "A metagenômica shotgun sequencia todo o DNA, incluindo genes funcionais; o 16S informa principalmente a composição taxonômica." },
+        { "id": "m09-a03-e2", "type": "tf", "prompt": "A diversidade beta compara a composição microbiana entre amostras diferentes.", "answer": true, "explanation": "Verdadeiro. A diversidade alfa é medida dentro de cada amostra; a beta, entre amostras (por exemplo, distância de Bray–Curtis)." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m09-q1", "type": "mc", "prompt": "Genes de espécies diferentes que divergiram a partir de um evento de especiação são:", "options": ["Parálogos", "Ortólogos", "Pseudogenes", "Análogos"], "answer": 1, "explanation": "Ortólogos são separados por especiação e são os melhores candidatos para transferência de função entre espécies." },
+    { "id": "m09-q2", "type": "mc", "prompt": "Qual software é usado para alinhamento múltiplo de sequências?", "options": ["MAFFT", "FastQC", "DESeq2", "samtools"], "answer": 0, "explanation": "MAFFT, MUSCLE e Clustal Omega estão entre os alinhadores múltiplos mais usados." },
+    { "id": "m09-q3", "type": "tf", "prompt": "A metagenômica permite estudar microrganismos que não podem ser cultivados em laboratório.", "answer": true, "explanation": "Verdadeiro. O DNA é extraído diretamente da amostra ambiental ou clínica." },
+    { "id": "m09-q4", "type": "mc", "prompt": "Qual ferramenta é usada para classificação taxonômica de leituras metagenômicas por k-mers?", "options": ["Kraken2", "STAR", "PyMOL", "GATK"], "answer": 0, "explanation": "O Kraken2 compara k-mers das leituras com um banco de referência e atribui a menor categoria taxonômica compatível." },
+    { "id": "m09-q5", "type": "mc", "prompt": "O que é sintenia?", "options": ["A conservação da ordem dos genes entre genomas de espécies diferentes", "A taxa de mutação de um gene", "Um tipo de sequenciamento", "Uma medida de diversidade microbiana"], "answer": 0, "explanation": "Blocos sintênicos indicam regiões cuja organização foi mantida desde o ancestral comum." },
+    { "id": "m09-q6", "type": "tf", "prompt": "Abundâncias relativas obtidas por 16S refletem exatamente a proporção de células de cada bactéria na amostra.", "answer": false, "explanation": "Falso. Viés de extração, de amplificação e variação no número de cópias do gene 16S entre espécies distorcem as proporções." }
+  ]
+}

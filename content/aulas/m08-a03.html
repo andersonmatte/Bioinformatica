@@ -1,0 +1,48 @@
+<h2 id="visualizacao">Visualização de resultados</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Gráficos essenciais em RNA-Seq</caption>
+  <thead><tr><th>Gráfico</th><th>Eixos e elementos</th><th>Para que serve</th></tr></thead>
+  <tbody>
+    <tr><td>PCA</td><td>Componentes principais das amostras (após transformação estabilizadora de variância)</td><td>Ver se réplicas se agrupam e identificar outliers e efeitos de lote</td></tr>
+    <tr><td>MA plot</td><td>X: expressão média; Y: log2FC</td><td>Ver a relação entre nível de expressão e magnitude do efeito</td></tr>
+    <tr><td>Volcano plot</td><td>X: log2FC; Y: −log10(p)</td><td>Destacar genes com grande efeito e alta significância</td></tr>
+    <tr><td>Heatmap</td><td>Genes × amostras, cores por expressão padronizada, com agrupamento hierárquico</td><td>Mostrar padrões em conjuntos de genes</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Antes de testar hipóteses, a PCA e a correlação entre amostras são verificações de qualidade: uma réplica isolada das demais pode indicar problema técnico ou troca de amostra.</p>
+
+<h2 id="funcional">Análise funcional</h2>
+<p>Uma lista de centenas de genes é difícil de interpretar. A análise funcional pergunta quais processos biológicos estão representados:</p>
+<ul>
+  <li><strong>Gene Ontology (GO):</strong> vocabulário controlado em três domínios — processo biológico, função molecular e componente celular.</li>
+  <li><strong>Vias:</strong> KEGG e Reactome descrevem vias metabólicas e de sinalização.</li>
+  <li><strong>Análise de super-representação (ORA):</strong> testa se termos aparecem mais do que o esperado na lista de genes significativos, comparada a um universo adequado (os genes de fato testados).</li>
+  <li><strong>GSEA:</strong> usa a lista completa ordenada (por exemplo, por log2FC) e avalia se um conjunto de genes se concentra em uma das extremidades — sem exigir um corte arbitrário.</li>
+</ul>
+<div class="callout">
+  <span class="callout-title">Cuidado comum</span>
+  <p>Usar o genoma inteiro como universo em uma ORA, em vez dos genes expressos e testados, infla artificialmente a significância de termos ligados ao tecido estudado.</p>
+</div>
+
+<h2 id="avancado">Análises avançadas</h2>
+<ul>
+  <li><strong>Isoformas e splicing alternativo:</strong> um gene pode produzir várias isoformas. Ferramentas como rMATS, SUPPA2 e DEXSeq detectam eventos como pulo de éxon (<em>exon skipping</em>), retenção de íntron e sítios alternativos de splicing; Salmon e kallisto estimam abundâncias por transcrito.</li>
+  <li><strong>Correção de efeitos de lote:</strong> incluir o lote como covariável no modelo; métodos como ComBat-seq ajustam as contagens quando necessário.</li>
+  <li><strong>Desenhos complexos:</strong> séries temporais, interações entre fatores e amostras pareadas são modelados por fórmulas de desenho.</li>
+  <li><strong>Leituras longas:</strong> sequenciam transcritos completos e permitem identificar isoformas diretamente.</li>
+  <li><strong>Single-cell RNA-Seq:</strong> mede a expressão por célula (Módulo 11).</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Lendo um volcano plot</span>
+  <p>Imagine um volcano plot com linhas de corte em |log2FC| = 1 e FDR = 0,05:</p>
+  <ul>
+    <li>pontos no <strong>canto superior direito</strong>: genes significativamente <em>aumentados</em> com efeito grande;</li>
+    <li>pontos no <strong>canto superior esquerdo</strong>: significativamente <em>reduzidos</em>;</li>
+    <li>pontos altos, mas próximos de log2FC = 0: significativos com efeito pequeno — muitas vezes genes muito expressos com pouca variabilidade;</li>
+    <li>pontos baixos e afastados do centro: grande efeito sem significância — frequentemente genes pouco expressos e ruidosos.</li>
+  </ul>
+</div>

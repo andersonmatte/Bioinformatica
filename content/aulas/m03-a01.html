@@ -1,0 +1,58 @@
+<h2 id="tipos-de-banco">Tipos de bancos de dados biológicos</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Como os bancos se organizam</caption>
+  <thead><tr><th>Tipo</th><th>O que contém</th><th>Exemplos</th></tr></thead>
+  <tbody>
+    <tr><td>Primário (de arquivo)</td><td>Sequências como foram submetidas, com anotação do autor</td><td>GenBank, ENA, DDBJ, SRA (leituras brutas), PDB (estruturas)</td></tr>
+    <tr><td>Secundário / curado</td><td>Dados revisados, padronizados e não redundantes</td><td>RefSeq, UniProtKB/Swiss-Prot, ClinVar</td></tr>
+    <tr><td>Integrador / navegador de genomas</td><td>Genomas anotados com genes, transcritos, variantes e comparações</td><td>Ensembl, UCSC Genome Browser, NCBI Gene</td></tr>
+    <tr><td>Funcional / de vias</td><td>Funções, vias metabólicas e ontologias</td><td>Gene Ontology, KEGG, Reactome</td></tr>
+  </tbody>
+</table>
+</div>
+<p>GenBank (NCBI, EUA), ENA (EMBL-EBI, Europa) e DDBJ (Japão) formam a <strong>INSDC</strong> e sincronizam seus dados diariamente: uma sequência submetida a um deles aparece nos três.</p>
+
+<h2 id="ncbi">NCBI e GenBank</h2>
+<p>O <strong>National Center for Biotechnology Information</strong> reúne dezenas de bancos integrados pelo sistema de busca Entrez: Nucleotide (inclui o GenBank), Protein, Gene, PubMed, SRA, dbSNP, ClinVar, entre outros. Um registro do GenBank tem um <strong>número de acesso com versão</strong> — por exemplo, <code>NM_007294.4</code>, um transcrito de referência do gene <em>BRCA1</em>; o sufixo <code>.4</code> muda quando a sequência é atualizada.</p>
+<p>O <strong>RefSeq</strong> é a coleção curada e não redundante do NCBI. Prefixos ajudam a reconhecer o tipo de registro:</p>
+<ul>
+  <li><code>NC_</code> cromossomo completo; <code>NM_</code> mRNA; <code>NR_</code> RNA não codificante; <code>NP_</code> proteína;</li>
+  <li><code>XM_</code>, <code>XP_</code>: registros previstos computacionalmente (modelos).</li>
+</ul>
+
+<h2 id="ensembl">Ensembl</h2>
+<p>O <strong>Ensembl</strong> (EMBL-EBI e Wellcome Sanger Institute) fornece genomas de vertebrados e outros organismos com anotação de genes, transcritos, variantes, regulação e comparações entre espécies. Seus identificadores seguem o padrão <code>ENSG</code> (gene), <code>ENST</code> (transcrito) e <code>ENSP</code> (proteína) para humanos — por exemplo, <code>ENSG00000012048</code> para <em>BRCA1</em>. O Ensembl também oferece o <strong>BioMart</strong> (exportação em lote) e o <strong>VEP</strong> (anotação de variantes).</p>
+<div class="callout">
+  <span class="callout-title">Versões do genoma humano</span>
+  <p>As duas montagens mais usadas são <strong>GRCh37</strong> (hg19) e <strong>GRCh38</strong> (hg38). A mesma variante tem coordenadas diferentes em cada uma; misturar versões é um erro comum e grave. Mais recentemente, a montagem completa T2T-CHM13 também passou a ser usada.</p>
+</div>
+
+<h2 id="uniprot">UniProt</h2>
+<p>O <strong>UniProt</strong> é a principal base de conhecimento sobre proteínas. O <strong>UniProtKB</strong> tem duas seções: <strong>Swiss-Prot</strong> (revisada manualmente) e <strong>TrEMBL</strong> (anotada automaticamente). Uma entrada reúne sequência, função, domínios, modificações pós-traducionais, localização subcelular, variantes conhecidas e links para estruturas (PDB, AlphaFold DB). Os acessos têm formato como <code>P38398</code> (BRCA1 humana).</p>
+
+<h2 id="como-buscar">Introdução ao uso: um roteiro de busca</h2>
+<ol>
+  <li>No <a href="https://www.ncbi.nlm.nih.gov/gene/" rel="noopener">NCBI Gene</a>, pesquise <code>BRCA1 human</code>. Observe o símbolo oficial, o ID do gene, a localização cromossômica e os transcritos RefSeq.</li>
+  <li>Abra o transcrito <code>NM_…</code> e baixe a sequência em FASTA (<em>Send to → File → FASTA</em>).</li>
+  <li>No <a href="https://www.ensembl.org/" rel="noopener">Ensembl</a>, busque o mesmo gene e compare os transcritos e a versão do genoma exibida.</li>
+  <li>No <a href="https://www.uniprot.org/" rel="noopener">UniProt</a>, busque <code>BRCA1 human</code>, filtre por <em>Reviewed (Swiss-Prot)</em> e leia a seção <em>Function</em>.</li>
+  <li>Anote todos os identificadores com versão e a data da consulta.</li>
+</ol>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Mesmo gene, vários identificadores</span>
+  <div class="table-wrap" tabindex="0">
+  <table>
+    <thead><tr><th>Recurso</th><th>Identificador (gene BRCA1, humano)</th></tr></thead>
+    <tbody>
+      <tr><td>HGNC (símbolo oficial)</td><td>BRCA1 — HGNC:1100</td></tr>
+      <tr><td>NCBI Gene</td><td>672</td></tr>
+      <tr><td>Ensembl</td><td>ENSG00000012048</td></tr>
+      <tr><td>UniProtKB/Swiss-Prot</td><td>P38398</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Ferramentas de conversão de identificadores (como o BioMart) são usadas para integrar resultados de diferentes bancos.</p>
+</div>

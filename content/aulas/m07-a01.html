@@ -1,0 +1,58 @@
+<h2 id="o-que-sao">O que são variantes genéticas</h2>
+<p><strong>Variant calling</strong> é o processo de identificar diferenças entre o genoma sequenciado e um genoma de referência. Cada diferença é uma <strong>variante</strong>. A referência não representa um genoma “normal” ou “ideal”: é apenas um sistema de coordenadas comum.</p>
+
+<h2 id="tipos">Tipos de variantes</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Classificação por tamanho e natureza</caption>
+  <thead><tr><th>Tipo</th><th>Descrição</th><th>Tamanho típico</th></tr></thead>
+  <tbody>
+    <tr><td>SNV</td><td>Substituição de um único nucleotídeo</td><td>1 pb</td></tr>
+    <tr><td>SNP</td><td>SNV comum na população (convencionalmente, frequência &gt; 1%)</td><td>1 pb</td></tr>
+    <tr><td>MNV</td><td>Substituições adjacentes</td><td>2 ou mais pb</td></tr>
+    <tr><td>Indel</td><td>Pequena inserção ou deleção</td><td>Até ~50 pb</td></tr>
+    <tr><td>Variante estrutural (SV)</td><td>Deleções e inserções grandes, inversões, duplicações, translocações</td><td>Geralmente ≥ 50 pb</td></tr>
+    <tr><td>CNV</td><td>Variação no número de cópias de um segmento</td><td>De kb a Mb</td></tr>
+    <tr><td>Expansão de repetições</td><td>Aumento de repetições curtas em tandem</td><td>Variável</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O limite de ~50 pb entre indel e variante estrutural é uma convenção prática da área. Os métodos de detecção também diferem: SNVs e pequenos indels são identificados com boa acurácia a partir de leituras curtas; variantes estruturais exigem sinais adicionais (pares discordantes, leituras divididas, mudanças de profundidade) ou leituras longas.</p>
+
+<h2 id="germinativa-somatica">Germinativas e somáticas na análise</h2>
+<ul>
+  <li><strong>Germinativas:</strong> presentes em todas as células; em diploides, esperam-se frações alélicas próximas de 50% (heterozigoto) ou 100% (homozigoto).</li>
+  <li><strong>Somáticas:</strong> adquiridas em uma linhagem de células (ex.: tumor). A amostra mistura células normais e tumorais, e subclones podem carregar variantes diferentes; assim, a fração alélica pode ser baixa (5%, 1% ou menos). A análise costuma comparar tumor com tecido normal do mesmo paciente (ferramentas como GATK Mutect2).</li>
+</ul>
+
+<h2 id="frequencia">Frequência alélica</h2>
+<p>O termo aparece em dois sentidos:</p>
+<ul>
+  <li><strong>Na amostra (VAF):</strong> proporção de leituras com o alelo alternativo — por exemplo, 18 de 40 leituras = 45%.</li>
+  <li><strong>Na população:</strong> proporção de alelos em um grupo de pessoas, estimada por projetos como 1000 Genomes e gnomAD.</li>
+</ul>
+
+<h2 id="bancos">Bancos de variantes</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Banco</th><th>Conteúdo</th></tr></thead>
+  <tbody>
+    <tr><td>dbSNP (NCBI)</td><td>Catálogo de variantes curtas com identificadores <code>rs</code></td></tr>
+    <tr><td>gnomAD</td><td>Frequências populacionais a partir de exomas e genomas</td></tr>
+    <tr><td>1000 Genomes</td><td>Variação humana em populações de diversos continentes</td></tr>
+    <tr><td>ClinVar (NCBI)</td><td>Interpretações clínicas submetidas por laboratórios e pesquisadores, com nível de revisão</td></tr>
+    <tr><td>COSMIC</td><td>Mutações somáticas em câncer (condições de licença próprias)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Classifique cada variante (sintéticas)</span>
+<pre><code>REF  ALT         Tipo
+A    G           SNV
+CT   C           deleção de 1 pb (indel)
+G    GTTA        inserção de 3 pb (indel, in-frame se em CDS)
+&lt;DEL&gt; 12.000 pb  variante estrutural (deleção grande)</code></pre>
+  <p>Em uma amostra de tumor, o SNV <code>A&gt;G</code> aparece em 6 de 120 leituras (VAF = 5%): padrão compatível com variante somática subclonal — ou com erro técnico, o que exige métodos e filtros apropriados.</p>
+</div>

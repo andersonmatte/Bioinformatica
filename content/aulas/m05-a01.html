@@ -1,0 +1,57 @@
+<h2 id="sanger">Do método de Sanger ao NGS</h2>
+<p>No método de <strong>Sanger</strong> (1977), a DNA polimerase copia um fragmento na presença de nucleotídeos modificados (didesoxinucleotídeos) que interrompem a síntese. Os fragmentos de diferentes tamanhos são separados por eletroforese capilar e a sequência é lida pela fluorescência. O método produz leituras de cerca de 700 a 1.000 bases com alta acurácia e continua sendo usado para confirmar variantes e sequenciar produtos de PCR — mas processa um fragmento por reação.</p>
+<p>O <strong>sequenciamento de nova geração</strong> (NGS) mudou a escala: milhões a bilhões de fragmentos são sequenciados ao mesmo tempo, o que reduziu drasticamente o custo por base.</p>
+
+<h2 id="tecnologias">Principais tecnologias</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Comparação qualitativa (características variam por modelo e química)</caption>
+  <thead><tr><th>Tecnologia</th><th>Princípio</th><th>Leituras</th><th>Pontos fortes</th><th>Limitações</th></tr></thead>
+  <tbody>
+    <tr><td>Sanger</td><td>Terminação de cadeia</td><td>~700–1.000 pb</td><td>Alta acurácia; padrão de confirmação</td><td>Baixa escala</td></tr>
+    <tr><td>Illumina</td><td>Sequenciamento por síntese com terminadores reversíveis</td><td>Curtas (tipicamente 50–300 pb), single ou paired-end</td><td>Grande volume, alta acurácia por base, custo baixo</td><td>Dificuldade em repetições e variantes estruturais</td></tr>
+    <tr><td>Ion Torrent</td><td>Detecção de íons H<sup>+</sup> liberados na síntese</td><td>Curtas</td><td>Corridas rápidas</td><td>Erros em homopolímeros</td></tr>
+    <tr><td>PacBio HiFi</td><td>Molécula única em tempo real, leituras circulares de consenso</td><td>Longas (≈ 10–25 kb)</td><td>Leituras longas e de alta acurácia</td><td>Maior custo por base</td></tr>
+    <tr><td>Oxford Nanopore</td><td>Variação de corrente elétrica ao passar o DNA por um nanoporo</td><td>Longas a ultralongas (até centenas de kb)</td><td>Portabilidade, leitura em tempo real, detecção direta de modificações de bases</td><td>Taxa de erro por leitura historicamente maior, em melhoria constante</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="biblioteca">Preparação de biblioteca</h2>
+<p>Antes de sequenciar, o DNA (ou cDNA, no caso de RNA) é transformado em uma <strong>biblioteca</strong>:</p>
+<ul class="flow"><li>Extração</li><li>Fragmentação</li><li>Reparo das pontas</li><li>Ligação de adaptadores (com índices)</li><li>Amplificação (opcional)</li><li>Quantificação</li></ul>
+<p>Os <strong>adaptadores</strong> permitem a fixação ao equipamento e contêm <strong>índices</strong> (<em>barcodes</em>), que permitem sequenciar várias amostras juntas e separá-las depois (<em>demultiplexação</em>). Em sequenciamento de exoma ou painéis, há uma etapa de <strong>captura</strong> que enriquece as regiões-alvo.</p>
+
+<h2 id="conceitos">Conceitos fundamentais</h2>
+<dl>
+  <dt>Leitura (read)</dt><dd>Sequência obtida de um fragmento.</dd>
+  <dt>Single-end e paired-end</dt><dd>Leitura de uma extremidade ou das duas extremidades do fragmento.</dd>
+  <dt>Profundidade (depth)</dt><dd>Número de leituras que cobrem uma posição; a profundidade média ≈ (número de leituras × tamanho da leitura) ÷ tamanho do alvo.</dd>
+  <dt>Cobertura (breadth)</dt><dd>Fração do alvo coberta por pelo menos N leituras (ex.: “95% das bases com ≥ 20x”).</dd>
+</dl>
+
+<h2 id="experimentos">Tipos de experimento</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Experimento</th><th>O que sequencia</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td>WGS (genoma completo)</td><td>Todo o DNA</td><td>Variantes em todo o genoma, incluindo estruturais</td></tr>
+    <tr><td>WES (exoma)</td><td>Éxons capturados</td><td>Variantes codificadoras a menor custo</td></tr>
+    <tr><td>Painel-alvo / amplicons</td><td>Genes ou regiões selecionados</td><td>Alta profundidade em poucos genes; diagnóstico e vigilância</td></tr>
+    <tr><td>RNA-Seq</td><td>cDNA de transcritos</td><td>Expressão gênica (Módulo 08)</td></tr>
+    <tr><td>ChIP-Seq, ATAC-Seq</td><td>DNA ligado a proteínas; cromatina acessível</td><td>Regulação e epigenômica</td></tr>
+    <tr><td>Metagenômica e 16S</td><td>DNA de comunidades</td><td>Microbiomas (Módulo 09)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Planejando a profundidade</span>
+  <p>Um projeto quer sequenciar 10 genomas bacterianos de 5 Mb cada, a 100x, com leituras paired-end de 2 × 150 pb.</p>
+  <ul>
+    <li>Bases necessárias por amostra: 5 Mb × 100 = 500 Mb.</li>
+    <li>Cada par fornece 300 pb → cerca de 1,7 milhão de pares por amostra.</li>
+    <li>Para 10 amostras: ≈ 17 milhões de pares, antes de considerar perdas no controle de qualidade e duplicatas.</li>
+  </ul>
+</div>

@@ -1,0 +1,98 @@
+{
+  "id": "m02",
+  "number": 2,
+  "slug": "biologia-molecular-e-genetica",
+  "title": "Biologia Molecular e Genética",
+  "level": 1,
+  "icon": "dna",
+  "summary": "DNA, RNA, genes e cromossomos; replicação, transcrição e tradução; mutações e variabilidade genética.",
+  "objectives": [
+    "Descrever a estrutura do DNA e do RNA e as regras de pareamento de bases.",
+    "Explicar replicação, transcrição e tradução e relacioná-las ao dogma central.",
+    "Usar o código genético para traduzir uma sequência curta.",
+    "Classificar tipos de mutação e relacioná-los à variabilidade genética."
+  ],
+  "lessons": [
+    {
+      "id": "m02-a01",
+      "slug": "dna-rna-genes-e-cromossomos",
+      "title": "DNA, RNA, genes e cromossomos",
+      "minutes": 15,
+      "objectives": [
+        "Descrever os componentes de um nucleotídeo.",
+        "Aplicar as regras de complementaridade e antiparalelismo.",
+        "Diferenciar DNA de RNA e reconhecer os principais tipos de RNA.",
+        "Definir gene, genoma e cromossomo."
+      ],
+      "keyConcepts": ["Nucleotídeo", "Pareamento de bases", "Fitas antiparalelas", "Gene", "Éxon e íntron", "Cromossomo", "Genoma"],
+      "summary": "DNA e RNA são polímeros de nucleotídeos (açúcar, fosfato e base nitrogenada). O DNA forma uma dupla hélice de fitas antiparalelas e complementares (A–T, C–G); o RNA usa ribose e uracila (U) e costuma ser fita simples. Genes são regiões do genoma que originam produtos funcionais, e o DNA é organizado em cromossomos. Essas regras explicam operações básicas da Bioinformática, como o complemento reverso.",
+      "glossary": ["nucleotideo", "gene", "genoma", "cromossomo", "exon", "intron", "complemento-reverso"],
+      "references": [
+        { "text": "Watson JD, Crick FHC. Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature, 171: 737–738, 1953.", "url": "https://doi.org/10.1038/171737a0" },
+        { "text": "Alberts B et al. Molecular Biology of the Cell. 4ª ed. New York: Garland Science, 2002. Capítulo 4 — DNA and Chromosomes (disponível no NCBI Bookshelf).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK21054/" },
+        { "text": "National Human Genome Research Institute (NHGRI). Talking Glossary of Genomic and Genetic Terms.", "url": "https://www.genome.gov/genetics-glossary" }
+      ],
+      "exercises": [
+        { "id": "m02-a01-e1", "type": "mc", "prompt": "Qual é o complemento reverso da sequência 5′-ATGC-3′?", "options": ["5′-TACG-3′", "5′-GCAT-3′", "5′-CGTA-3′", "5′-ATGC-3′"], "answer": 1, "explanation": "O complemento de ATGC é TACG (lido 3′→5′). Invertendo para a orientação 5′→3′, obtém-se GCAT." },
+        { "id": "m02-a01-e2", "type": "tf", "prompt": "No RNA, a base timina (T) é substituída pela uracila (U).", "answer": true, "explanation": "Verdadeiro. O RNA contém A, C, G e U; além disso, seu açúcar é a ribose, e não a desoxirribose." }
+      ]
+    },
+    {
+      "id": "m02-a02",
+      "slug": "replicacao-transcricao-e-traducao",
+      "title": "Replicação, transcrição e tradução",
+      "minutes": 18,
+      "objectives": [
+        "Explicar a replicação semiconservativa e o papel das principais enzimas.",
+        "Descrever a transcrição e o processamento do RNA em eucariotos.",
+        "Traduzir uma sequência de mRNA usando o código genético.",
+        "Relacionar os processos ao dogma central da biologia molecular."
+      ],
+      "keyConcepts": ["Dogma central", "Replicação semiconservativa", "RNA polimerase", "Splicing", "Códon", "Fase de leitura (ORF)", "Ribossomo"],
+      "summary": "A replicação copia o DNA de forma semiconservativa; a transcrição produz RNA a partir de uma fita molde de DNA; em eucariotos, o pré-mRNA recebe cap 5′, cauda poli-A e passa por splicing; a tradução converte códons do mRNA em aminoácidos nos ribossomos. O código genético tem 64 códons, é degenerado e quase universal. Essas etapas definem conceitos usados em toda a Bioinformática, como ORF, CDS e isoforma.",
+      "glossary": ["dogma-central", "transcricao", "traducao", "codon", "orf", "splicing", "rna-mensageiro"],
+      "references": [
+        { "text": "Crick F. Central dogma of molecular biology. Nature, 227: 561–563, 1970.", "url": "https://doi.org/10.1038/227561a0" },
+        { "text": "Meselson M, Stahl FW. The replication of DNA in Escherichia coli. PNAS, 44(7): 671–682, 1958.", "url": "https://doi.org/10.1073/pnas.44.7.671" },
+        { "text": "NCBI. The Genetic Codes (tabelas de código genético usadas por GenBank e BLAST).", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" },
+        { "text": "Alberts B et al. Molecular Biology of the Cell. 4ª ed. Capítulo 6 — How Cells Read the Genome: From DNA to Protein (NCBI Bookshelf).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK21054/" }
+      ],
+      "exercises": [
+        { "id": "m02-a02-e1", "type": "mc", "prompt": "Quantos códons existem no código genético padrão e quantos deles são de parada?", "options": ["20 códons, 1 de parada", "61 códons, 4 de parada", "64 códons, 3 de parada", "64 códons, 1 de parada"], "answer": 2, "explanation": "São 4³ = 64 códons: 61 codificam aminoácidos e 3 (UAA, UAG, UGA) sinalizam parada no código padrão." },
+        { "id": "m02-a02-e2", "type": "mc", "prompt": "Qual processo remove íntrons do pré-mRNA em eucariotos?", "options": ["Replicação", "Splicing", "Tradução", "Poliadenilação"], "answer": 1, "explanation": "O splicing, realizado pelo spliceossomo, remove íntrons e une os éxons. O splicing alternativo permite que um gene gere várias isoformas." }
+      ]
+    },
+    {
+      "id": "m02-a03",
+      "slug": "mutacoes-e-variabilidade-genetica",
+      "title": "Mutações e variabilidade genética",
+      "minutes": 15,
+      "objectives": [
+        "Classificar mutações pontuais por seu efeito na proteína.",
+        "Diferenciar mutação germinativa e somática.",
+        "Explicar por que inserções e deleções podem alterar a fase de leitura.",
+        "Relacionar mutação, recombinação e seleção à variabilidade genética."
+      ],
+      "keyConcepts": ["Mutação pontual", "Missense", "Nonsense", "Sinônima", "Frameshift", "Germinativa", "Somática", "Polimorfismo"],
+      "summary": "Mutações são alterações na sequência de DNA. Substituições podem ser sinônimas, missense ou nonsense; inserções e deleções que não são múltiplas de três causam mudança de fase de leitura. Mutações germinativas são herdáveis, e somáticas ocorrem em células do corpo, como em tumores. Mutação e recombinação geram a variabilidade sobre a qual atuam seleção e deriva genética.",
+      "glossary": ["mutacao", "snp", "indel", "variante", "frameshift"],
+      "references": [
+        { "text": "den Dunnen JT et al. HGVS Recommendations for the Description of Sequence Variants: 2016 Update. Human Mutation, 37(6): 564–569, 2016.", "url": "https://doi.org/10.1002/humu.22981" },
+        { "text": "HGVS Nomenclature — documentação oficial.", "url": "https://hgvs-nomenclature.org/" },
+        { "text": "Ingram VM. A specific chemical difference between the globins of normal human and sickle-cell anaemia haemoglobin. Nature, 178: 792–794, 1956.", "url": "https://doi.org/10.1038/178792a0" }
+      ],
+      "exercises": [
+        { "id": "m02-a03-e1", "type": "mc", "prompt": "Uma substituição transforma o códon UGG (triptofano) em UGA. Como ela é classificada?", "options": ["Sinônima", "Missense", "Nonsense", "Frameshift"], "answer": 2, "explanation": "UGA é um códon de parada. A mutação cria um término prematuro da tradução: é uma mutação nonsense." },
+        { "id": "m02-a03-e2", "type": "tf", "prompt": "Uma deleção de três nucleotídeos dentro de uma região codificadora sempre causa mudança da fase de leitura.", "answer": false, "explanation": "Falso. Indels múltiplos de 3 preservam a fase de leitura (in-frame), removendo ou adicionando aminoácidos sem deslocar os códons seguintes." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m02-q1", "type": "mc", "prompt": "Quais bases pareiam no DNA de fita dupla?", "options": ["A com G e C com T", "A com T e C com G", "A com U e C com G", "A com C e G com T"], "answer": 1, "explanation": "No DNA, adenina pareia com timina (duas pontes de hidrogênio) e citosina com guanina (três pontes de hidrogênio)." },
+    { "id": "m02-q2", "type": "mc", "prompt": "Qual é o produto da transcrição?", "options": ["Uma proteína", "Uma molécula de RNA", "Uma nova dupla fita de DNA", "Um aminoácido"], "answer": 1, "explanation": "Na transcrição, a RNA polimerase sintetiza RNA usando uma das fitas do DNA como molde." },
+    { "id": "m02-q3", "type": "tf", "prompt": "O código genético é degenerado: mais de um códon pode codificar o mesmo aminoácido.", "answer": true, "explanation": "Verdadeiro. Por exemplo, a leucina é codificada por seis códons diferentes." },
+    { "id": "m02-q4", "type": "mc", "prompt": "Uma mutação em uma célula do pulmão de um adulto, que não está presente nas células germinativas, é chamada de:", "options": ["Germinativa", "Somática", "Sinônima", "Hereditária"], "answer": 1, "explanation": "Mutações somáticas surgem em células do corpo e não são transmitidas aos descendentes." },
+    { "id": "m02-q5", "type": "mc", "prompt": "Qual sequência é traduzida como Met-Phe-Stop no código genético padrão?", "options": ["AUG-UUU-UAA", "AUG-UUA-UAA", "UAC-AAA-AUU", "AUG-UCU-UGG"], "answer": 0, "explanation": "AUG codifica metionina, UUU codifica fenilalanina e UAA é códon de parada." },
+    { "id": "m02-q6", "type": "tf", "prompt": "A replicação do DNA é semiconservativa: cada nova dupla hélice contém uma fita original e uma fita recém-sintetizada.", "answer": true, "explanation": "Verdadeiro. Esse modelo foi demonstrado experimentalmente por Meselson e Stahl em 1958." }
+  ]
+}

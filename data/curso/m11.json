@@ -1,0 +1,99 @@
+{
+  "id": "m11",
+  "number": 11,
+  "slug": "single-cell-e-multi-omics",
+  "title": "Single Cell e Multi-Omics",
+  "level": 3,
+  "icon": "cell",
+  "summary": "Single-cell RNA sequencing, análise de populações celulares e integração de dados genômicos, transcriptômicos e proteômicos.",
+  "objectives": [
+    "Explicar o que o scRNA-seq mede e como difere do RNA-Seq de tecido (bulk).",
+    "Executar as etapas conceituais de análise: QC, normalização, redução de dimensionalidade, agrupamento e anotação.",
+    "Interpretar UMAP e clusters com cautela.",
+    "Comparar estratégias de integração multiômica e suas limitações."
+  ],
+  "lessons": [
+    {
+      "id": "m11-a01",
+      "slug": "single-cell-rna-sequencing",
+      "title": "Single-cell RNA sequencing",
+      "minutes": 15,
+      "objectives": [
+        "Diferenciar scRNA-seq de RNA-Seq bulk.",
+        "Descrever tecnologias de captura (gotículas, placas) e o papel de barcodes e UMIs.",
+        "Aplicar critérios de controle de qualidade por célula."
+      ],
+      "keyConcepts": ["scRNA-seq", "Bulk RNA-Seq", "Barcode celular", "UMI", "Matriz esparsa", "Doublet", "Ambient RNA"],
+      "summary": "O scRNA-seq mede a expressão gênica de células individuais, revelando a heterogeneidade que o RNA-Seq de tecido (bulk) mascara pela média. Plataformas de gotículas marcam cada célula com um barcode e cada molécula com um UMI. O resultado é uma matriz esparsa de genes por células, que passa por controle de qualidade para remover células danificadas, gotículas vazias e doublets.",
+      "glossary": ["single-cell", "umi", "barcode", "doublet"],
+      "references": [
+        { "text": "Tang F et al. mRNA-Seq whole-transcriptome analysis of a single cell. Nature Methods, 6(5): 377–382, 2009.", "url": "https://doi.org/10.1038/nmeth.1315" },
+        { "text": "Zheng GXY et al. Massively parallel digital transcriptional profiling of single cells. Nature Communications, 8: 14049, 2017.", "url": "https://doi.org/10.1038/ncomms14049" },
+        { "text": "Luecken MD, Theis FJ. Current best practices in single-cell RNA-seq analysis: a tutorial. Molecular Systems Biology, 15(6): e8746, 2019.", "url": "https://doi.org/10.15252/msb.20188746" },
+        { "text": "Heumos L et al. Best practices for single-cell analysis across modalities. Nature Reviews Genetics, 24: 550–572, 2023.", "url": "https://doi.org/10.1038/s41576-023-00586-w" }
+      ],
+      "exercises": [
+        { "id": "m11-a01-e1", "type": "mc", "prompt": "Para que servem os UMIs (identificadores moleculares únicos) no scRNA-seq?", "options": ["Identificar a espécie", "Contar moléculas originais, reduzindo o efeito de duplicatas de amplificação", "Separar éxons de íntrons", "Medir a qualidade Phred"], "answer": 1, "explanation": "Cada molécula de cDNA recebe um UMI antes da amplificação; leituras com o mesmo UMI, gene e célula são contadas uma única vez." },
+        { "id": "m11-a01-e2", "type": "tf", "prompt": "Uma célula com proporção muito alta de leituras de genes mitocondriais pode indicar célula danificada ou em morte.", "answer": true, "explanation": "Verdadeiro. Quando a membrana se rompe, RNAs citoplasmáticos se perdem e os mitocondriais ficam proporcionalmente mais abundantes; o limiar depende do tecido." }
+      ]
+    },
+    {
+      "id": "m11-a02",
+      "slug": "analise-de-populacoes-celulares",
+      "title": "Análise de populações celulares",
+      "minutes": 16,
+      "objectives": [
+        "Descrever normalização, seleção de genes variáveis e PCA em scRNA-seq.",
+        "Interpretar agrupamentos (Leiden/Louvain) e projeções UMAP/t-SNE.",
+        "Anotar tipos celulares com genes marcadores e referências."
+      ],
+      "keyConcepts": ["Genes altamente variáveis", "PCA", "Grafo de vizinhos", "Leiden", "UMAP", "Genes marcadores", "Anotação celular", "Trajetória"],
+      "summary": "Após o QC, as contagens são normalizadas, selecionam-se genes altamente variáveis e reduz-se a dimensionalidade com PCA. Um grafo de vizinhos mais próximos é agrupado (Leiden ou Louvain) e visualizado com UMAP ou t-SNE. Clusters são anotados como tipos celulares a partir de genes marcadores e atlas de referência. Distâncias em UMAP não devem ser interpretadas literalmente.",
+      "glossary": ["umap", "clustering", "pca", "gene-marcador"],
+      "references": [
+        { "text": "Hao Y et al. Integrated analysis of multimodal single-cell data. Cell, 184(13): 3573–3587, 2021.", "url": "https://doi.org/10.1016/j.cell.2021.04.048" },
+        { "text": "Wolf FA, Angerer P, Theis FJ. SCANPY: large-scale single-cell gene expression data analysis. Genome Biology, 19: 15, 2018.", "url": "https://doi.org/10.1186/s13059-017-1382-0" },
+        { "text": "Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports, 9: 5233, 2019.", "url": "https://doi.org/10.1038/s41598-019-41695-z" },
+        { "text": "McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv:1802.03426, 2018.", "url": "https://arxiv.org/abs/1802.03426" },
+        { "text": "Regev A et al. The Human Cell Atlas. eLife, 6: e27041, 2017.", "url": "https://doi.org/10.7554/eLife.27041" }
+      ],
+      "exercises": [
+        { "id": "m11-a02-e1", "type": "mc", "prompt": "Dois clusters aparecem distantes em um UMAP. O que se pode concluir com segurança?", "options": ["Que a distância exata no gráfico mede a diferença biológica entre eles", "Que são grupos de células com perfis distintos, mas distâncias globais no UMAP não são quantitativamente confiáveis", "Que pertencem a organismos diferentes", "Que um deles é composto por doublets"], "answer": 1, "explanation": "O UMAP preserva bem a vizinhança local, mas distorce distâncias globais; comparações devem usar o espaço original ou métricas apropriadas." },
+        { "id": "m11-a02-e2", "type": "tf", "prompt": "A anotação de tipos celulares costuma combinar genes marcadores conhecidos com conjuntos de dados de referência.", "answer": true, "explanation": "Verdadeiro. Marcadores (como CD3E para células T) e métodos de transferência de rótulos a partir de atlas são usados em conjunto." }
+      ]
+    },
+    {
+      "id": "m11-a03",
+      "slug": "multi-omics-integracao",
+      "title": "Multi-ômica: genômica, transcriptômica, proteômica e integração",
+      "minutes": 15,
+      "objectives": [
+        "Descrever as camadas ômicas e o que cada uma mede.",
+        "Diferenciar estratégias de integração precoce, intermediária e tardia.",
+        "Reconhecer desafios: escalas, dados ausentes, efeitos de lote e interpretação."
+      ],
+      "keyConcepts": ["Camadas ômicas", "Integração vertical", "Integração horizontal", "Fatores latentes", "MOFA", "Biologia de sistemas", "TCGA"],
+      "summary": "Multi-ômica combina dados de genômica, epigenômica, transcriptômica, proteômica e metabolômica para entender sistemas biológicos de forma integrada. A integração pode ocorrer no nível dos dados, de representações latentes ou dos resultados. Métodos como MOFA e mixOmics identificam fatores comuns entre camadas. Diferenças de escala, dados ausentes, efeitos de lote e a correlação imperfeita entre RNA e proteína são desafios centrais.",
+      "glossary": ["multi-omica", "proteomica", "epigenomica", "metabolomica"],
+      "references": [
+        { "text": "Hasin Y, Seldin M, Lusis A. Multi-omics approaches to disease. Genome Biology, 18: 83, 2017.", "url": "https://doi.org/10.1186/s13059-017-1215-1" },
+        { "text": "Argelaguet R et al. Multi-Omics Factor Analysis — a framework for unsupervised integration of multi-omics data sets. Molecular Systems Biology, 14(6): e8124, 2018.", "url": "https://doi.org/10.15252/msb.20178124" },
+        { "text": "Rohart F, Gautier B, Singh A, Lê Cao KA. mixOmics: An R package for 'omics feature selection and multiple data integration. PLoS Computational Biology, 13(11): e1005752, 2017.", "url": "https://doi.org/10.1371/journal.pcbi.1005752" },
+        { "text": "The Cancer Genome Atlas Program (TCGA) — National Cancer Institute.", "url": "https://www.cancer.gov/ccg/research/genome-sequencing/tcga" },
+        { "text": "Liu Y, Beyer A, Aebersold R. On the dependency of cellular protein levels on mRNA abundance. Cell, 165(3): 535–550, 2016.", "url": "https://doi.org/10.1016/j.cell.2016.03.014" }
+      ],
+      "exercises": [
+        { "id": "m11-a03-e1", "type": "mc", "prompt": "Combinar dados de expressão gênica e de proteínas das mesmas amostras é um exemplo de integração:", "options": ["Horizontal (mesma camada, estudos diferentes)", "Vertical (camadas diferentes, mesmas amostras)", "Taxonômica", "Filogenética"], "answer": 1, "explanation": "Integração vertical combina camadas ômicas diferentes medidas nas mesmas amostras." },
+        { "id": "m11-a03-e2", "type": "tf", "prompt": "Os níveis de mRNA sempre predizem com exatidão os níveis da proteína correspondente.", "answer": false, "explanation": "Falso. Regulação traducional, degradação e modificações fazem com que a correlação entre mRNA e proteína seja apenas parcial e varie entre genes e condições." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m11-q1", "type": "mc", "prompt": "Qual é a principal vantagem do scRNA-seq em relação ao RNA-Seq bulk?", "options": ["Menor custo por amostra", "Revelar a heterogeneidade entre células individuais", "Leituras mais longas", "Dispensar controle de qualidade"], "answer": 1, "explanation": "O bulk mede a média do tecido; o single-cell distingue tipos e estados celulares." },
+    { "id": "m11-q2", "type": "mc", "prompt": "O que é um doublet em scRNA-seq?", "options": ["Uma gotícula que capturou duas células, gerando um perfil misto", "Uma leitura duplicada por PCR", "Um gene com duas isoformas", "Uma célula com dois núcleos sempre"], "answer": 0, "explanation": "Doublets parecem células com marcadores de dois tipos celulares e podem criar clusters artificiais." },
+    { "id": "m11-q3", "type": "tf", "prompt": "Seurat (R) e Scanpy (Python) são frameworks amplamente usados para análise de dados single-cell.", "answer": true, "explanation": "Verdadeiro. Ambos implementam as etapas de QC, normalização, redução de dimensionalidade, agrupamento e visualização." },
+    { "id": "m11-q4", "type": "mc", "prompt": "Qual algoritmo é comumente usado para agrupar células a partir de um grafo de vizinhos?", "options": ["Leiden", "BLAST", "Smith–Waterman", "Phred"], "answer": 0, "explanation": "Leiden (e o anterior Louvain) detectam comunidades em grafos de vizinhança de células." },
+    { "id": "m11-q5", "type": "mc", "prompt": "O MOFA é um método de:", "options": ["Montagem de genomas", "Integração multiômica por fatores latentes", "Chamada de variantes", "Alinhamento de leituras longas"], "answer": 1, "explanation": "O MOFA identifica fatores latentes que explicam variação compartilhada ou específica entre camadas ômicas." },
+    { "id": "m11-q6", "type": "tf", "prompt": "O número de clusters obtido em scRNA-seq depende de parâmetros como a resolução do algoritmo e deve ser justificado biologicamente.", "answer": true, "explanation": "Verdadeiro. Resoluções diferentes produzem mais ou menos clusters; a escolha deve ser validada com marcadores e conhecimento biológico." }
+  ]
+}

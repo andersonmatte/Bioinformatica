@@ -1,0 +1,97 @@
+{
+  "id": "m12",
+  "number": 12,
+  "slug": "machine-learning-e-inteligencia-artificial",
+  "title": "Machine Learning e Inteligência Artificial",
+  "level": 3,
+  "icon": "cpu",
+  "summary": "Fundamentos de machine learning, aprendizado supervisionado e não supervisionado, classificação e agrupamento de dados biológicos, avaliação de modelos, IA aplicada à genômica, limitações e responsabilidade científica.",
+  "objectives": [
+    "Diferenciar aprendizado supervisionado, não supervisionado e aprendizado profundo.",
+    "Construir um fluxo de modelagem com separação adequada de dados.",
+    "Escolher e interpretar métricas de avaliação de modelos.",
+    "Reconhecer aplicações de IA em genômica e seus riscos: vazamento de dados, vieses e explicabilidade."
+  ],
+  "lessons": [
+    {
+      "id": "m12-a01",
+      "slug": "fundamentos-de-machine-learning",
+      "title": "Fundamentos de machine learning",
+      "minutes": 15,
+      "objectives": [
+        "Definir machine learning e seus componentes: dados, atributos, rótulos e modelo.",
+        "Diferenciar aprendizado supervisionado e não supervisionado.",
+        "Explicar sobreajuste e o papel da separação treino/validação/teste."
+      ],
+      "keyConcepts": ["Machine learning", "Atributo (feature)", "Rótulo", "Supervisionado", "Não supervisionado", "Sobreajuste", "Treino, validação e teste"],
+      "summary": "Machine learning é o conjunto de métodos que aprendem padrões a partir de dados. No aprendizado supervisionado, o modelo aprende a prever rótulos conhecidos (classificação ou regressão); no não supervisionado, encontra estrutura sem rótulos (agrupamento, redução de dimensionalidade). Dados biológicos costumam ter muito mais atributos que amostras, o que favorece o sobreajuste; por isso, separar treino, validação e teste é obrigatório.",
+      "glossary": ["machine-learning", "aprendizado-supervisionado", "aprendizado-nao-supervisionado", "sobreajuste", "validacao-cruzada"],
+      "references": [
+        { "text": "Libbrecht MW, Noble WS. Machine learning applications in genetics and genomics. Nature Reviews Genetics, 16(6): 321–332, 2015.", "url": "https://doi.org/10.1038/nrg3920" },
+        { "text": "Hastie T, Tibshirani R, Friedman J. The Elements of Statistical Learning. 2ª ed. Springer, 2009 (disponibilizado gratuitamente pelos autores).", "url": "https://hastie.su.domains/ElemStatLearn/" },
+        { "text": "Greener JG, Kandathil SM, Moffat L, Jones DT. A guide to machine learning for biologists. Nature Reviews Molecular Cell Biology, 23: 40–55, 2022.", "url": "https://doi.org/10.1038/s41580-021-00407-0" }
+      ],
+      "exercises": [
+        { "id": "m12-a01-e1", "type": "mc", "prompt": "Prever se um tumor é de subtipo A ou B a partir da expressão gênica, usando amostras já classificadas, é um problema de:", "options": ["Aprendizado não supervisionado", "Aprendizado supervisionado (classificação)", "Alinhamento de sequências", "Regressão sem rótulos"], "answer": 1, "explanation": "Há rótulos conhecidos (subtipos) e o objetivo é prever uma categoria: classificação supervisionada." },
+        { "id": "m12-a01-e2", "type": "tf", "prompt": "Um modelo com 100% de acurácia nos dados de treino e 55% em dados novos provavelmente sofreu sobreajuste.", "answer": true, "explanation": "Verdadeiro. A grande diferença indica que o modelo memorizou o treino e não generaliza." }
+      ]
+    },
+    {
+      "id": "m12-a02",
+      "slug": "classificacao-agrupamento-e-avaliacao",
+      "title": "Classificação, agrupamento e avaliação de modelos",
+      "minutes": 17,
+      "objectives": [
+        "Aplicar algoritmos de classificação e agrupamento a dados biológicos.",
+        "Calcular e interpretar acurácia, sensibilidade, especificidade, precisão, F1 e AUC.",
+        "Usar validação cruzada e evitar vazamento de dados."
+      ],
+      "keyConcepts": ["Regressão logística", "Random forest", "k-means", "Agrupamento hierárquico", "Matriz de confusão", "Sensibilidade e especificidade", "AUC-ROC", "Vazamento de dados"],
+      "summary": "Algoritmos como regressão logística regularizada, random forest e gradient boosting classificam amostras; k-means e agrupamento hierárquico encontram grupos sem rótulos. A avaliação usa a matriz de confusão e métricas adequadas ao problema — em classes desbalanceadas, a acurácia engana. Validação cruzada estima o desempenho, e todo pré-processamento e seleção de atributos deve ocorrer dentro dela para evitar vazamento de dados.",
+      "glossary": ["matriz-de-confusao", "sensibilidade", "especificidade", "auc", "clustering", "vazamento-de-dados"],
+      "references": [
+        { "text": "Chicco D. Ten quick tips for machine learning in computational biology. BioData Mining, 10: 35, 2017.", "url": "https://doi.org/10.1186/s13040-017-0155-3" },
+        { "text": "Breiman L. Random Forests. Machine Learning, 45: 5–32, 2001.", "url": "https://doi.org/10.1023/A:1010933404324" },
+        { "text": "Pedregosa F et al. Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12: 2825–2830, 2011.", "url": "https://jmlr.org/papers/v12/pedregosa11a.html" },
+        { "text": "Saito T, Rehmsmeier M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3): e0118432, 2015.", "url": "https://doi.org/10.1371/journal.pone.0118432" }
+      ],
+      "exercises": [
+        { "id": "m12-a02-e1", "type": "mc", "prompt": "Em 1.000 amostras, apenas 10 são positivas. Um modelo que classifica tudo como negativo terá qual acurácia?", "options": ["1%", "50%", "99%", "10%"], "answer": 2, "explanation": "Acerta as 990 negativas: 99% de acurácia, mas sensibilidade zero. Em classes desbalanceadas, use sensibilidade, precisão, F1 ou curvas precisão-revocação." },
+        { "id": "m12-a02-e2", "type": "tf", "prompt": "Selecionar os genes mais associados ao desfecho usando todas as amostras e só depois fazer a validação cruzada gera estimativas otimistas de desempenho.", "answer": true, "explanation": "Verdadeiro. É vazamento de dados: as amostras de teste influenciaram a seleção. A seleção deve ser repetida dentro de cada partição de treino." }
+      ]
+    },
+    {
+      "id": "m12-a03",
+      "slug": "ia-na-genomica-limitacoes-e-responsabilidade",
+      "title": "IA aplicada à genômica: limitações e responsabilidade científica",
+      "minutes": 16,
+      "objectives": [
+        "Descrever aplicações de aprendizado profundo em genômica e biologia estrutural.",
+        "Identificar vieses, falta de generalização e problemas de explicabilidade.",
+        "Aplicar princípios de responsabilidade científica, privacidade e transparência."
+      ],
+      "keyConcepts": ["Aprendizado profundo", "Redes convolucionais", "Transformers", "Modelos de linguagem de proteínas", "Viés", "Explicabilidade", "Generalização", "Privacidade"],
+      "summary": "O aprendizado profundo impulsionou avanços como DeepVariant (chamada de variantes), AlphaFold (estrutura de proteínas) e modelos que preveem efeitos regulatórios e de splicing a partir da sequência. Esses modelos podem falhar fora da distribuição dos dados de treino, reproduzir vieses populacionais e ser difíceis de explicar. Uso responsável exige avaliação independente, transparência, documentação, proteção de dados e validação experimental e clínica antes de qualquer decisão.",
+      "glossary": ["deep-learning", "vies-algoritmico", "explicabilidade", "lgpd"],
+      "references": [
+        { "text": "Eraslan G, Avsec Ž, Gagneur J, Theis FJ. Deep learning: new computational modelling techniques for genomics. Nature Reviews Genetics, 20(7): 389–403, 2019.", "url": "https://doi.org/10.1038/s41576-019-0122-6" },
+        { "text": "Whalen S, Schreiber J, Noble WS, Pollard KS. Navigating the pitfalls of applying machine learning in genomics. Nature Reviews Genetics, 23: 169–181, 2022.", "url": "https://doi.org/10.1038/s41576-021-00434-9" },
+        { "text": "Jaganathan K et al. Predicting splicing from primary sequence with deep learning. Cell, 176(3): 535–548, 2019.", "url": "https://doi.org/10.1016/j.cell.2018.12.015" },
+        { "text": "Walsh I et al. DOME: recommendations for supervised machine learning validation in biology. Nature Methods, 18: 1122–1127, 2021.", "url": "https://doi.org/10.1038/s41592-021-01205-4" },
+        { "text": "Poplin R et al. A universal SNP and small-indel variant caller using deep neural networks. Nature Biotechnology, 36(10): 983–987, 2018.", "url": "https://doi.org/10.1038/nbt.4235" }
+      ],
+      "exercises": [
+        { "id": "m12-a03-e1", "type": "mc", "prompt": "Um modelo de risco genético foi treinado quase só com dados de pessoas de ancestralidade europeia. Qual é o risco principal ao aplicá-lo à população brasileira?", "options": ["Nenhum, a genética humana é idêntica", "Desempenho pior e menos calibrado em populações sub-representadas no treino", "O modelo ficará automaticamente mais preciso", "O modelo passará a exigir mais memória"], "answer": 1, "explanation": "Diferenças de frequências alélicas e de padrões de desequilíbrio de ligação reduzem a transferibilidade, o que pode aprofundar desigualdades em saúde." },
+        { "id": "m12-a03-e2", "type": "tf", "prompt": "Um modelo de IA com alto desempenho em um artigo pode ser usado diretamente para decisões clínicas, sem validação externa ou regulação.", "answer": false, "explanation": "Falso. Uso clínico requer validação independente na população-alvo, avaliação regulatória e integração responsável à prática profissional." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m12-q1", "type": "mc", "prompt": "Qual técnica é um exemplo de aprendizado não supervisionado?", "options": ["k-means", "Regressão logística com rótulos", "Random forest para classificar tumores rotulados", "Regressão linear com variável-alvo"], "answer": 0, "explanation": "O k-means agrupa observações sem usar rótulos." },
+    { "id": "m12-q2", "type": "mc", "prompt": "A sensibilidade (recall) de um classificador mede:", "options": ["A proporção de positivos verdadeiros corretamente identificados", "A proporção de negativos corretamente identificados", "A proporção de previsões positivas que estão corretas", "O tempo de treinamento"], "answer": 0, "explanation": "Sensibilidade = VP / (VP + FN). A especificidade mede negativos corretos; a precisão mede acertos entre as previsões positivas." },
+    { "id": "m12-q3", "type": "tf", "prompt": "O conjunto de teste deve ser usado apenas uma vez, ao final, para estimar o desempenho em dados não vistos.", "answer": true, "explanation": "Verdadeiro. Ajustar o modelo repetidamente olhando o teste transforma-o em parte do treino e gera estimativas otimistas." },
+    { "id": "m12-q4", "type": "mc", "prompt": "Qual destas é uma aplicação de aprendizado profundo em genômica descrita no curso?", "options": ["DeepVariant para chamada de variantes", "Método de Sanger", "Coloração de Gram", "Cálculo manual de conteúdo GC"], "answer": 0, "explanation": "O DeepVariant usa redes neurais convolucionais para classificar genótipos a partir de leituras alinhadas." },
+    { "id": "m12-q5", "type": "mc", "prompt": "Em um estudo com várias amostras por paciente, como dividir treino e teste para evitar vazamento?", "options": ["Dividir aleatoriamente as amostras, ignorando o paciente", "Garantir que todas as amostras de um mesmo paciente fiquem no mesmo conjunto", "Usar as mesmas amostras em treino e teste", "Treinar apenas com o conjunto de teste"], "answer": 1, "explanation": "Amostras do mesmo paciente são correlacionadas; separá-las entre treino e teste infla o desempenho (divisão agrupada por paciente)." },
+    { "id": "m12-q6", "type": "tf", "prompt": "Explicabilidade e documentação de dados e modelos fazem parte do uso responsável de IA em ciências da vida.", "answer": true, "explanation": "Verdadeiro. Saber o que o modelo usa, com quais dados foi treinado e onde falha é essencial para confiança e segurança." }
+  ]
+}

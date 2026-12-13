@@ -1,0 +1,100 @@
+{
+  "id": "m10",
+  "number": 10,
+  "slug": "proteomica-estrutural-e-crispr",
+  "title": "Proteômica Estrutural e CRISPR",
+  "level": 3,
+  "icon": "protein",
+  "summary": "Estrutura de proteínas, bancos de dados proteicos, modelagem estrutural e predição com IA, fundamentos de CRISPR, aplicações e aspectos éticos.",
+  "objectives": [
+    "Descrever os níveis de estrutura proteica e os métodos experimentais de determinação.",
+    "Consultar PDB, UniProt e AlphaFold DB e avaliar a confiança de modelos preditos.",
+    "Explicar o mecanismo do CRISPR-Cas9 e o papel da Bioinformática no desenho de guias.",
+    "Discutir aplicações e implicações éticas da edição gênica."
+  ],
+  "lessons": [
+    {
+      "id": "m10-a01",
+      "slug": "estrutura-de-proteinas-e-bancos-de-dados",
+      "title": "Estrutura de proteínas e bancos de dados proteicos",
+      "minutes": 15,
+      "objectives": [
+        "Diferenciar estruturas primária, secundária, terciária e quaternária.",
+        "Comparar cristalografia de raios X, RMN e criomicroscopia eletrônica.",
+        "Navegar pelo PDB e interpretar resolução e formato de coordenadas."
+      ],
+      "keyConcepts": ["Aminoácido", "Estrutura primária a quaternária", "Domínio", "Cristalografia de raios X", "Cryo-EM", "RMN", "PDB", "Resolução"],
+      "summary": "A estrutura tridimensional de uma proteína, determinada pela sequência de aminoácidos, está ligada à sua função. Estruturas experimentais são obtidas por cristalografia de raios X, ressonância magnética nuclear e criomicroscopia eletrônica, e depositadas no Protein Data Bank. A proteômica, por sua vez, identifica e quantifica proteínas em larga escala, frequentemente por espectrometria de massas.",
+      "glossary": ["proteina", "pdb", "dominio-proteico", "proteomica", "estrutura-secundaria"],
+      "references": [
+        { "text": "Berman HM et al. The Protein Data Bank. Nucleic Acids Research, 28(1): 235–242, 2000.", "url": "https://doi.org/10.1093/nar/28.1.235" },
+        { "text": "Anfinsen CB. Principles that govern the folding of protein chains. Science, 181(4096): 223–230, 1973.", "url": "https://doi.org/10.1126/science.181.4096.223" },
+        { "text": "Aebersold R, Mann M. Mass-spectrometric exploration of proteome structure and function. Nature, 537: 347–355, 2016.", "url": "https://doi.org/10.1038/nature19949" },
+        { "text": "RCSB PDB — PDB-101: Guide to Understanding PDB Data.", "url": "https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/introduction" }
+      ],
+      "exercises": [
+        { "id": "m10-a01-e1", "type": "mc", "prompt": "Hélices alfa e folhas beta correspondem a qual nível de estrutura proteica?", "options": ["Primária", "Secundária", "Terciária", "Quaternária"], "answer": 1, "explanation": "Hélices alfa e folhas beta são padrões locais estabilizados por pontes de hidrogênio do esqueleto: estrutura secundária." },
+        { "id": "m10-a01-e2", "type": "tf", "prompt": "Em cristalografia de raios X, uma resolução de 1,5 Å indica, em geral, um modelo mais detalhado do que uma resolução de 3,5 Å.", "answer": true, "explanation": "Verdadeiro. Valores menores de resolução (em ångströms) correspondem a mapas mais detalhados." }
+      ]
+    },
+    {
+      "id": "m10-a02",
+      "slug": "modelagem-estrutural-e-alphafold",
+      "title": "Modelagem estrutural e predição com IA",
+      "minutes": 15,
+      "objectives": [
+        "Diferenciar modelagem por homologia, threading e predição de novo.",
+        "Explicar o impacto do AlphaFold e interpretar métricas de confiança (pLDDT, PAE).",
+        "Reconhecer usos e limites de modelos preditos, incluindo docking."
+      ],
+      "keyConcepts": ["Modelagem por homologia", "AlphaFold", "pLDDT", "PAE", "AlphaFold DB", "Docking molecular", "Dinâmica molecular"],
+      "summary": "Quando não há estrutura experimental, a estrutura pode ser modelada. A modelagem por homologia usa estruturas de proteínas similares como molde; métodos de aprendizado profundo como AlphaFold e RoseTTAFold atingiram alta acurácia para muitas proteínas, e o AlphaFold DB disponibiliza centenas de milhões de modelos. Métricas de confiança (pLDDT, PAE) indicam quais regiões são confiáveis. Docking e dinâmica molecular exploram interações e movimentos.",
+      "glossary": ["alphafold", "modelagem-por-homologia", "docking", "plddt"],
+      "references": [
+        { "text": "Jumper J et al. Highly accurate protein structure prediction with AlphaFold. Nature, 596: 583–589, 2021.", "url": "https://doi.org/10.1038/s41586-021-03819-2" },
+        { "text": "Varadi M et al. AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. Nucleic Acids Research, 50(D1): D439–D444, 2022.", "url": "https://doi.org/10.1093/nar/gkab1061" },
+        { "text": "Baek M et al. Accurate prediction of protein structures and interactions using a three-track neural network. Science, 373(6557): 871–876, 2021.", "url": "https://doi.org/10.1126/science.abj8754" },
+        { "text": "Waterhouse A et al. SWISS-MODEL: homology modelling of protein structures and complexes. Nucleic Acids Research, 46(W1): W296–W303, 2018.", "url": "https://doi.org/10.1093/nar/gky427" }
+      ],
+      "exercises": [
+        { "id": "m10-a02-e1", "type": "mc", "prompt": "Uma região de um modelo do AlphaFold tem pLDDT entre 30 e 50. Como interpretá-la?", "options": ["Região prevista com altíssima confiança", "Região de baixa confiança, possivelmente desordenada", "Sítio ativo confirmado experimentalmente", "Erro de formato do arquivo"], "answer": 1, "explanation": "pLDDT abaixo de 50 indica baixa confiança; essas regiões muitas vezes são intrinsecamente desordenadas e não devem ser interpretadas em detalhe." },
+        { "id": "m10-a02-e2", "type": "tf", "prompt": "Um modelo predito com alta confiança dispensa qualquer validação experimental para estudar o efeito de um fármaco.", "answer": false, "explanation": "Falso. Modelos são hipóteses úteis, mas ligantes, cofatores, mudanças conformacionais e interações exigem validação experimental." }
+      ]
+    },
+    {
+      "id": "m10-a03",
+      "slug": "crispr-fundamentos-aplicacoes-e-etica",
+      "title": "CRISPR: fundamentos, aplicações e aspectos éticos",
+      "minutes": 16,
+      "objectives": [
+        "Explicar a origem do CRISPR como sistema imune bacteriano.",
+        "Descrever o mecanismo do Cas9: RNA guia, PAM, corte e reparo.",
+        "Usar critérios bioinformáticos para desenhar guias e avaliar off-targets.",
+        "Discutir aplicações e limites éticos da edição gênica."
+      ],
+      "keyConcepts": ["CRISPR-Cas9", "RNA guia (gRNA)", "PAM", "NHEJ", "HDR", "Off-target", "Edição de bases", "Edição germinativa"],
+      "summary": "CRISPR-Cas é um sistema imune adaptativo de bactérias e arqueias adaptado como ferramenta de edição gênica. No Cas9 de Streptococcus pyogenes, um RNA guia de cerca de 20 nucleotídeos direciona o corte a um alvo adjacente a uma PAM NGG; o reparo por NHEJ tende a gerar indels, e o HDR permite edições precisas com um molde. A Bioinformática apoia o desenho de guias, a predição de off-targets e a análise de resultados. Edições em linhagem germinativa humana levantam sérias questões éticas.",
+      "glossary": ["crispr", "pam", "rna-guia", "off-target"],
+      "references": [
+        { "text": "Jinek M et al. A programmable dual-RNA–guided DNA endonuclease in adaptive bacterial immunity. Science, 337(6096): 816–821, 2012.", "url": "https://doi.org/10.1126/science.1225829" },
+        { "text": "Doudna JA, Charpentier E. The new frontier of genome engineering with CRISPR-Cas9. Science, 346(6213): 1258096, 2014.", "url": "https://doi.org/10.1126/science.1258096" },
+        { "text": "Haeussler M et al. Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR. Genome Biology, 17: 148, 2016.", "url": "https://doi.org/10.1186/s13059-016-1012-2" },
+        { "text": "Clement K et al. CRISPResso2 provides accurate and rapid genome editing sequence analysis. Nature Biotechnology, 37(3): 224–226, 2019.", "url": "https://doi.org/10.1038/s41587-019-0032-3" },
+        { "text": "World Health Organization. Human genome editing: a framework for governance. Genebra: WHO, 2021.", "url": "https://www.who.int/publications/i/item/9789240030060" },
+        { "text": "The Nobel Prize in Chemistry 2020 — Emmanuelle Charpentier e Jennifer A. Doudna.", "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/" }
+      ],
+      "exercises": [
+        { "id": "m10-a03-e1", "type": "mc", "prompt": "Para o SpCas9, qual sequência PAM deve estar imediatamente após o alvo de 20 nt (na fita não complementar ao guia)?", "options": ["TTTV", "NGG", "AAAA", "Nenhuma: o Cas9 não exige PAM"], "answer": 1, "explanation": "O Cas9 de Streptococcus pyogenes reconhece a PAM 5′-NGG-3′; TTTV é a PAM típica de Cas12a." },
+        { "id": "m10-a03-e2", "type": "tf", "prompt": "O reparo por NHEJ após o corte do Cas9 tende a produzir pequenas inserções ou deleções, úteis para inativar genes.", "answer": true, "explanation": "Verdadeiro. O NHEJ é propenso a erros; indels que causam frameshift costumam inativar o gene (knockout)." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m10-q1", "type": "mc", "prompt": "Qual banco de dados reúne estruturas 3D de macromoléculas determinadas experimentalmente?", "options": ["PDB", "GEO", "dbSNP", "SRA"], "answer": 0, "explanation": "O Protein Data Bank (wwPDB) é o arquivo mundial de estruturas experimentais." },
+    { "id": "m10-q2", "type": "mc", "prompt": "Qual técnica experimental se expandiu muito na última década para determinar estruturas de grandes complexos sem cristalização?", "options": ["Criomicroscopia eletrônica (cryo-EM)", "PCR em tempo real", "Western blot", "Eletroforese em gel de agarose"], "answer": 0, "explanation": "Avanços em detectores e processamento de imagens tornaram a cryo-EM capaz de resoluções próximas às atômicas para muitos complexos." },
+    { "id": "m10-q3", "type": "tf", "prompt": "O AlphaFold DB disponibiliza modelos preditos de estruturas, que não são estruturas determinadas experimentalmente.", "answer": true, "explanation": "Verdadeiro. São predições computacionais, acompanhadas de métricas de confiança." },
+    { "id": "m10-q4", "type": "mc", "prompt": "Qual é a função do RNA guia no sistema CRISPR-Cas9?", "options": ["Cortar o DNA", "Direcionar o Cas9 à sequência-alvo por complementaridade de bases", "Reparar o DNA cortado", "Traduzir a proteína Cas9"], "answer": 1, "explanation": "O RNA guia pareia com o DNA-alvo; o corte é feito pela nuclease Cas9." },
+    { "id": "m10-q5", "type": "mc", "prompt": "O que são efeitos off-target em CRISPR?", "options": ["Cortes em sítios não desejados com sequência semelhante ao alvo", "Falha na produção do RNA guia", "Edições no alvo correto", "Expressão aumentada do gene-alvo"], "answer": 0, "explanation": "Guias podem tolerar alguns pareamentos imperfeitos; ferramentas como o CRISPOR estimam e ranqueiam sítios off-target." },
+    { "id": "m10-q6", "type": "tf", "prompt": "A edição gênica de linhagem germinativa humana para fins reprodutivos é amplamente considerada eticamente inaceitável no estágio atual do conhecimento.", "answer": true, "explanation": "Verdadeiro. Organismos como a OMS e comissões internacionais recomendam não realizar edição germinativa reprodutiva diante dos riscos e incertezas atuais." }
+  ]
+}

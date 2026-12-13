@@ -1,0 +1,97 @@
+{
+  "id": "m03",
+  "number": 3,
+  "slug": "bancos-de-dados-e-ferramentas",
+  "title": "Bancos de Dados e Ferramentas",
+  "level": 1,
+  "icon": "globe",
+  "summary": "NCBI, GenBank, Ensembl e UniProt; busca por similaridade com BLAST; predição de impacto de variantes com SIFT e PolyPhen.",
+  "objectives": [
+    "Diferenciar bancos primários, secundários e integradores.",
+    "Localizar genes e proteínas no NCBI, Ensembl e UniProt.",
+    "Escolher o programa BLAST adequado e interpretar E-value, identidade e cobertura.",
+    "Interpretar escores de SIFT e PolyPhen-2 e reconhecer suas limitações."
+  ],
+  "lessons": [
+    {
+      "id": "m03-a01",
+      "slug": "ncbi-genbank-ensembl-uniprot",
+      "title": "Bancos biológicos: NCBI, GenBank, Ensembl e UniProt",
+      "minutes": 16,
+      "objectives": [
+        "Explicar a diferença entre bancos primários e curados.",
+        "Reconhecer identificadores comuns (acesso GenBank, RefSeq, Ensembl, UniProt).",
+        "Planejar uma busca básica por um gene humano."
+      ],
+      "keyConcepts": ["Banco primário", "Banco curado", "Número de acesso", "RefSeq", "INSDC", "Swiss-Prot", "Versão de genoma"],
+      "summary": "Bancos primários (GenBank, ENA, DDBJ — integrantes do INSDC) recebem sequências submetidas por pesquisadores; bancos curados e integradores (RefSeq, UniProtKB/Swiss-Prot, Ensembl) revisam, anotam e relacionam essas informações. Cada registro tem um identificador estável com versão, que deve ser citado em análises para garantir reprodutibilidade.",
+      "glossary": ["genbank", "refseq", "uniprot", "ensembl", "numero-de-acesso", "genoma-de-referencia"],
+      "references": [
+        { "text": "Sayers EW et al. Database resources of the National Center for Biotechnology Information in 2023. Nucleic Acids Research, 51(D1): D29–D38, 2023.", "url": "https://doi.org/10.1093/nar/gkac1032" },
+        { "text": "The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2023. Nucleic Acids Research, 51(D1): D523–D531, 2023.", "url": "https://doi.org/10.1093/nar/gkac1052" },
+        { "text": "Martin FJ et al. Ensembl 2023. Nucleic Acids Research, 51(D1): D933–D941, 2023.", "url": "https://doi.org/10.1093/nar/gkac958" },
+        { "text": "International Nucleotide Sequence Database Collaboration (INSDC).", "url": "https://www.insdc.org/" }
+      ],
+      "exercises": [
+        { "id": "m03-a01-e1", "type": "mc", "prompt": "Qual destes bancos reúne entradas de proteínas revisadas manualmente por curadores?", "options": ["UniProtKB/Swiss-Prot", "UniProtKB/TrEMBL", "SRA", "GenBank"], "answer": 0, "explanation": "Swiss-Prot é a seção revisada manualmente do UniProtKB; TrEMBL contém entradas anotadas automaticamente." },
+        { "id": "m03-a01-e2", "type": "tf", "prompt": "Ao relatar uma análise, basta informar o nome do gene, sem a versão do genoma de referência ou do transcrito.", "answer": false, "explanation": "Falso. Coordenadas e anotações mudam entre versões (ex.: GRCh37 e GRCh38). Informar identificadores com versão é essencial para a reprodutibilidade." }
+      ]
+    },
+    {
+      "id": "m03-a02",
+      "slug": "blast-busca-por-similaridade",
+      "title": "BLAST: busca por similaridade",
+      "minutes": 16,
+      "objectives": [
+        "Escolher entre blastn, blastp, blastx, tblastn e tblastx.",
+        "Interpretar score, E-value, identidade e cobertura da consulta.",
+        "Reconhecer armadilhas comuns na interpretação de resultados."
+      ],
+      "keyConcepts": ["Alinhamento local", "Homologia", "E-value", "Bit score", "Identidade", "Cobertura da consulta", "Matriz de substituição"],
+      "summary": "O BLAST encontra alinhamentos locais entre uma sequência de consulta e um banco, usando uma heurística baseada em palavras curtas. A escolha do programa depende do tipo de sequência. O E-value estima quantos alinhamentos com escore igual ou maior seriam esperados ao acaso em um banco daquele tamanho: quanto menor, mais significativo. Similaridade alta sugere homologia, mas a inferência de função exige cautela.",
+      "glossary": ["blast", "e-value", "alinhamento", "homologia", "matriz-de-substituicao"],
+      "references": [
+        { "text": "Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ. Basic local alignment search tool. Journal of Molecular Biology, 215(3): 403–410, 1990.", "url": "https://doi.org/10.1016/S0022-2836(05)80360-2" },
+        { "text": "Camacho C et al. BLAST+: architecture and applications. BMC Bioinformatics, 10: 421, 2009.", "url": "https://doi.org/10.1186/1471-2105-10-421" },
+        { "text": "NCBI. BLAST — Basic Local Alignment Search Tool (documentação e serviço oficial).", "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi" },
+        { "text": "Pearson WR. An introduction to sequence similarity (“homology”) searching. Current Protocols in Bioinformatics, 42: 3.1.1–3.1.8, 2013.", "url": "https://doi.org/10.1002/0471250953.bi0301s42" }
+      ],
+      "exercises": [
+        { "id": "m03-a02-e1", "type": "mc", "prompt": "Você tem uma sequência de DNA e quer compará-la a um banco de proteínas. Qual programa usar?", "options": ["blastn", "blastp", "blastx", "tblastn"], "answer": 2, "explanation": "O blastx traduz a consulta de nucleotídeos nas seis fases de leitura e compara as traduções com um banco de proteínas." },
+        { "id": "m03-a02-e2", "type": "tf", "prompt": "Um E-value de 1e-50 é mais significativo do que um E-value de 0,5.", "answer": true, "explanation": "Verdadeiro. Quanto menor o E-value, menor o número de alinhamentos equivalentes esperados ao acaso." }
+      ]
+    },
+    {
+      "id": "m03-a03",
+      "slug": "sift-e-polyphen",
+      "title": "Predição de impacto: SIFT e PolyPhen",
+      "minutes": 14,
+      "objectives": [
+        "Explicar o princípio da conservação evolutiva usado pelo SIFT.",
+        "Interpretar as categorias de PolyPhen-2.",
+        "Reconhecer que predições computacionais são evidências de suporte, não diagnóstico."
+      ],
+      "keyConcepts": ["Variante missense", "Conservação evolutiva", "Escore SIFT", "PolyPhen-2", "Evidência computacional", "VEP"],
+      "summary": "SIFT e PolyPhen-2 estimam se uma substituição de aminoácido pode afetar a proteína. O SIFT usa a conservação em sequências homólogas: escores ≤ 0,05 indicam substituição provavelmente deletéria. O PolyPhen-2 combina conservação e características estruturais e classifica variantes como benignas, possivelmente ou provavelmente danosas. Essas predições têm erros e entram apenas como evidência de suporte nas diretrizes de interpretação clínica.",
+      "glossary": ["sift", "polyphen", "variante", "conservacao"],
+      "references": [
+        { "text": "Ng PC, Henikoff S. SIFT: predicting amino acid changes that affect protein function. Nucleic Acids Research, 31(13): 3812–3814, 2003.", "url": "https://doi.org/10.1093/nar/gkg509" },
+        { "text": "Adzhubei IA et al. A method and server for predicting damaging missense mutations. Nature Methods, 7(4): 248–249, 2010.", "url": "https://doi.org/10.1038/nmeth0410-248" },
+        { "text": "Richards S et al. Standards and guidelines for the interpretation of sequence variants (ACMG/AMP). Genetics in Medicine, 17(5): 405–424, 2015.", "url": "https://doi.org/10.1038/gim.2015.30" },
+        { "text": "McLaren W et al. The Ensembl Variant Effect Predictor. Genome Biology, 17: 122, 2016.", "url": "https://doi.org/10.1186/s13059-016-0974-4" }
+      ],
+      "exercises": [
+        { "id": "m03-a03-e1", "type": "mc", "prompt": "Uma variante recebeu escore SIFT de 0,01. Como ela é classificada?", "options": ["Tolerada", "Provavelmente deletéria (não tolerada)", "Benigna confirmada", "Sem classificação possível"], "answer": 1, "explanation": "No SIFT, escores ≤ 0,05 indicam substituição provavelmente deletéria; escores maiores indicam substituição tolerada." },
+        { "id": "m03-a03-e2", "type": "tf", "prompt": "Se SIFT e PolyPhen-2 classificam uma variante como danosa, ela pode ser considerada patogênica sem outras evidências.", "answer": false, "explanation": "Falso. Predições in silico são evidências de suporte. A classificação de patogenicidade exige combinar várias linhas de evidência, segundo diretrizes como ACMG/AMP." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m03-q1", "type": "mc", "prompt": "GenBank, ENA e DDBJ fazem parte de qual colaboração internacional?", "options": ["INSDC", "wwPDB", "GA4GH", "HUGO"], "answer": 0, "explanation": "Os três integram a International Nucleotide Sequence Database Collaboration (INSDC) e trocam dados diariamente." },
+    { "id": "m03-q2", "type": "mc", "prompt": "Qual programa BLAST compara uma proteína de consulta com um banco de nucleotídeos traduzido?", "options": ["blastp", "blastn", "tblastn", "blastx"], "answer": 2, "explanation": "O tblastn compara uma proteína com um banco de nucleotídeos traduzido nas seis fases." },
+    { "id": "m03-q3", "type": "tf", "prompt": "O E-value depende do tamanho do banco de dados pesquisado.", "answer": true, "explanation": "Verdadeiro. Para o mesmo escore, quanto maior o banco, maior o número de alinhamentos esperados ao acaso e, portanto, maior o E-value." },
+    { "id": "m03-q4", "type": "mc", "prompt": "Qual o princípio central do SIFT?", "options": ["Simulação de dinâmica molecular", "Conservação de aminoácidos em sequências homólogas", "Frequência da variante na população", "Expressão do gene no tecido"], "answer": 1, "explanation": "Posições muito conservadas entre homólogos tendem a não tolerar substituições; o SIFT usa esse princípio." },
+    { "id": "m03-q5", "type": "mc", "prompt": "Qual banco é mais indicado para consultar a função, domínios e localização de uma proteína com anotação revisada?", "options": ["SRA", "UniProtKB/Swiss-Prot", "dbSNP", "GEO"], "answer": 1, "explanation": "O Swiss-Prot reúne anotações revisadas manualmente sobre função, domínios, localização e variantes de proteínas." },
+    { "id": "m03-q6", "type": "tf", "prompt": "Uma identidade alta em um alinhamento que cobre apenas 10% da sequência de consulta é suficiente para concluir que as duas sequências têm a mesma função.", "answer": false, "explanation": "Falso. Baixa cobertura indica que apenas um trecho (por exemplo, um domínio compartilhado) é similar; inferir função exige cobertura, significância e contexto." }
+  ]
+}

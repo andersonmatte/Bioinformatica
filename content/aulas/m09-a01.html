@@ -1,0 +1,40 @@
+<h2 id="o-que-e">O que é genômica comparativa</h2>
+<p>A <strong>genômica comparativa</strong> estuda semelhanças e diferenças entre genomas de organismos diferentes. Comparar genomas permite identificar genes conservados, inferir funções, reconstruir a história evolutiva e detectar eventos como duplicações, perdas de genes, rearranjos cromossômicos e transferência horizontal de genes.</p>
+<p>Um princípio central: <strong>o que é importante tende a ser conservado</strong>. Regiões que mudaram pouco entre espécies separadas há dezenas de milhões de anos provavelmente sofrem seleção purificadora — podem ser genes essenciais ou elementos regulatórios.</p>
+
+<h2 id="homologia">Homologia, ortologia e paralogia</h2>
+<p><strong>Homologia</strong> significa ancestralidade comum. É uma relação qualitativa — sequências são ou não são homólogas. Por isso, a expressão “70% de homologia” é incorreta; o certo é “70% de identidade”, usada como evidência para inferir homologia.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Tipos de homólogos</caption>
+  <thead><tr><th>Termo</th><th>Origem</th><th>Exemplo</th><th>Implicação</th></tr></thead>
+  <tbody>
+    <tr><td>Ortólogos</td><td>Divergiram por <strong>especiação</strong></td><td>Gene da insulina em humanos e em camundongos</td><td>Tendem a manter a mesma função</td></tr>
+    <tr><td>Parálogos</td><td>Divergiram por <strong>duplicação</strong> gênica</td><td>Hemoglobinas alfa e beta em humanos</td><td>Podem adquirir novas funções (neofuncionalização) ou dividir funções</td></tr>
+    <tr><td>Xenólogos</td><td>Adquiridos por <strong>transferência horizontal</strong></td><td>Genes de resistência a antibióticos em plasmídeos bacterianos</td><td>Explicam disseminação rápida de características</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Os termos foram propostos por Walter Fitch (1970). Bancos como <strong>OrthoDB</strong>, eggNOG e o <strong>Ensembl Compara</strong> organizam grupos de ortólogos. Ferramentas como OrthoFinder inferem ortologia a partir de proteomas completos.</p>
+
+<h2 id="tipos-comparacao">Níveis de comparação</h2>
+<ul>
+  <li><strong>Gene a gene:</strong> alinhamentos par a par (BLAST) para encontrar homólogos.</li>
+  <li><strong>Famílias gênicas:</strong> expansões e contrações de famílias entre linhagens.</li>
+  <li><strong>Genomas completos:</strong> alinhamento de genomas (ex.: minimap2, MUMmer) e identificação de regiões conservadas.</li>
+  <li><strong>Sintenia:</strong> conservação da ordem dos genes em blocos cromossômicos; quebras de sintenia revelam inversões, translocações e fusões (ferramentas como MCScanX e SynMap).</li>
+</ul>
+
+<h2 id="aplicacoes">Aplicações</h2>
+<ul>
+  <li>Anotação de genomas novos por transferência de função de ortólogos bem estudados.</li>
+  <li>Escolha de organismos-modelo: genes humanos de doenças com ortólogos em camundongo, peixe-zebra ou levedura.</li>
+  <li>Pangenoma bacteriano: genes do núcleo (presentes em todas as linhagens) e genes acessórios (como os de virulência e resistência).</li>
+  <li>Epidemiologia genômica: comparar linhagens de um patógeno para rastrear surtos.</li>
+</ul>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Transferindo função com cautela</span>
+  <p>Uma proteína recém-sequenciada de uma bactéria tem como melhor resultado no BLASTp uma enzima caracterizada experimentalmente em <em>E. coli</em>, com 62% de identidade e cobertura de 97%, e a relação recíproca se confirma (o melhor resultado da enzima de <em>E. coli</em> no genoma novo é a mesma proteína). Esse critério de <strong>melhor resultado recíproco</strong> é uma aproximação simples de ortologia e sustenta a hipótese de função semelhante — que ainda deve ser comunicada como predição até que haja evidência experimental.</p>
+</div>

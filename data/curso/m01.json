@@ -1,0 +1,98 @@
+{
+  "id": "m01",
+  "number": 1,
+  "slug": "fundamentos-da-bioinformatica",
+  "title": "Fundamentos da Bioinformática",
+  "level": 1,
+  "icon": "compass",
+  "summary": "O que é Bioinformática, como surgiu, onde é aplicada e como une biologia, computação e estatística.",
+  "objectives": [
+    "Definir Bioinformática e Biologia Computacional e diferenciar os dois termos.",
+    "Reconhecer os marcos históricos que deram origem à área.",
+    "Identificar as principais áreas de aplicação, com destaque para a saúde.",
+    "Compreender o papel complementar da biologia, da computação e da estatística."
+  ],
+  "lessons": [
+    {
+      "id": "m01-a01",
+      "slug": "o-que-e-bioinformatica",
+      "title": "O que é Bioinformática",
+      "minutes": 12,
+      "objectives": [
+        "Definir Bioinformática com suas próprias palavras.",
+        "Explicar a relação entre biologia, computação e estatística.",
+        "Reconhecer os tipos de dados biológicos mais comuns."
+      ],
+      "keyConcepts": ["Bioinformática", "Biologia computacional", "Dado biológico", "Interdisciplinaridade", "Reprodutibilidade"],
+      "summary": "Bioinformática é a área que desenvolve e aplica métodos computacionais e estatísticos para armazenar, organizar, analisar e interpretar dados biológicos. Ela existe porque a biologia moderna gera dados em volume e complexidade que não podem ser analisados manualmente, e depende do diálogo entre o conhecimento biológico (a pergunta), a computação (a ferramenta) e a estatística (o rigor da conclusão).",
+      "glossary": ["bioinformatica", "genoma", "sequenciamento", "reprodutibilidade"],
+      "references": [
+        { "text": "Hogeweg P. The roots of bioinformatics in theoretical biology. PLoS Computational Biology, 7(3): e1002021, 2011.", "url": "https://doi.org/10.1371/journal.pcbi.1002021" },
+        { "text": "Luscombe NM, Greenbaum D, Gerstein M. What is bioinformatics? A proposed definition and overview of the field. Methods of Information in Medicine, 40(4): 346–358, 2001.", "url": "https://doi.org/10.1055/s-0038-1634431" },
+        { "text": "EMBL-EBI Training. Bioinformatics for the terrified (curso on-line).", "url": "https://www.ebi.ac.uk/training/" }
+      ],
+      "exercises": [
+        { "id": "m01-a01-e1", "type": "mc", "prompt": "Qual afirmação descreve melhor a Bioinformática?", "options": ["O uso exclusivo de microscópios digitais em laboratório", "O desenvolvimento e a aplicação de métodos computacionais e estatísticos para analisar dados biológicos", "A programação de sistemas hospitalares administrativos", "A substituição de experimentos de bancada por simulações"], "answer": 1, "explanation": "A Bioinformática combina computação e estatística para organizar, analisar e interpretar dados biológicos. Ela complementa — não substitui — a experimentação." },
+        { "id": "m01-a01-e2", "type": "tf", "prompt": "Na Bioinformática, a estatística é dispensável quando se tem poder computacional suficiente.", "answer": false, "explanation": "Falso. Poder computacional não garante conclusões válidas: a estatística é necessária para quantificar incerteza, controlar falsos positivos e avaliar se um resultado é significativo." }
+      ]
+    },
+    {
+      "id": "m01-a02",
+      "slug": "historia-e-evolucao",
+      "title": "História e evolução da Bioinformática",
+      "minutes": 12,
+      "objectives": [
+        "Ordenar os principais marcos históricos da área.",
+        "Relacionar a queda no custo do sequenciamento ao crescimento da Bioinformática.",
+        "Reconhecer contribuições brasileiras, como o genoma da Xylella fastidiosa."
+      ],
+      "keyConcepts": ["Dupla hélice", "Atlas of Protein Sequence and Structure", "GenBank", "Projeto Genoma Humano", "Xylella fastidiosa", "NGS"],
+      "summary": "A Bioinformática nasceu da convergência entre a biologia molecular (estrutura do DNA em 1953, primeiras sequências de proteínas) e a computação. Marcos como o Atlas de Margaret Dayhoff, a criação do GenBank, o algoritmo BLAST, o Projeto Genoma Humano e o sequenciamento de nova geração ampliaram continuamente o volume de dados e a necessidade de métodos computacionais.",
+      "glossary": ["genbank", "blast", "sequenciamento", "ngs"],
+      "references": [
+        { "text": "Watson JD, Crick FHC. Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature, 171: 737–738, 1953.", "url": "https://doi.org/10.1038/171737a0" },
+        { "text": "Sanger F, Nicklen S, Coulson AR. DNA sequencing with chain-terminating inhibitors. PNAS, 74(12): 5463–5467, 1977.", "url": "https://doi.org/10.1073/pnas.74.12.5463" },
+        { "text": "Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ. Basic local alignment search tool. Journal of Molecular Biology, 215(3): 403–410, 1990.", "url": "https://doi.org/10.1016/S0022-2836(05)80360-2" },
+        { "text": "International Human Genome Sequencing Consortium. Initial sequencing and analysis of the human genome. Nature, 409: 860–921, 2001.", "url": "https://doi.org/10.1038/35057062" },
+        { "text": "Simpson AJG et al. The genome sequence of the plant pathogen Xylella fastidiosa. Nature, 406: 151–157, 2000.", "url": "https://doi.org/10.1038/35018003" },
+        { "text": "Nurk S et al. The complete sequence of a human genome. Science, 376(6588): 44–53, 2022.", "url": "https://doi.org/10.1126/science.abj6987" }
+      ],
+      "exercises": [
+        { "id": "m01-a02-e1", "type": "mc", "prompt": "Qual foi o primeiro genoma de um fitopatógeno sequenciado, em projeto liderado por pesquisadores brasileiros e publicado em 2000?", "options": ["Escherichia coli", "Xylella fastidiosa", "Saccharomyces cerevisiae", "Arabidopsis thaliana"], "answer": 1, "explanation": "O genoma da Xylella fastidiosa, bactéria causadora da clorose variegada dos citros, foi publicado na Nature em 2000 por uma rede de laboratórios paulistas financiada pela FAPESP." },
+        { "id": "m01-a02-e2", "type": "tf", "prompt": "A primeira sequência de genoma humano publicada em 2001 já era completa, sem lacunas, de telômero a telômero.", "answer": false, "explanation": "Falso. As publicações de 2001 eram rascunhos com muitas lacunas. Uma sequência humana completa (T2T-CHM13) só foi publicada em 2022." }
+      ]
+    },
+    {
+      "id": "m01-a03",
+      "slug": "aplicacoes-e-saude",
+      "title": "Áreas de aplicação e Bioinformática na saúde",
+      "minutes": 14,
+      "objectives": [
+        "Listar áreas de aplicação da Bioinformática.",
+        "Descrever usos em saúde, como diagnóstico genético, vigilância genômica e farmacogenômica.",
+        "Reconhecer limites éticos e regulatórios no uso de dados genéticos."
+      ],
+      "keyConcepts": ["Medicina de precisão", "Vigilância genômica", "Farmacogenômica", "LGPD", "Dado sensível"],
+      "summary": "A Bioinformática é aplicada em saúde, agricultura, biotecnologia, ecologia e evolução. Na saúde, apoia o diagnóstico de doenças genéticas, a oncologia de precisão, a vigilância genômica de patógenos e a farmacogenômica. Por envolver dados sensíveis, seu uso exige consentimento, segurança, validação clínica e conformidade com a LGPD.",
+      "glossary": ["farmacogenomica", "variante", "metagenomica", "lgpd"],
+      "references": [
+        { "text": "Brasil. Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD), art. 5º, II (dado genético como dado pessoal sensível).", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" },
+        { "text": "Relling MV, Evans WE. Pharmacogenomics in the clinic. Nature, 526: 343–350, 2015.", "url": "https://doi.org/10.1038/nature15817" },
+        { "text": "Hadfield J et al. Nextstrain: real-time tracking of pathogen evolution. Bioinformatics, 34(23): 4121–4123, 2018.", "url": "https://doi.org/10.1093/bioinformatics/bty407" },
+        { "text": "Richards S et al. Standards and guidelines for the interpretation of sequence variants (ACMG/AMP). Genetics in Medicine, 17(5): 405–424, 2015.", "url": "https://doi.org/10.1038/gim.2015.30" }
+      ],
+      "exercises": [
+        { "id": "m01-a03-e1", "type": "mc", "prompt": "O monitoramento de linhagens do SARS-CoV-2 por meio do sequenciamento de amostras é um exemplo de:", "options": ["Farmacogenômica", "Vigilância genômica", "Proteômica estrutural", "Docking molecular"], "answer": 1, "explanation": "Vigilância genômica é o acompanhamento contínuo de genomas de patógenos para detectar variantes, rotas de transmissão e surtos." },
+        { "id": "m01-a03-e2", "type": "tf", "prompt": "Pela LGPD, dados genéticos são classificados como dados pessoais sensíveis.", "answer": true, "explanation": "Verdadeiro. O art. 5º, II, da Lei nº 13.709/2018 inclui o dado genético entre os dados pessoais sensíveis, sujeitos a regras mais restritivas de tratamento." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m01-q1", "type": "mc", "prompt": "Qual combinação de disciplinas forma a base da Bioinformática?", "options": ["Biologia, computação e estatística", "Química, física e economia", "Medicina, direito e administração", "Geologia, astronomia e matemática financeira"], "answer": 0, "explanation": "A Bioinformática integra a pergunta biológica, os métodos computacionais e o rigor estatístico." },
+    { "id": "m01-q2", "type": "mc", "prompt": "O algoritmo BLAST, publicado em 1990, tornou-se essencial porque:", "options": ["Determina estruturas 3D de proteínas por cristalografia", "Permite buscar rapidamente sequências similares em grandes bancos de dados", "Sequencia DNA diretamente a partir de amostras", "Substitui o alinhamento múltiplo de sequências"], "answer": 1, "explanation": "O BLAST usa uma heurística que torna viável a busca de similaridade em bancos com milhões de sequências." },
+    { "id": "m01-q3", "type": "tf", "prompt": "A queda no custo do sequenciamento aumentou a necessidade de métodos computacionais para analisar dados biológicos.", "answer": true, "explanation": "Verdadeiro. Com o sequenciamento de nova geração, a geração de dados passou a superar a capacidade de análise manual, impulsionando a Bioinformática." },
+    { "id": "m01-q4", "type": "mc", "prompt": "Qual destas é uma aplicação da Bioinformática na farmacogenômica?", "options": ["Prever, a partir de variantes genéticas, a resposta individual a medicamentos", "Calcular o preço de medicamentos genéricos", "Controlar o estoque de farmácias", "Medir a pressão arterial de pacientes"], "answer": 0, "explanation": "A farmacogenômica estuda como variantes genéticas influenciam eficácia e toxicidade de fármacos." },
+    { "id": "m01-q5", "type": "tf", "prompt": "Ferramentas educacionais de análise de sequências podem ser usadas diretamente para diagnóstico clínico sem validação.", "answer": false, "explanation": "Falso. Uso clínico exige métodos validados, laboratórios habilitados e interpretação por profissionais qualificados." },
+    { "id": "m01-q6", "type": "mc", "prompt": "Qual marco ocorreu primeiro?", "options": ["Publicação do rascunho do genoma humano", "Descrição da dupla hélice do DNA", "Criação do BLAST", "Publicação do genoma da Xylella fastidiosa"], "answer": 1, "explanation": "A dupla hélice foi descrita em 1953; o BLAST é de 1990; a Xylella, de 2000; e o rascunho do genoma humano, de 2001." }
+  ]
+}

@@ -1,0 +1,60 @@
+<h2 id="o-que-e">O que é uma mutação</h2>
+<p>Uma <strong>mutação</strong> é uma alteração na sequência de DNA. Pode surgir de erros de replicação não corrigidos, de danos causados por agentes químicos ou radiação, ou da ação de elementos móveis do genoma. Em genética humana e em Bioinformática, o termo neutro <strong>variante</strong> é preferido para descrever diferenças em relação a uma sequência de referência, sem presumir efeito sobre a saúde.</p>
+
+<h2 id="tipos">Tipos de mutação</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <caption>Classificação pela natureza da alteração</caption>
+  <thead><tr><th>Tipo</th><th>Descrição</th><th>Exemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Substituição (pontual)</td><td>Troca de um nucleotídeo por outro</td><td>…GAG… → …GTG…</td></tr>
+    <tr><td>Inserção</td><td>Adição de um ou mais nucleotídeos</td><td>ATG<strong>C</strong>CA</td></tr>
+    <tr><td>Deleção</td><td>Perda de um ou mais nucleotídeos</td><td>ATG–CA</td></tr>
+    <tr><td>Variação no número de cópias (CNV)</td><td>Duplicação ou perda de segmentos grandes</td><td>Gene presente em 3 cópias</td></tr>
+    <tr><td>Rearranjo estrutural</td><td>Inversões e translocações</td><td>Fusão entre partes de dois cromossomos</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="efeito">Efeito em regiões codificadoras</h2>
+<ul>
+  <li><strong>Sinônima (silenciosa):</strong> o códon muda, mas o aminoácido não (ex.: GCU → GCC, ambos alanina).</li>
+  <li><strong>Missense (troca de sentido):</strong> o aminoácido muda (ex.: GAG → GUG, glutamato → valina).</li>
+  <li><strong>Nonsense (sem sentido):</strong> surge um códon de parada prematuro (ex.: UGG → UGA).</li>
+  <li><strong>Frameshift (mudança de fase):</strong> inserções ou deleções que não são múltiplas de três deslocam a leitura de todos os códons seguintes.</li>
+  <li><strong>In-frame:</strong> indels múltiplos de três adicionam ou removem aminoácidos sem alterar a fase.</li>
+</ul>
+<p>Variantes fora das regiões codificadoras também podem ter efeito, por exemplo ao alterar sítios de splicing ou regiões regulatórias.</p>
+<div class="callout">
+  <span class="callout-title">Caso clássico: anemia falciforme</span>
+  <p>Uma única substituição no gene <em>HBB</em> troca o códon GAG (glutamato) por GTG (valina) na posição 6 da cadeia beta da hemoglobina. Em 1956, Vernon Ingram mostrou que essa diferença de um único aminoácido distingue a hemoglobina normal da hemoglobina S.</p>
+</div>
+
+<h2 id="origem">Germinativas e somáticas</h2>
+<ul>
+  <li><strong>Germinativas:</strong> presentes nos gametas e, portanto, em todas as células do descendente; são herdáveis.</li>
+  <li><strong>Somáticas:</strong> surgem em células do corpo ao longo da vida; não são transmitidas aos filhos. São centrais no estudo do câncer.</li>
+</ul>
+
+<h2 id="variabilidade">Variabilidade genética</h2>
+<p>A variabilidade entre indivíduos resulta de mutação (fonte de novos alelos), recombinação na meiose (novas combinações) e fluxo gênico entre populações. Sobre ela atuam a <strong>seleção natural</strong> e a <strong>deriva genética</strong>. Quando uma variante é comum em uma população — por convenção, frequência acima de 1% —, costuma ser chamada de <strong>polimorfismo</strong>; o tipo mais frequente é o SNP (polimorfismo de nucleotídeo único).</p>
+
+<h2 id="nomenclatura">Como descrever variantes: HGVS</h2>
+<p>A nomenclatura da <em>Human Genome Variation Society</em> (HGVS) padroniza a descrição de variantes. Exemplos:</p>
+<ul>
+  <li><code>c.20A&gt;T</code> — substituição de A por T na posição 20 da sequência codificadora (prefixo <code>c.</code>);</li>
+  <li><code>p.Glu7Val</code> — consequência na proteína (prefixo <code>p.</code>). É a descrição HGVS da variante falciforme do gene <em>HBB</em> (<code>c.20A&gt;T</code>); na numeração tradicional, que não conta a metionina inicial, ela é chamada de Glu6Val;</li>
+  <li><code>c.68_69del</code> — deleção das posições 68 a 69.</li>
+</ul>
+<p>A numeração depende da sequência de referência e da versão usada — por isso ela sempre deve ser informada (ex.: um transcrito RefSeq <code>NM_…</code>).</p>
+
+<h2 id="exemplo">Exemplo prático</h2>
+<div class="callout callout--example">
+  <span class="callout-title">Classifique as mutações</span>
+  <p>Sequência original (mRNA, fase 1): <span class="seq">AUG GCU UGG AAA</span> → Met-Ala-Trp-Lys</p>
+  <ul>
+    <li><span class="seq">AUG GC<strong>C</strong> UGG AAA</span> → Met-Ala-Trp-Lys: <strong>sinônima</strong>.</li>
+    <li><span class="seq">AUG GCU UG<strong>A</strong> AAA</span> → Met-Ala-parada: <strong>nonsense</strong>.</li>
+    <li><span class="seq">AUG GCU <strong>G</strong>UG GAA A…</span> (inserção de G) → Met-Ala-Val-Glu…: <strong>frameshift</strong>.</li>
+  </ul>
+</div>

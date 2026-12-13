@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "id": "mapas-e-resumos",
+      "title": "Mapas mentais e resumos",
+      "description": "Materiais próprios do portal para revisão rápida.",
+      "items": [
+        { "title": "Mapa mental de Bioinformática", "type": "Mapa mental", "source": "Portal Bioinformática", "description": "Visão geral dos tópicos do nível fundamental, com versão em texto acessível.", "url": "biblioteca/mapa-mental.html" },
+        { "title": "Resumo estruturado de Biologia Molecular e Bioinformática", "type": "Resumo", "source": "Portal Bioinformática", "description": "Revisão de DNA, RNA, replicação, transcrição, tradução, técnicas, bancos de dados e predição de impacto.", "url": "biblioteca/resumo-estruturado.html" },
+        { "title": "Glossário científico", "type": "Glossário", "source": "Portal Bioinformática", "description": "Termos essenciais com definições curtas e links para as aulas correspondentes.", "url": "glossario/index.html" }
+      ]
+    },
+    {
+      "id": "guias",
+      "title": "Guias",
+      "description": "Orientações para estudar e praticar.",
+      "items": [
+        { "title": "Trilha do curso", "type": "Guia", "source": "Portal Bioinformática", "description": "Estrutura completa em três níveis e doze módulos, com aulas e avaliações.", "url": "curso/index.html" },
+        { "title": "Laboratório interativo", "type": "Guia prático", "source": "Portal Bioinformática", "description": "Ferramentas no navegador e atividades guiadas com dados sintéticos.", "url": "laboratorio/index.html" },
+        { "title": "Catálogo de ferramentas científicas", "type": "Guia", "source": "Portal Bioinformática", "description": "Bancos de dados e ferramentas por categoria, nível e módulo relacionado.", "url": "ferramentas/index.html" }
+      ]
+    },
+    {
+      "id": "referencias",
+      "title": "Referências e leituras",
+      "description": "Bibliografia do curso e materiais abertos de instituições reconhecidas.",
+      "items": [
+        { "title": "Referências bibliográficas do curso", "type": "Bibliografia", "source": "Portal Bioinformática", "description": "Todas as referências citadas nas aulas, agrupadas por módulo.", "url": "biblioteca/referencias.html" },
+        { "title": "Molecular Biology of the Cell (4ª ed.)", "type": "Livro (NCBI Bookshelf)", "source": "Alberts et al.", "description": "Livro-texto clássico de biologia celular e molecular, disponível para consulta no NCBI Bookshelf.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK21054/" },
+        { "title": "Ten Simple Rules for Reproducible Computational Research", "type": "Artigo", "source": "Sandve et al., PLoS Comput Biol, 2013", "description": "Regras práticas para tornar análises computacionais reprodutíveis.", "url": "https://doi.org/10.1371/journal.pcbi.1003285" }
+      ]
+    },
+    {
+      "id": "estudos-de-caso",
+      "title": "Estudos de caso",
+      "description": "Aulas com cenários práticos para aplicar o raciocínio bioinformático (dados sintéticos ou hipotéticos).",
+      "items": [
+        { "title": "Interpretação de uma variante missense", "type": "Estudo de caso", "source": "Módulo 07", "description": "Da anotação à classificação, com frequências populacionais, preditores e limitações.", "url": "curso/variant-calling/anotacao-interpretacao-e-limitacoes.html" },
+        { "title": "Revisando o desenho de um RNA-Seq", "type": "Estudo de caso", "source": "Módulo 08", "description": "Réplicas biológicas, efeitos de lote e decisões que antecedem o sequenciamento.", "url": "curso/transcriptomica-e-rna-seq/fundamentos-de-transcriptomica.html" },
+        { "title": "O modelo aprendeu a doença ou o hospital?", "type": "Estudo de caso", "source": "Módulo 12", "description": "Análise crítica de um resultado de machine learning com possível confusão por centro.", "url": "curso/machine-learning-e-inteligencia-artificial/ia-na-genomica-limitacoes-e-responsabilidade.html" }
+      ]
+    },
+    {
+      "id": "bases-de-conhecimento",
+      "title": "Bases de conhecimento e treinamento",
+      "description": "Plataformas de instituições científicas com tutoriais e exercícios abertos.",
+      "items": [
+        { "title": "EMBL-EBI Training", "type": "Cursos e tutoriais", "source": "EMBL-EBI", "description": "Cursos on-line e materiais sobre bancos de dados e análise de dados biológicos.", "url": "https://www.ebi.ac.uk/training/" },
+        { "title": "Galaxy Training Network", "type": "Tutoriais", "source": "Galaxy Project", "description": "Tutoriais práticos de análise de dados em Galaxy, de QC a RNA-Seq e variantes.", "url": "https://training.galaxyproject.org/" },
+        { "title": "Rosalind", "type": "Exercícios de programação", "source": "Projeto Rosalind", "description": "Problemas de Bioinformática resolvidos com programação, em ordem crescente de dificuldade.", "url": "https://rosalind.info/" }
+      ]
+    }
+  ]
+}

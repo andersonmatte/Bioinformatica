@@ -1,0 +1,97 @@
+{
+  "id": "m06",
+  "number": 6,
+  "slug": "pipelines-bioinformaticos",
+  "title": "Pipelines Bioinformáticos",
+  "level": 2,
+  "icon": "pipeline",
+  "summary": "Organização de pipelines, pré-processamento, alinhamento, análise de dados, automação com gerenciadores de workflow e reprodutibilidade científica.",
+  "objectives": [
+    "Organizar um projeto de análise com estrutura de diretórios e metadados claros.",
+    "Explicar como alinhadores mapeiam leituras a um genoma de referência.",
+    "Automatizar etapas com Snakemake ou Nextflow.",
+    "Aplicar práticas de reprodutibilidade: versões, ambientes, containers e registro de parâmetros."
+  ],
+  "lessons": [
+    {
+      "id": "m06-a01",
+      "slug": "organizacao-e-pre-processamento",
+      "title": "Organização de pipelines e pré-processamento",
+      "minutes": 14,
+      "objectives": [
+        "Definir pipeline e identificar suas etapas típicas.",
+        "Organizar dados brutos, intermediários e resultados.",
+        "Planejar o pré-processamento a partir dos metadados das amostras."
+      ],
+      "keyConcepts": ["Pipeline", "Etapa", "Dados brutos imutáveis", "Planilha de amostras", "Metadados", "Checksums"],
+      "summary": "Um pipeline é uma sequência encadeada de etapas que transforma dados brutos em resultados. Boas práticas incluem manter dados brutos imutáveis, separar intermediários e resultados, descrever amostras em uma planilha de metadados, verificar a integridade dos arquivos (checksums) e registrar cada transformação.",
+      "glossary": ["pipeline", "metadados", "reprodutibilidade"],
+      "references": [
+        { "text": "Noble WS. A quick guide to organizing computational biology projects. PLoS Computational Biology, 5(7): e1000424, 2009.", "url": "https://doi.org/10.1371/journal.pcbi.1000424" },
+        { "text": "Wilson G et al. Good enough practices in scientific computing. PLoS Computational Biology, 13(6): e1005510, 2017.", "url": "https://doi.org/10.1371/journal.pcbi.1005510" },
+        { "text": "Wilkinson MD et al. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3: 160018, 2016.", "url": "https://doi.org/10.1038/sdata.2016.18" }
+      ],
+      "exercises": [
+        { "id": "m06-a01-e1", "type": "mc", "prompt": "Qual prática protege melhor a integridade dos dados brutos?", "options": ["Editar os FASTQ originais para remover leituras ruins", "Manter os brutos somente leitura e gerar novos arquivos em cada etapa", "Apagar os brutos após o alinhamento", "Renomear os arquivos manualmente a cada análise"], "answer": 1, "explanation": "Dados brutos devem ser imutáveis; cada etapa gera arquivos derivados, o que permite refazer a análise a qualquer momento." },
+        { "id": "m06-a01-e2", "type": "tf", "prompt": "Checksums (como MD5 ou SHA-256) permitem verificar se um arquivo foi transferido sem corrupção.", "answer": true, "explanation": "Verdadeiro. Comparar o checksum calculado com o fornecido pelo centro de sequenciamento detecta arquivos corrompidos ou incompletos." }
+      ]
+    },
+    {
+      "id": "m06-a02",
+      "slug": "alinhamento-de-leituras",
+      "title": "Alinhamento de leituras",
+      "minutes": 15,
+      "objectives": [
+        "Diferenciar alinhamento a referência e montagem de novo.",
+        "Escolher alinhadores adequados para DNA e RNA.",
+        "Executar etapas pós-alinhamento: ordenação, indexação e marcação de duplicatas."
+      ],
+      "keyConcepts": ["Mapeamento", "Índice do genoma", "BWA-MEM", "Bowtie2", "Alinhador com splicing", "Marcação de duplicatas", "Montagem de novo"],
+      "summary": "Alinhadores como BWA-MEM e Bowtie2 indexam o genoma de referência e posicionam milhões de leituras curtas rapidamente; para RNA-Seq, alinhadores com suporte a splicing (STAR, HISAT2) lidam com leituras que atravessam junções de éxons; o minimap2 é muito usado para leituras longas. Após o alinhamento, os arquivos são ordenados, indexados e têm duplicatas marcadas. Sem referência, usa-se montagem de novo.",
+      "glossary": ["alinhamento", "genoma-de-referencia", "montagem-de-novo", "duplicata", "sam-bam"],
+      "references": [
+        { "text": "Li H, Durbin R. Fast and accurate short read alignment with Burrows–Wheeler transform. Bioinformatics, 25(14): 1754–1760, 2009.", "url": "https://doi.org/10.1093/bioinformatics/btp324" },
+        { "text": "Langmead B, Salzberg SL. Fast gapped-read alignment with Bowtie 2. Nature Methods, 9(4): 357–359, 2012.", "url": "https://doi.org/10.1038/nmeth.1923" },
+        { "text": "Li H. Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics, 34(18): 3094–3100, 2018.", "url": "https://doi.org/10.1093/bioinformatics/bty191" },
+        { "text": "Bankevich A et al. SPAdes: a new genome assembly algorithm and its applications to single-cell sequencing. Journal of Computational Biology, 19(5): 455–477, 2012.", "url": "https://doi.org/10.1089/cmb.2012.0021" }
+      ],
+      "exercises": [
+        { "id": "m06-a02-e1", "type": "mc", "prompt": "Para leituras de RNA-Seq que atravessam junções entre éxons, qual tipo de alinhador é mais adequado?", "options": ["Alinhador com suporte a splicing, como STAR ou HISAT2", "BLAST", "Qualquer alinhador de proteínas", "Um montador de novo de bactérias"], "answer": 0, "explanation": "Alinhadores com suporte a splicing dividem a leitura entre éxons, representando o íntron com a operação N no CIGAR." },
+        { "id": "m06-a02-e2", "type": "tf", "prompt": "A montagem de novo é usada quando não existe um genoma de referência adequado para o organismo.", "answer": true, "explanation": "Verdadeiro. A montagem de novo reconstrói sequências longas (contigs) a partir da sobreposição das leituras, sem usar referência." }
+      ]
+    },
+    {
+      "id": "m06-a03",
+      "slug": "automacao-e-reprodutibilidade",
+      "title": "Automação e reprodutibilidade",
+      "minutes": 16,
+      "objectives": [
+        "Explicar como gerenciadores de workflow automatizam e paralelizam etapas.",
+        "Isolar dependências com ambientes Conda e containers.",
+        "Aplicar uma lista de verificação de reprodutibilidade."
+      ],
+      "keyConcepts": ["Snakemake", "Nextflow", "nf-core", "Conda/Bioconda", "Container", "Controle de versão", "Proveniência"],
+      "summary": "Gerenciadores de workflow como Snakemake e Nextflow descrevem dependências entre etapas, reexecutam apenas o necessário e escalam para clusters e nuvem. Ambientes Conda (canal Bioconda) e containers (Docker, Apptainer) fixam versões de software. Somando controle de versão, registro de parâmetros e referências versionadas, a análise se torna reproduzível.",
+      "glossary": ["pipeline", "reprodutibilidade", "container", "workflow"],
+      "references": [
+        { "text": "Mölder F et al. Sustainable data analysis with Snakemake. F1000Research, 10: 33, 2021.", "url": "https://doi.org/10.12688/f1000research.29032.2" },
+        { "text": "Di Tommaso P et al. Nextflow enables reproducible computational workflows. Nature Biotechnology, 35(4): 316–319, 2017.", "url": "https://doi.org/10.1038/nbt.3820" },
+        { "text": "Ewels PA et al. The nf-core framework for community-curated bioinformatics pipelines. Nature Biotechnology, 38(3): 276–278, 2020.", "url": "https://doi.org/10.1038/s41587-020-0439-x" },
+        { "text": "Grüning B et al. Bioconda: sustainable and comprehensive software distribution for the life sciences. Nature Methods, 15(7): 475–476, 2018.", "url": "https://doi.org/10.1038/s41592-018-0046-7" },
+        { "text": "Sandve GK, Nekrutenko A, Taylor J, Hovig E. Ten simple rules for reproducible computational research. PLoS Computational Biology, 9(10): e1003285, 2013.", "url": "https://doi.org/10.1371/journal.pcbi.1003285" }
+      ],
+      "exercises": [
+        { "id": "m06-a03-e1", "type": "mc", "prompt": "Qual é a principal vantagem de um gerenciador de workflow como Snakemake ou Nextflow?", "options": ["Torna desnecessário o controle de qualidade", "Gerencia dependências entre etapas, reexecuta só o necessário e paraleliza", "Substitui o genoma de referência", "Garante que os resultados sejam biologicamente corretos"], "answer": 1, "explanation": "Os gerenciadores automatizam a execução e registram o fluxo, mas a validade biológica continua dependendo do desenho da análise." },
+        { "id": "m06-a03-e2", "type": "tf", "prompt": "Registrar a versão de cada software e do genoma de referência é parte essencial da reprodutibilidade.", "answer": true, "explanation": "Verdadeiro. Versões diferentes podem produzir resultados diferentes a partir dos mesmos dados." }
+      ]
+    }
+  ],
+  "assessment": [
+    { "id": "m06-q1", "type": "mc", "prompt": "Qual é a ordem mais adequada para o início de uma análise de variantes a partir de FASTQ?", "options": ["Alinhamento → QC → trimming", "QC → trimming → alinhamento", "Chamada de variantes → alinhamento → QC", "Anotação → QC → alinhamento"], "answer": 1, "explanation": "Primeiro avalia-se a qualidade, depois limpam-se as leituras e só então elas são alinhadas." },
+    { "id": "m06-q2", "type": "mc", "prompt": "Qual alinhador é mais usado para leituras longas de Nanopore ou PacBio?", "options": ["minimap2", "Bowtie2", "HISAT2", "BLASTp"], "answer": 0, "explanation": "O minimap2 foi desenvolvido para alinhar eficientemente leituras longas e sequências genômicas." },
+    { "id": "m06-q3", "type": "tf", "prompt": "Containers como Docker ou Apptainer ajudam a executar o mesmo software, com as mesmas dependências, em computadores diferentes.", "answer": true, "explanation": "Verdadeiro. O container empacota o software e suas dependências, reduzindo diferenças entre ambientes." },
+    { "id": "m06-q4", "type": "mc", "prompt": "Por que se marcam duplicatas após o alinhamento em análises de variantes de DNA?", "options": ["Para aumentar a profundidade artificialmente", "Para evitar que cópias de PCR do mesmo fragmento inflem a evidência de uma variante", "Para remover íntrons", "Para converter BAM em VCF"], "answer": 1, "explanation": "Duplicatas não são observações independentes; contá-las pode transformar um erro de PCR em uma falsa variante." },
+    { "id": "m06-q5", "type": "mc", "prompt": "O que é o nf-core?", "options": ["Um banco de dados de proteínas", "Uma comunidade com pipelines Nextflow revisados e padronizados", "Um formato de arquivo de variantes", "Um sequenciador de leituras longas"], "answer": 1, "explanation": "O nf-core reúne pipelines Nextflow desenvolvidos e mantidos pela comunidade com padrões de qualidade." },
+    { "id": "m06-q6", "type": "tf", "prompt": "Uma análise é reproduzível mesmo que apenas o autor saiba quais parâmetros foram usados.", "answer": false, "explanation": "Falso. Reprodutibilidade exige que outras pessoas consigam refazer a análise: parâmetros, versões e dados devem estar documentados." }
+  ]
+}
