@@ -2,6 +2,21 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [2.0.1] — 2026-12-13
+
+Correções da revisão independente. Currículo `2026.2` (o progresso salvo com `2026.1` continua válido).
+
+### Corrigido
+- **Avaliações:** alternativas de múltipla escolha embaralhadas a cada tentativa (ordem fixa durante a tentativa; a correção usa o índice original da alternativa, nunca a posição exibida). Gabarito V/F rebalanceado (20 afirmações reescritas como falsas, sem palavras absolutas como pista) e distratores revisados em 61 questões para remover pistas de tamanho. Quantidade de questões e nota mínima inalteradas.
+- **Segurança:** sanitizador do blog reescrito com tokenização, allowlist de elementos/atributos e reserialização; bloqueia `javascript:` ofuscado por entidades e caracteres de controle, atributos de evento, sintaxe malformada, `srcset` perigoso e colisões de `id` (ids do conteúdo recebem o prefixo `post-`). A CSP continua ativa.
+- **m10-a03 (CRISPR):** cronologia das autorizações do Casgevy corrigida (MHRA, nov. 2023; FDA, 8 dez. 2023 para doença falciforme e 16 jan. 2024 para beta-talassemia dependente de transfusão), com referências oficiais.
+- **SEO:** página de busca interna com `noindex, follow` (continua fora do sitemap).
+- **Persistência:** com a ponte nativa, dados corrompidos ganham cópia de segurança antes do reinício; falha de leitura não sobrescreve mais os dados salvos (vale também para o LocalStorage); retornos inválidos da ponte são tratados como falha.
+- **Cabeçalho:** nome do portal em uma linha a partir de 360 px em Chromium, Firefox e WebKit.
+
+### Testes
+- Novos: `quiz-balance`, `sanitize`, `native-bridge` (unitários) e `npm run security` (vetores de XSS em navegadores reais, sem CSP, com controle positivo).
+
 ## [2.0.0] — 2026-12-13
 
 ### Adicionado

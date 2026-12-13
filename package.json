@@ -14,6 +14,7 @@
     "serve": "node tools/serve.mjs",
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "e2e": "node tests/e2e/run.mjs",
+    "security": "node tests/e2e/security.mjs",
     "links": "node tests/e2e/links.mjs",
     "refs": "node tests/e2e/references.mjs"
   },

@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Predição de impacto: SIFT e PolyPhen","description":"SIFT e PolyPhen-2 estimam se uma substituição de aminoácido pode afetar a proteína. O SIFT usa a conservação em sequências homólogas: escores ≤ 0,05 indicam substituição provavelmente deletéria. O PolyPhen-2 combina conservação e características estruturais e classifica variantes como benignas, possivelmente ou provavelmente danosas. Essas predições têm erros e entram apenas como evidência de suporte nas diretrizes de interpretação clínica.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Fundamental","timeRequired":"PT14M","teaches":["Explicar o princípio da conservação evolutiva usado pelo SIFT.","Interpretar as categorias de PolyPhen-2.","Reconhecer que predições computacionais são evidências de suporte, não diagnóstico."],"keywords":"Variante missense, Conservação evolutiva, Escore SIFT, PolyPhen-2, Evidência computacional, VEP","url":"https://webmatte.com.br/Bioinformatica/curso/bancos-de-dados-e-ferramentas/sift-e-polyphen.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Bancos de Dados e Ferramentas","item":"https://webmatte.com.br/Bioinformatica/curso/bancos-de-dados-e-ferramentas/"},{"@type":"ListItem","position":4,"name":"Predição de impacto: SIFT e PolyPhen","item":"https://webmatte.com.br/Bioinformatica/curso/bancos-de-dados-e-ferramentas/sift-e-polyphen.html"}]}</script>
 </head>
@@ -194,7 +194,7 @@
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -238,7 +238,7 @@
     </div>
   </div>
 </footer>
-<script type="application/json" id="page-data">{"lessonId":"m03-a03","moduleId":"m03","exercises":[{"id":"m03-a03-e1","type":"mc","prompt":"Uma variante recebeu escore SIFT de 0,01. Como ela é classificada?","options":["Tolerada","Provavelmente deletéria (não tolerada)","Benigna confirmada","Sem classificação possível"],"answer":1,"explanation":"No SIFT, escores ≤ 0,05 indicam substituição provavelmente deletéria; escores maiores indicam substituição tolerada."},{"id":"m03-a03-e2","type":"tf","prompt":"Se SIFT e PolyPhen-2 classificam uma variante como danosa, ela pode ser considerada patogênica sem outras evidências.","answer":false,"explanation":"Falso. Predições in silico são evidências de suporte. A classificação de patogenicidade exige combinar várias linhas de evidência, segundo diretrizes como ACMG/AMP."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+<script type="application/json" id="page-data">{"lessonId":"m03-a03","moduleId":"m03","exercises":[{"id":"m03-a03-e1","type":"mc","prompt":"Uma variante recebeu escore SIFT de 0,01. Como ela é classificada?","options":["Tolerada, pois escores próximos de 0 indicam tolerância","Provavelmente deletéria (não tolerada)","Benigna confirmada","Sem classificação, pois o SIFT só avalia indels"],"answer":1,"explanation":"No SIFT, escores ≤ 0,05 indicam substituição provavelmente deletéria; escores maiores indicam substituição tolerada."},{"id":"m03-a03-e2","type":"tf","prompt":"Se SIFT e PolyPhen-2 classificam uma variante como danosa, ela pode ser considerada patogênica sem outras evidências.","answer":false,"explanation":"Falso. Predições in silico são evidências de suporte. A classificação de patogenicidade exige combinar várias linhas de evidência, segundo diretrizes como ACMG/AMP."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
 </body>
 </html>

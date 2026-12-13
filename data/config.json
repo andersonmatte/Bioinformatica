@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Portal Bioinformática",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "language": "pt-BR",
     "siteUrl": "https://webmatte.com.br/Bioinformatica/",
     "description": "Curso aberto de Bioinformática do fundamental ao avançado: biologia molecular, genômica, NGS, transcriptômica, proteômica e IA aplicada às ciências da vida.",
@@ -36,7 +36,7 @@
   "course": {
     "id": "bioinformatica-fundamental-ao-avancado",
     "title": "Bioinformática: do fundamental ao avançado",
-    "curriculumVersion": "2026.1",
+    "curriculumVersion": "2026.2",
     "passingScore": 0.7,
     "finalExamPassingScore": 0.7,
     "workloadHours": null,

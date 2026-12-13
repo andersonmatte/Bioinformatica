@@ -21,8 +21,38 @@ export function normalizeQuestion(q) {
   throw new Error(`Questão ${q && q.id}: tipo desconhecido "${q && q.type}".`);
 }
 
+/** Gerador aleatório padrão: crypto.getRandomValues quando disponível. */
+function defaultRandom() {
+  const c = typeof globalThis !== 'undefined' ? globalThis.crypto : undefined;
+  if (c && typeof c.getRandomValues === 'function') {
+    const buf = new Uint32Array(1);
+    c.getRandomValues(buf);
+    return buf[0] / 4294967296;
+  }
+  return Math.random();
+}
+
 /**
- * Pontua respostas. `answers` é um objeto { [questionId]: optionIndex }.
+ * Ordem de exibição das alternativas em uma tentativa (Fisher–Yates).
+ * Retorna os índices ORIGINAIS das alternativas na ordem em que serão mostradas.
+ * O índice original é o identificador estável da alternativa ("<id da questão>:<índice>");
+ * a correção usa sempre esse índice, nunca a posição visual.
+ * Questões V/F mantêm a ordem fixa (Verdadeiro, Falso).
+ * @param {{type: string, options: string[]}} q questão normalizada
+ * @param {() => number} [random] função que retorna um número em [0, 1)
+ */
+export function optionOrder(q, random = defaultRandom) {
+  const order = q.options.map((_, i) => i);
+  if (q.type !== 'mc') return order;
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.min(i, Math.floor(random() * (i + 1)));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
+ * Pontua respostas. `answers` é um objeto { [questionId]: índice ORIGINAL da alternativa }.
  * Questões sem resposta contam como erradas.
  */
 export function scoreQuiz(questions, answers, passingScore = 0.7) {

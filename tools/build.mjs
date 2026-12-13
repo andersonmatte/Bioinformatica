@@ -182,7 +182,9 @@ const simple = [
   ['busca/index.html', 'Busca', 'Busque aulas, termos do glossário, ferramentas e artigos do Portal Bioinformática.', null, P.searchPage]
 ];
 for (const [path, title, description, active, fn] of simple) {
-  out(path, page({ path, title, description, active, page: path.split('/')[0] === 'busca' ? 'search' : (path.startsWith('certificacao') ? 'certification' : 'static'), body: fn(ctx, rootFor(path)) }));
+  const isSearch = path.split('/')[0] === 'busca';
+  // A busca interna não é indexada (noindex, follow) e fica fora do sitemap; os links dela continuam rastreáveis.
+  out(path, page({ path, title, description, active, noindex: isSearch, page: isSearch ? 'search' : (path.startsWith('certificacao') ? 'certification' : 'static'), body: fn(ctx, rootFor(path)) }));
 }
 
 // 404 (GitHub Pages): caminhos absolutos a partir do subdiretório configurado

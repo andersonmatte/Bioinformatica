@@ -10,6 +10,9 @@
 | `AXE_PATH=…/axe.min.js npm run e2e` | Inclui a auditoria axe-core (WCAG 2.0/2.1/2.2 A e AA) nos temas claro e escuro | arquivo `axe.min.js` (pacote `axe-core`) |
 | `npm run links` | Links internos e âncoras (estático) + links externos (rede). `-- --internal` pula a rede | rede para externos |
 | `npm run refs` | Confere no Crossref se cada DOI existe e se o título bate com a referência | rede |
+| `npm run security` | Sanitiza os vetores de `tests/security/payloads.mjs` e os executa **sem CSP** em Chromium, Firefox e WebKit; exige que nada execute e que o controle sem sanitização execute (prova de que o teste detecta ataques) | `npm install`; Firefox/WebKit via `npx playwright-core install firefox webkit` (opcionais) |
+
+Testes unitários específicos: `quiz-balance.test.mjs` (embaralhamento e estratégias de chute previsíveis: nenhuma pode atingir a nota mínima), `sanitize.test.mjs` (regressão de XSS e preservação de conteúdo legítimo) e `native-bridge.test.mjs` (ponte nativa simulada: cópia de segurança, falhas de leitura/escrita e compatibilidade com LocalStorage).
 
 Saídas em `tests/output/` (ignorado pelo Git): `report.json`, `links.json`, `references.json`, `lighthouse.json` e `screenshots/`.
 

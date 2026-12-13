@@ -25,3 +25,16 @@ test('caminhos relativos funcionam em raiz ou subdiretório', () => {
   assert.equal(canonicalFor('https://exemplo.org/Bioinformatica/', 'index.html'), 'https://exemplo.org/Bioinformatica/');
   assert.equal(slugify('Genômica Comparativa'), 'genomica-comparativa');
 });
+
+test('SEO: busca interna com noindex, follow e fora do sitemap; páginas educacionais e artigos indexáveis', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = p => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+  assert.match(read('busca/index.html'), /<meta name="robots" content="noindex, follow">/);
+  const sitemap = read('sitemap.xml');
+  assert.doesNotMatch(sitemap, /busca\//);
+  for (const p of ['index.html', 'curso/index.html', 'curso/variant-calling/identificacao-de-variantes.html', 'glossario/index.html', 'blog/artigos/instalando-biopython.html']) {
+    assert.doesNotMatch(read(p), /name="robots"[^>]*noindex/, `${p} não deve ter noindex`);
+  }
+  assert.match(sitemap, /curso\/variant-calling\/identificacao-de-variantes\.html/);
+  assert.match(sitemap, /blog\/artigos\/instalando-biopython\.html/);
+});

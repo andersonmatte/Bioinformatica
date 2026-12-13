@@ -3,7 +3,7 @@
  * Tipos: múltipla escolha ("mc") e verdadeiro/falso ("tf"). A pontuação vem de lib/quiz-core.js.
  */
 import { h, svgIcon, percent } from '../lib/dom.js';
-import { normalizeQuestion, scoreQuiz } from '../lib/quiz-core.js';
+import { normalizeQuestion, scoreQuiz, optionOrder } from '../lib/quiz-core.js';
 
 let quizSeq = 0;
 
@@ -17,6 +17,8 @@ export function renderQuiz(container, questions, opts) {
   const uid = `quiz${++quizSeq}`;
   const isAssessment = opts.kind === 'assessment';
 
+  // Cada chamada de draw() inicia uma nova tentativa: as alternativas de múltipla escolha
+  // são embaralhadas, e a ordem fica fixa até o estudante clicar em "Refazer".
   const draw = () => {
     container.replaceChildren();
     const form = h('form', { class: 'quiz', novalidate: true, 'aria-label': isAssessment ? 'Avaliação' : 'Exercícios de fixação' });
@@ -24,8 +26,8 @@ export function renderQuiz(container, questions, opts) {
       const legendId = `${uid}-${i}-l`;
       const fs = h('fieldset', { class: 'quiz-q', 'aria-describedby': `${uid}-${i}-fb`, dataset: { qid: q.id } },
         h('legend', { id: legendId }, h('span', { class: 'quiz-num', text: `Questão ${i + 1} de ${qs.length}${q.type === 'tf' ? ' · Verdadeiro ou falso' : ''}` }), q.prompt),
-        h('div', { class: 'quiz-opts' }, q.options.map((opt, j) =>
-          h('label', { class: 'quiz-opt' }, h('input', { type: 'radio', name: `${uid}-${i}`, value: String(j) }), h('span', { text: opt })))),
+        h('div', { class: 'quiz-opts' }, optionOrder(q).map(j =>
+          h('label', { class: 'quiz-opt', dataset: { option: `${q.id}:${j}` } }, h('input', { type: 'radio', name: `${uid}-${i}`, value: String(j) }), h('span', { text: q.options[j] })))),
         h('div', { class: 'quiz-feedback', id: `${uid}-${i}-fb`, hidden: true, 'aria-live': 'polite' }));
       form.append(fs);
     });
@@ -60,7 +62,8 @@ export function renderQuiz(container, questions, opts) {
       const q = qs[i];
       const fs = form.children[i];
       fs.querySelectorAll('input').forEach(inp => { inp.disabled = true; });
-      fs.querySelectorAll('.quiz-opt').forEach((lab, j) => {
+      fs.querySelectorAll('.quiz-opt').forEach(lab => {
+        const j = Number(lab.querySelector('input').value); // índice original, independente da posição visual
         if (j === d.correctIndex) lab.classList.add('is-correct');
         else if (j === d.given) lab.classList.add('is-wrong');
       });

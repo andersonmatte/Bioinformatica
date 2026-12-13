@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Identificação de variantes","description":"A chamada de variantes avalia, em cada posição, as leituras alinhadas e suas qualidades para estimar qual genótipo é mais provável. Ferramentas como GATK HaplotypeCaller e FreeBayes usam modelos probabilísticos e reconstrução local de haplótipos; bcftools usa um modelo baseado em pileup; o DeepVariant usa redes neurais. Depois, filtros de qualidade separam chamadas confiáveis de artefatos.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Intermediário","timeRequired":"PT16M","teaches":["Explicar o raciocínio probabilístico da chamada de variantes.","Comparar GATK HaplotypeCaller, bcftools, FreeBayes e DeepVariant.","Aplicar filtros de qualidade a um VCF."],"keywords":"Verossimilhança do genótipo, Pileup, Haplótipo, GATK, DeepVariant, Filtragem, gVCF","url":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Variant Calling","item":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/"},{"@type":"ListItem","position":4,"name":"Identificação de variantes","item":"https://webmatte.com.br/Bioinformatica/curso/variant-calling/identificacao-de-variantes.html"}]}</script>
 </head>
@@ -191,7 +191,7 @@ bcftools filter -s LowQual -e 'QUAL&lt;30 || INFO/DP&lt;10' \
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -235,7 +235,7 @@ bcftools filter -s LowQual -e 'QUAL&lt;30 || INFO/DP&lt;10' \
     </div>
   </div>
 </footer>
-<script type="application/json" id="page-data">{"lessonId":"m07-a02","moduleId":"m07","exercises":[{"id":"m07-a02-e1","type":"mc","prompt":"Numa posição com 40 leituras, 21 mostram G (referência) e 19 mostram A, todas com alta qualidade. Qual genótipo é mais provável?","options":["0/0 (homozigoto de referência)","0/1 (heterozigoto)","1/1 (homozigoto alternativo)","Impossível estimar"],"answer":1,"explanation":"Uma proporção próxima de 50% de leituras com o alelo alternativo, com boa qualidade, é o padrão esperado para um heterozigoto em amostra diploide."},{"id":"m07-a02-e2","type":"tf","prompt":"O DeepVariant usa uma rede neural que analisa representações das leituras alinhadas para classificar genótipos.","answer":true,"explanation":"Verdadeiro. O DeepVariant transforma as leituras em torno de cada candidato em tensores semelhantes a imagens e usa uma rede neural convolucional para classificar o genótipo."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+<script type="application/json" id="page-data">{"lessonId":"m07-a02","moduleId":"m07","exercises":[{"id":"m07-a02-e1","type":"mc","prompt":"Numa posição com 40 leituras, 21 mostram G (referência) e 19 mostram A, todas com alta qualidade. Qual genótipo é mais provável?","options":["0/0 (homozigoto de referência)","0/1 (heterozigoto)","1/1 (homozigoto alternativo)","Impossível estimar"],"answer":1,"explanation":"Uma proporção próxima de 50% de leituras com o alelo alternativo, com boa qualidade, é o padrão esperado para um heterozigoto em amostra diploide."},{"id":"m07-a02-e2","type":"tf","prompt":"O DeepVariant classifica genótipos com regras fixas de limiar de qualidade definidas manualmente, sem usar redes neurais.","answer":false,"explanation":"Falso. O DeepVariant usa uma rede neural convolucional que analisa representações em imagem das leituras alinhadas (pileups) para classificar os genótipos."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
 </body>
 </html>

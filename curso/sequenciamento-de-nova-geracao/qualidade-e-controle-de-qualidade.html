@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Qualidade das leituras e controle de qualidade","description":"Erros de sequenciamento, adaptadores remanescentes, duplicatas e contaminações comprometem análises. O controle de qualidade (QC) com FastQC resume, por amostra, qualidade por posição, conteúdo GC, duplicação e adaptadores; o MultiQC agrega muitos relatórios. Ferramentas como Cutadapt, Trimmomatic ou fastp removem adaptadores e bases ruins, e o QC deve ser repetido após o corte.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Intermediário","timeRequired":"PT15M","teaches":["Listar as fontes de erro e de viés em dados de NGS.","Usar FastQC e MultiQC para avaliar leituras.","Aplicar corte de adaptadores e de bases de baixa qualidade."],"keywords":"Controle de qualidade, FastQC, MultiQC, Adaptadores, Trimming, Duplicatas, Conteúdo GC","url":"https://webmatte.com.br/Bioinformatica/curso/sequenciamento-de-nova-geracao/qualidade-e-controle-de-qualidade.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Sequenciamento de Nova Geração (NGS)","item":"https://webmatte.com.br/Bioinformatica/curso/sequenciamento-de-nova-geracao/"},{"@type":"ListItem","position":4,"name":"Qualidade das leituras e controle de qualidade","item":"https://webmatte.com.br/Bioinformatica/curso/sequenciamento-de-nova-geracao/qualidade-e-controle-de-qualidade.html"}]}</script>
 </head>
@@ -197,7 +197,7 @@ multiqc qc_bruto/ qc_limpo/ -o relatorio/</code></pre>
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -241,7 +241,7 @@ multiqc qc_bruto/ qc_limpo/ -o relatorio/</code></pre>
     </div>
   </div>
 </footer>
-<script type="application/json" id="page-data">{"lessonId":"m05-a02","moduleId":"m05","exercises":[{"id":"m05-a02-e1","type":"mc","prompt":"O FastQC indica 'Adapter Content' elevado no final das leituras. Qual a explicação mais provável?","options":["Contaminação bacteriana","Fragmentos da biblioteca menores que o comprimento da leitura","Erro na codificação Phred","Genoma com alto conteúdo GC"],"answer":1,"explanation":"Quando o fragmento é mais curto que a leitura, o sequenciador lê além do inserto e entra no adaptador. A solução é o corte de adaptadores (trimming)."},{"id":"m05-a02-e2","type":"tf","prompt":"Um alerta (warning) do FastQC sempre significa que a amostra deve ser descartada.","answer":false,"explanation":"Falso. Os limites do FastQC são genéricos. Em RNA-Seq, por exemplo, é esperado alto nível de duplicação para genes muito expressos. A interpretação depende do tipo de experimento."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+<script type="application/json" id="page-data">{"lessonId":"m05-a02","moduleId":"m05","exercises":[{"id":"m05-a02-e1","type":"mc","prompt":"O FastQC indica 'Adapter Content' elevado no final das leituras. Qual a explicação mais provável?","options":["Contaminação por DNA bacteriano durante a extração","Fragmentos da biblioteca menores que o comprimento da leitura","Erro na codificação Phred do arquivo, que deveria ser Phred+64","Alto conteúdo GC do genoma sequenciado"],"answer":1,"explanation":"Quando o fragmento é mais curto que a leitura, o sequenciador lê além do inserto e entra no adaptador. A solução é o corte de adaptadores (trimming)."},{"id":"m05-a02-e2","type":"tf","prompt":"Um alerta (warning) do FastQC sempre significa que a amostra deve ser descartada.","answer":false,"explanation":"Falso. Os limites do FastQC são genéricos. Em RNA-Seq, por exemplo, é esperado alto nível de duplicação para genes muito expressos. A interpretação depende do tipo de experimento."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
 </body>
 </html>

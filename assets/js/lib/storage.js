@@ -12,6 +12,9 @@
 export const SCHEMA_ID = 'portal-bioinformatica/progress';
 export const SCHEMA_VERSION = 1;
 const MAX_HISTORY = 200;
+/** Prefixo das cópias de segurança de dados corrompidos (LocalStorage ou ponte nativa). */
+export const BACKUP_PREFIX = 'pbio:backup:';
+const MAX_BACKUP_CHARS = 200000;
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 export function nowIso() {
@@ -143,7 +146,8 @@ export function memoryAdapter(initial = null) {
     kind: 'memory',
     read: () => value,
     write: text => { value = text; },
-    remove: () => { value = null; }
+    remove: () => { value = null; },
+    backup: () => false // sem armazenamento persistente: não há onde guardar a cópia
   };
 }
 
@@ -163,7 +167,8 @@ export function localStorageAdapter(key) {
     kind: 'localStorage',
     read: () => window.localStorage.getItem(key),
     write: text => window.localStorage.setItem(key, text),
-    remove: () => window.localStorage.removeItem(key)
+    remove: () => window.localStorage.removeItem(key),
+    backup: raw => { window.localStorage.setItem(`${BACKUP_PREFIX}${Date.now()}`, String(raw).slice(0, MAX_BACKUP_CHARS)); return true; }
   };
 }
 
@@ -171,15 +176,24 @@ export function localStorageAdapter(key) {
  * V3 — integração com Android WebView.
  * O app nativo pode expor window.PortalBioNative com getItem(key)/setItem(key, value)/removeItem(key)
  * (via addJavascriptInterface). Se não existir, retorna null e o portal usa o LocalStorage.
+ * Contrato: métodos síncronos; getItem devolve string ou null. Qualquer outro retorno (objeto, Promise)
+ * ou exceção é tratado como falha da ponte pelo ProgressStore, sem sobrescrever os dados nativos.
+ * Só funções reais são aceitas: elementos com id/name "PortalBioNative" (DOM clobbering) são ignorados.
  */
 export function nativeBridgeAdapter(key) {
   const bridge = typeof window !== 'undefined' ? window.PortalBioNative : undefined;
   if (!bridge || typeof bridge.getItem !== 'function' || typeof bridge.setItem !== 'function') return null;
+  const asText = v => {
+    if (v === null || v === undefined) return null;
+    if (typeof v !== 'string') throw new TypeError('A ponte nativa devolveu um valor que não é texto.');
+    return v;
+  };
   return {
     kind: 'native',
-    read: () => bridge.getItem(key),
-    write: text => bridge.setItem(key, text),
-    remove: () => (typeof bridge.removeItem === 'function' ? bridge.removeItem(key) : bridge.setItem(key, ''))
+    read: () => asText(bridge.getItem(key)),
+    write: text => { bridge.setItem(key, text); },
+    remove: () => (typeof bridge.removeItem === 'function' ? bridge.removeItem(key) : bridge.setItem(key, '')),
+    backup: raw => { bridge.setItem(`${BACKUP_PREFIX}${Date.now()}`, String(raw).slice(0, MAX_BACKUP_CHARS)); return true; }
   };
 }
 
@@ -204,7 +218,11 @@ export class ProgressStore {
     try {
       raw = this.adapter.read();
     } catch (e) {
-      this.status.error = 'Não foi possível ler o armazenamento local.';
+      // Leitura falhou: os dados persistidos podem existir e estar íntegros. Para não sobrescrevê-los
+      // com um estado vazio, a sessão passa a usar memória (sem persistência) e o painel exibe o aviso.
+      this.adapter = memoryAdapter();
+      this.status.persistent = false;
+      this.status.error = 'Não foi possível ler o progresso salvo. Nesta sessão, o progresso não será gravado para não sobrescrever os dados existentes.';
       return createEmptyState(this);
     }
     if (!raw) return createEmptyState(this);
@@ -212,25 +230,28 @@ export class ProgressStore {
     try {
       parsed = JSON.parse(raw);
     } catch {
-      this.backupCorrupted(raw);
+      const saved = this.backupCorrupted(raw);
       this.status.recovered = true;
-      this.status.error = 'Os dados de progresso estavam corrompidos e foram reiniciados. Uma cópia foi preservada.';
+      this.status.error = `Os dados de progresso estavam corrompidos e foram reiniciados. ${saved ? 'Uma cópia foi preservada.' : 'Não foi possível preservar uma cópia.'}`;
       return createEmptyState(this);
     }
     const res = validateState(parsed, { courseId: this.courseId });
     if (!res.ok) {
-      this.backupCorrupted(raw);
+      const saved = this.backupCorrupted(raw);
       this.status.recovered = true;
-      this.status.error = `Os dados de progresso eram incompatíveis e foram reiniciados. ${res.errors[0] || ''}`.trim();
+      this.status.error = `Os dados de progresso eram incompatíveis e foram reiniciados. ${res.errors[0] || ''} ${saved ? 'Uma cópia foi preservada.' : 'Não foi possível preservar uma cópia.'}`.replace(/\s+/g, ' ').trim();
       return createEmptyState(this);
     }
     return res.state;
   }
 
+  /** Guarda uma cópia dos dados inválidos antes de reiniciar. Retorna true se a cópia foi gravada. */
   backupCorrupted(raw) {
     try {
-      if (this.adapter.kind === 'localStorage') window.localStorage.setItem(`pbio:backup:${Date.now()}`, String(raw).slice(0, 200000));
-    } catch { /* sem espaço: ignora */ }
+      return typeof this.adapter.backup === 'function' ? this.adapter.backup(raw) === true : false;
+    } catch {
+      return false; // sem espaço ou falha da ponte: segue sem a cópia, com aviso
+    }
   }
 
   save() {

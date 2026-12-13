@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"FASTA e FASTQ","description":"FASTA representa sequências com um cabeçalho iniciado por “\u003e” seguido das linhas de sequência. FASTQ representa leituras de sequenciamento em quatro linhas: identificador (@), sequência, separador (+) e qualidade. Cada caractere de qualidade codifica um escore Phred Q = −10·log10(P); na codificação Phred+33, Q é o código ASCII menos 33.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Fundamental","timeRequired":"PT14M","teaches":["Ler e validar um arquivo FASTA.","Identificar as quatro linhas de um registro FASTQ.","Calcular a probabilidade de erro a partir do escore Phred."],"keywords":"FASTA, Cabeçalho, FASTQ, Escore Phred, Phred+33, Leitura (read), Paired-end","url":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/fasta-e-fastq.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Formatos de Arquivos Biológicos","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/"},{"@type":"ListItem","position":4,"name":"FASTA e FASTQ","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/fasta-e-fastq.html"}]}</script>
 </head>
@@ -193,7 +193,7 @@ II?5+!</code></pre>
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -237,7 +237,7 @@ II?5+!</code></pre>
     </div>
   </div>
 </footer>
-<script type="application/json" id="page-data">{"lessonId":"m04-a01","moduleId":"m04","exercises":[{"id":"m04-a01-e1","type":"mc","prompt":"Na codificação Phred+33, qual escore corresponde ao caractere 'I' (código ASCII 73)?","options":["Q33","Q40","Q73","Q20"],"answer":1,"explanation":"Q = 73 − 33 = 40, o que corresponde a uma probabilidade de erro de 1 em 10.000."},{"id":"m04-a01-e2","type":"tf","prompt":"Em um registro FASTQ válido, a sequência e a linha de qualidade têm o mesmo comprimento.","answer":true,"explanation":"Verdadeiro. Cada base tem exatamente um caractere de qualidade correspondente."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+<script type="application/json" id="page-data">{"lessonId":"m04-a01","moduleId":"m04","exercises":[{"id":"m04-a01-e1","type":"mc","prompt":"Na codificação Phred+33, qual escore corresponde ao caractere 'I' (código ASCII 73)?","options":["Q33","Q40","Q73","Q20"],"answer":1,"explanation":"Q = 73 − 33 = 40, o que corresponde a uma probabilidade de erro de 1 em 10.000."},{"id":"m04-a01-e2","type":"tf","prompt":"Na codificação Phred+33, o caractere 'I' (código ASCII 73) corresponde à qualidade Q30.","answer":false,"explanation":"Falso. 73 − 33 = 40: o caractere 'I' corresponde a Q40. Q30 corresponde ao caractere '?' (código ASCII 63)."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
 </body>
 </html>

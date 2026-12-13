@@ -58,7 +58,7 @@
         { "text": "Felsenstein J. Confidence limits on phylogenies: an approach using the bootstrap. Evolution, 39(4): 783–791, 1985.", "url": "https://doi.org/10.1111/j.1558-5646.1985.tb00420.x" }
       ],
       "exercises": [
-        { "id": "m09-a02-e1", "type": "mc", "prompt": "O que um valor de bootstrap de 98% em um ramo indica?", "options": ["Que 98% das espécies pertencem ao clado", "Que o agrupamento apareceu em 98% das árvores reconstruídas a partir de reamostragens do alinhamento", "Que as sequências são 98% idênticas", "Que o ramo tem 98 mutações"], "answer": 1, "explanation": "O bootstrap reamostra colunas do alinhamento; valores altos indicam que o agrupamento é robusto a essa reamostragem." },
+        { "id": "m09-a02-e1", "type": "mc", "prompt": "O que um valor de bootstrap de 98% em um ramo indica?", "options": ["Que há 98% de probabilidade de o clado ter existido na história evolutiva real", "Que o agrupamento apareceu em 98% das árvores obtidas de reamostragens do alinhamento", "Que as sequências do clado são 98% idênticas entre si", "Que 98% dos sítios do alinhamento sustentam o ramo"], "answer": 1, "explanation": "O bootstrap reamostra colunas do alinhamento; valores altos indicam que o agrupamento é robusto a essa reamostragem." },
         { "id": "m09-a02-e2", "type": "tf", "prompt": "A qualidade do alinhamento múltiplo influencia diretamente a árvore filogenética obtida.", "answer": true, "explanation": "Verdadeiro. Erros de alinhamento criam homologias posicionais falsas e podem distorcer a topologia." }
       ]
     },
@@ -84,7 +84,7 @@
       ],
       "exercises": [
         { "id": "m09-a03-e1", "type": "mc", "prompt": "Qual abordagem permite avaliar genes funcionais (por exemplo, de resistência a antimicrobianos) presentes em uma comunidade?", "options": ["Amplicons do 16S rRNA", "Metagenômica shotgun", "Sanger de um único clone", "Western blot"], "answer": 1, "explanation": "A metagenômica shotgun sequencia todo o DNA, incluindo genes funcionais; o 16S informa principalmente a composição taxonômica." },
-        { "id": "m09-a03-e2", "type": "tf", "prompt": "A diversidade beta compara a composição microbiana entre amostras diferentes.", "answer": true, "explanation": "Verdadeiro. A diversidade alfa é medida dentro de cada amostra; a beta, entre amostras (por exemplo, distância de Bray–Curtis)." }
+        { "id": "m09-a03-e2", "type": "tf", "prompt": "A diversidade alfa compara a composição microbiana entre amostras diferentes.", "answer": false, "explanation": "Falso. A diversidade alfa descreve a diversidade dentro de uma amostra (riqueza, índices de Shannon e Simpson). A comparação entre amostras é a diversidade beta (por exemplo, Bray–Curtis ou UniFrac)." }
       ]
     }
   ],
@@ -92,8 +92,8 @@
     { "id": "m09-q1", "type": "mc", "prompt": "Genes de espécies diferentes que divergiram a partir de um evento de especiação são:", "options": ["Parálogos", "Ortólogos", "Pseudogenes", "Análogos"], "answer": 1, "explanation": "Ortólogos são separados por especiação e são os melhores candidatos para transferência de função entre espécies." },
     { "id": "m09-q2", "type": "mc", "prompt": "Qual software é usado para alinhamento múltiplo de sequências?", "options": ["MAFFT", "FastQC", "DESeq2", "samtools"], "answer": 0, "explanation": "MAFFT, MUSCLE e Clustal Omega estão entre os alinhadores múltiplos mais usados." },
     { "id": "m09-q3", "type": "tf", "prompt": "A metagenômica permite estudar microrganismos que não podem ser cultivados em laboratório.", "answer": true, "explanation": "Verdadeiro. O DNA é extraído diretamente da amostra ambiental ou clínica." },
-    { "id": "m09-q4", "type": "mc", "prompt": "Qual ferramenta é usada para classificação taxonômica de leituras metagenômicas por k-mers?", "options": ["Kraken2", "STAR", "PyMOL", "GATK"], "answer": 0, "explanation": "O Kraken2 compara k-mers das leituras com um banco de referência e atribui a menor categoria taxonômica compatível." },
-    { "id": "m09-q5", "type": "mc", "prompt": "O que é sintenia?", "options": ["A conservação da ordem dos genes entre genomas de espécies diferentes", "A taxa de mutação de um gene", "Um tipo de sequenciamento", "Uma medida de diversidade microbiana"], "answer": 0, "explanation": "Blocos sintênicos indicam regiões cuja organização foi mantida desde o ancestral comum." },
+    { "id": "m09-q4", "type": "mc", "prompt": "Qual ferramenta é usada para classificação taxonômica de leituras metagenômicas por k-mers?", "options": ["Kraken2", "QIIME 2", "DADA2", "MetaPhlAn"], "answer": 0, "explanation": "O Kraken2 compara k-mers das leituras com um banco de referência e atribui a menor categoria taxonômica compatível." },
+    { "id": "m09-q5", "type": "mc", "prompt": "O que é sintenia?", "options": ["A conservação da ordem dos genes entre genomas de espécies diferentes", "A semelhança de função entre proteínas sem ancestral comum, por convergência evolutiva", "A taxa de mutação de um gene ao longo das gerações", "Uma medida de diversidade entre comunidades microbianas"], "answer": 0, "explanation": "Blocos sintênicos indicam regiões cuja organização foi mantida desde o ancestral comum." },
     { "id": "m09-q6", "type": "tf", "prompt": "Abundâncias relativas obtidas por 16S refletem exatamente a proporção de células de cada bactéria na amostra.", "answer": false, "explanation": "Falso. Viés de extração, de amplificação e variação no número de cópias do gene 16S entre espécies distorcem as proporções." }
   ]
 }

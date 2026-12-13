@@ -31,6 +31,8 @@ webView.settings.domStorageEnabled = true          // LocalStorage, caso a ponte
 webView.addJavascriptInterface(PortalBioBridge(prefs), "PortalBioNative")
 ```
 
+Contrato: métodos síncronos; `getItem` devolve string ou `null`. Retornos de outro tipo (objeto, Promise) ou exceções são tratados como falha: a sessão passa a usar memória e não sobrescreve os dados nativos. Dados corrompidos recebem cópia em `pbio:backup:<timestamp>` (via `setItem`) antes do reinício.
+
 Exponha a ponte **somente** para conteúdo do próprio portal (assets locais via `WebViewAssetLoader` ou o domínio oficial), nunca para páginas externas.
 
 ## Recomendações de integração

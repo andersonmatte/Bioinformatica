@@ -59,7 +59,7 @@ Os dados de cada página vão em `<script type="application/json" id="page-data"
   "schema": "portal-bioinformatica/progress",
   "schemaVersion": 1,
   "courseId": "bioinformatica-fundamental-ao-avancado",
-  "curriculumVersion": "2026.1",
+  "curriculumVersion": "2026.2",
   "createdAt": "ISO-8601", "updatedAt": "ISO-8601",
   "lessons": { "m01-a01": { "completedAt": "ISO" } },
   "lastLesson": { "id": "m01-a02", "at": "ISO" },

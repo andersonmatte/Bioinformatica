@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <script>(function(){try{var t=localStorage.getItem('pbio:theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}document.documentElement.classList.add('js')})();</script>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.0">
-<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.0">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2.0.1">
+<link rel="modulepreload" href="../../assets/js/app.js?v=2.0.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SAM e BAM","description":"SAM é um formato de texto para leituras alinhadas: cabeçalho (@HD, @SQ, @RG, @PG) e 11 colunas obrigatórias, como FLAG, posição 1-based, MAPQ e CIGAR. BAM é sua versão binária comprimida e, quando ordenada e indexada, permite acesso rápido a regiões do genoma. O samtools é a ferramenta de referência para manipular esses arquivos.","inLanguage":"pt-BR","learningResourceType":"Aula","educationalLevel":"Fundamental","timeRequired":"PT16M","teaches":["Descrever o cabeçalho e as 11 colunas obrigatórias do formato SAM.","Interpretar FLAG, posição, MAPQ e CIGAR.","Explicar a relação entre SAM, BAM, CRAM e indexação."],"keywords":"SAM, BAM, CRAM, FLAG, MAPQ, CIGAR, Índice (.bai), samtools","url":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/sam-e-bam.html","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Bioinformática: do fundamental ao avançado","url":"https://webmatte.com.br/Bioinformatica/curso/"},"author":{"@type":"Person","name":"Anderson Matte Tamborim"},"publisher":{"@type":"Organization","name":"Webmatte Soluções Web"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://webmatte.com.br/Bioinformatica/"},{"@type":"ListItem","position":2,"name":"Curso","item":"https://webmatte.com.br/Bioinformatica/curso/"},{"@type":"ListItem","position":3,"name":"Formatos de Arquivos Biológicos","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/"},{"@type":"ListItem","position":4,"name":"SAM e BAM","item":"https://webmatte.com.br/Bioinformatica/curso/formatos-de-arquivos-biologicos/sam-e-bam.html"}]}</script>
 </head>
@@ -210,7 +210,7 @@ samtools view amostra.sorted.bam chr1:10000-11000 | head</code></pre>
 <path d="M15.5 12.5h9M17.5 20h5M15.5 27.5h9" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
 </svg><span>Portal Bioinformática</span></div>
         <p class="footer-note">Plataforma educacional aberta de Bioinformática. Conteúdo com finalidade exclusivamente educacional — não substitui orientação profissional, diagnóstico ou laudo clínico.</p>
-        <p class="footer-note">Versão 2.0.0 · currículo 2026.1</p>
+        <p class="footer-note">Versão 2.0.1 · currículo 2026.2</p>
       </div>
       <div>
         <h2 class="footer-title">Aprender</h2>
@@ -254,7 +254,7 @@ samtools view amostra.sorted.bam chr1:10000-11000 | head</code></pre>
     </div>
   </div>
 </footer>
-<script type="application/json" id="page-data">{"lessonId":"m04-a02","moduleId":"m04","exercises":[{"id":"m04-a02-e1","type":"mc","prompt":"O que significa a string CIGAR 50M2I48M?","options":["50 bases alinhadas, 2 bases deletadas da leitura, 48 alinhadas","50 bases alinhadas, inserção de 2 bases na leitura em relação à referência, 48 alinhadas","50 mismatches, 2 inserções e 48 matches","Leitura de 50 bases com 2 íntrons"],"answer":1,"explanation":"M indica bases alinhadas (match ou mismatch), I indica inserção na leitura em relação à referência."},{"id":"m04-a02-e2","type":"tf","prompt":"Para consultar rapidamente uma região de um BAM, o arquivo deve estar ordenado por coordenada e indexado.","answer":true,"explanation":"Verdadeiro. O índice (.bai ou .csi) permite saltar diretamente para a região sem ler o arquivo inteiro."}],"passingScore":0.7}</script>
-<script type="module" src="../../assets/js/app.js?v=2.0.0"></script>
+<script type="application/json" id="page-data">{"lessonId":"m04-a02","moduleId":"m04","exercises":[{"id":"m04-a02-e1","type":"mc","prompt":"O que significa a string CIGAR 50M2I48M?","options":["50 bases alinhadas, deleção de 2 bases da leitura em relação à referência, 48 alinhadas","50 bases alinhadas, inserção de 2 bases na leitura em relação à referência, 48 alinhadas","50 mismatches, 2 bases intrônicas puladas na referência e 48 matches","Leitura de 100 bases com 2 bases cortadas por soft clipping"],"answer":1,"explanation":"M indica bases alinhadas (match ou mismatch), I indica inserção na leitura em relação à referência."},{"id":"m04-a02-e2","type":"tf","prompt":"Para consultar rapidamente uma região de um BAM, o arquivo deve estar ordenado por coordenada e indexado.","answer":true,"explanation":"Verdadeiro. O índice (.bai ou .csi) permite saltar diretamente para a região sem ler o arquivo inteiro."}],"passingScore":0.7}</script>
+<script type="module" src="../../assets/js/app.js?v=2.0.1"></script>
 </body>
 </html>

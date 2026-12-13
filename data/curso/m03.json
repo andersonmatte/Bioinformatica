@@ -33,7 +33,7 @@
         { "text": "International Nucleotide Sequence Database Collaboration (INSDC).", "url": "https://www.insdc.org/" }
       ],
       "exercises": [
-        { "id": "m03-a01-e1", "type": "mc", "prompt": "Qual destes bancos reúne entradas de proteínas revisadas manualmente por curadores?", "options": ["UniProtKB/Swiss-Prot", "UniProtKB/TrEMBL", "SRA", "GenBank"], "answer": 0, "explanation": "Swiss-Prot é a seção revisada manualmente do UniProtKB; TrEMBL contém entradas anotadas automaticamente." },
+        { "id": "m03-a01-e1", "type": "mc", "prompt": "Qual destes bancos reúne entradas de proteínas revisadas manualmente por curadores?", "options": ["UniProtKB/Swiss-Prot", "UniProtKB/TrEMBL", "Sequence Read Archive (SRA)", "GenBank"], "answer": 0, "explanation": "Swiss-Prot é a seção revisada manualmente do UniProtKB; TrEMBL contém entradas anotadas automaticamente." },
         { "id": "m03-a01-e2", "type": "tf", "prompt": "Ao relatar uma análise, basta informar o nome do gene, sem a versão do genoma de referência ou do transcrito.", "answer": false, "explanation": "Falso. Coordenadas e anotações mudam entre versões (ex.: GRCh37 e GRCh38). Informar identificadores com versão é essencial para a reprodutibilidade." }
       ]
     },
@@ -58,7 +58,7 @@
       ],
       "exercises": [
         { "id": "m03-a02-e1", "type": "mc", "prompt": "Você tem uma sequência de DNA e quer compará-la a um banco de proteínas. Qual programa usar?", "options": ["blastn", "blastp", "blastx", "tblastn"], "answer": 2, "explanation": "O blastx traduz a consulta de nucleotídeos nas seis fases de leitura e compara as traduções com um banco de proteínas." },
-        { "id": "m03-a02-e2", "type": "tf", "prompt": "Um E-value de 1e-50 é mais significativo do que um E-value de 0,5.", "answer": true, "explanation": "Verdadeiro. Quanto menor o E-value, menor o número de alinhamentos equivalentes esperados ao acaso." }
+        { "id": "m03-a02-e2", "type": "tf", "prompt": "Um E-value de 0,5 indica um resultado mais significativo do que um E-value de 1e-50.", "answer": false, "explanation": "Falso. O E-value é o número de alinhamentos com escore igual ou melhor esperados por acaso: 1e-50 é praticamente zero, enquanto 0,5 é compatível com o acaso. Quanto menor o E-value, mais significativo o resultado." }
       ]
     },
     {
@@ -81,7 +81,7 @@
         { "text": "McLaren W et al. The Ensembl Variant Effect Predictor. Genome Biology, 17: 122, 2016.", "url": "https://doi.org/10.1186/s13059-016-0974-4" }
       ],
       "exercises": [
-        { "id": "m03-a03-e1", "type": "mc", "prompt": "Uma variante recebeu escore SIFT de 0,01. Como ela é classificada?", "options": ["Tolerada", "Provavelmente deletéria (não tolerada)", "Benigna confirmada", "Sem classificação possível"], "answer": 1, "explanation": "No SIFT, escores ≤ 0,05 indicam substituição provavelmente deletéria; escores maiores indicam substituição tolerada." },
+        { "id": "m03-a03-e1", "type": "mc", "prompt": "Uma variante recebeu escore SIFT de 0,01. Como ela é classificada?", "options": ["Tolerada, pois escores próximos de 0 indicam tolerância", "Provavelmente deletéria (não tolerada)", "Benigna confirmada", "Sem classificação, pois o SIFT só avalia indels"], "answer": 1, "explanation": "No SIFT, escores ≤ 0,05 indicam substituição provavelmente deletéria; escores maiores indicam substituição tolerada." },
         { "id": "m03-a03-e2", "type": "tf", "prompt": "Se SIFT e PolyPhen-2 classificam uma variante como danosa, ela pode ser considerada patogênica sem outras evidências.", "answer": false, "explanation": "Falso. Predições in silico são evidências de suporte. A classificação de patogenicidade exige combinar várias linhas de evidência, segundo diretrizes como ACMG/AMP." }
       ]
     }
@@ -90,8 +90,8 @@
     { "id": "m03-q1", "type": "mc", "prompt": "GenBank, ENA e DDBJ fazem parte de qual colaboração internacional?", "options": ["INSDC", "wwPDB", "GA4GH", "HUGO"], "answer": 0, "explanation": "Os três integram a International Nucleotide Sequence Database Collaboration (INSDC) e trocam dados diariamente." },
     { "id": "m03-q2", "type": "mc", "prompt": "Qual programa BLAST compara uma proteína de consulta com um banco de nucleotídeos traduzido?", "options": ["blastp", "blastn", "tblastn", "blastx"], "answer": 2, "explanation": "O tblastn compara uma proteína com um banco de nucleotídeos traduzido nas seis fases." },
     { "id": "m03-q3", "type": "tf", "prompt": "O E-value depende do tamanho do banco de dados pesquisado.", "answer": true, "explanation": "Verdadeiro. Para o mesmo escore, quanto maior o banco, maior o número de alinhamentos esperados ao acaso e, portanto, maior o E-value." },
-    { "id": "m03-q4", "type": "mc", "prompt": "Qual o princípio central do SIFT?", "options": ["Simulação de dinâmica molecular", "Conservação de aminoácidos em sequências homólogas", "Frequência da variante na população", "Expressão do gene no tecido"], "answer": 1, "explanation": "Posições muito conservadas entre homólogos tendem a não tolerar substituições; o SIFT usa esse princípio." },
-    { "id": "m03-q5", "type": "mc", "prompt": "Qual banco é mais indicado para consultar a função, domínios e localização de uma proteína com anotação revisada?", "options": ["SRA", "UniProtKB/Swiss-Prot", "dbSNP", "GEO"], "answer": 1, "explanation": "O Swiss-Prot reúne anotações revisadas manualmente sobre função, domínios, localização e variantes de proteínas." },
+    { "id": "m03-q4", "type": "mc", "prompt": "Qual o princípio central do SIFT?", "options": ["Simulação de dinâmica molecular da proteína mutada", "Conservação de aminoácidos em sequências homólogas", "Frequência da variante em bancos populacionais como o gnomAD", "Nível de expressão do gene no tecido afetado"], "answer": 1, "explanation": "Posições muito conservadas entre homólogos tendem a não tolerar substituições; o SIFT usa esse princípio." },
+    { "id": "m03-q5", "type": "mc", "prompt": "Qual banco é mais indicado para consultar a função, domínios e localização de uma proteína com anotação revisada?", "options": ["UniProtKB/TrEMBL", "UniProtKB/Swiss-Prot", "Protein Data Bank (PDB)", "GenBank"], "answer": 1, "explanation": "O Swiss-Prot reúne anotações revisadas manualmente sobre função, domínios, localização e variantes de proteínas." },
     { "id": "m03-q6", "type": "tf", "prompt": "Uma identidade alta em um alinhamento que cobre apenas 10% da sequência de consulta é suficiente para concluir que as duas sequências têm a mesma função.", "answer": false, "explanation": "Falso. Baixa cobertura indica que apenas um trecho (por exemplo, um domínio compartilhado) é similar; inferir função exige cobertura, significância e contexto." }
   ]
 }

@@ -1,6 +1,6 @@
 # Estrutura curricular
 
-Curso: **Bioinformática: do fundamental ao avançado**. Id `bioinformatica-fundamental-ao-avancado`, versão de currículo `2026.1`.
+Curso: **Bioinformática: do fundamental ao avançado**. Id `bioinformatica-fundamental-ao-avancado`, versão de currículo `2026.2`.
 Carga horária: não definida (`workloadHours: null`). O tempo de leitura estimado das 36 aulas soma cerca de 9 horas, sem contar exercícios e práticas.
 
 ## Níveis e módulos
@@ -70,6 +70,8 @@ Crie `data/curso/m13.json` com `id`, `number`, `slug`, `title`, `level` (1–3),
 - Verdadeiro/falso: `{ "type": "tf", "answer": true | false }`.
 - `explanation` é obrigatória: explique por que a resposta está certa.
 - Evite alternativas repetidas e enunciados ambíguos. Uma alteração de gabarito em questão publicada deve aparecer no CHANGELOG.
+- As alternativas são embaralhadas a cada tentativa; a posição no JSON não importa, mas o índice em `answer` identifica a alternativa e não deve ser reaproveitado para outro conteúdo.
+- Evite pistas: a correta não deve ser sistematicamente a mais longa (ou a segunda mais longa), distratores devem ser plausíveis (equívocos reais) e o gabarito V/F deve ficar equilibrado, sem palavras absolutas ("sempre", "nunca") como única marca das falsas. `npm test` (quiz-balance) reprova o conjunto se alguma estratégia de chute previsível atingir a nota mínima.
 
 ## Política científica
 

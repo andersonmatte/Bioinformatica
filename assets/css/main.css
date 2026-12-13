@@ -191,8 +191,18 @@ blockquote { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border-l
 .header-inner { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 750; letter-spacing: -.01em; margin-right: auto; min-height: 44px; }
 .brand-mark { width: 34px; height: 34px; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; font-size: 1rem; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; font-size: 1rem; white-space: nowrap; }
 .brand-text small { font-weight: 500; color: var(--text-soft); font-size: .72rem; letter-spacing: .02em; }
+/* Telas muito estreitas: a marca permanece em uma linha (métricas de fonte variam entre navegadores). */
+@media (max-width: 374px) {
+  .header-inner { gap: var(--sp-2); }
+  .brand { gap: .45rem; }
+  .brand-text { font-size: .9375rem; }
+}
+/* Abaixo de 360 px não há espaço para o nome em uma linha: volta a quebrar, sem rolagem horizontal. */
+@media (max-width: 359px) {
+  .brand-text { white-space: normal; }
+}
 .nav { display: none; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: .15rem; }
 .nav-list li + li { margin: 0; }
